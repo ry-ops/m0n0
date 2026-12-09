@@ -11,11 +11,11 @@
 
 | Path | What |
 |---|---|
-| `design/style-board.html` | The style board, the source of truth. Open it in a browser for the live version with copy buttons. |
+| `design/style-board.html` | The style board, the source of truth. Live, with working copy buttons: **[ry-ops.github.io/m0n0](https://ry-ops.github.io/m0n0/)** |
 | `tools/build-readme-svg.py` | Regenerates the README image from the board: `./tools/build-readme-svg.py` (needs Google Chrome). |
 | `lab/` | Docker test bed: Ubuntu 24.04 with the m0n0 login dashboard, prompt and `m0n0-palette`. Run `lab/run.sh`, then `ssh -p 2222 user@localhost` (password `m0n0`). |
 
 Status: design and prototype. No `.deb` yet.
 
-Fonts: [Titillium Web](https://fonts.google.com/specimen/Titillium+Web) and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono), both under the SIL Open Font License (see `design/fonts/`).
+License: [MIT](LICENSE). Fonts: [Titillium Web](https://fonts.google.com/specimen/Titillium+Web) and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono), both under the SIL Open Font License (see `design/fonts/`).
 Design language inspired by the [NODE](https://n-o-d-e.net) zine; m0n0 uses none of its names, marks or artwork.
