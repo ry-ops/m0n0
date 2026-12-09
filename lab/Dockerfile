@@ -12,7 +12,7 @@ RUN apt-get update \
 RUN chmod -x /etc/update-motd.d/00-header /etc/update-motd.d/10-help-text /etc/update-motd.d/50-motd-news /etc/update-motd.d/60-unminimize \
  && rm -f /etc/legal
 COPY rootfs/ /
-RUN mkdir -p /etc/m0n0 && chmod +x /etc/update-motd.d/05-m0n0 /usr/bin/m0n0-palette \
+RUN mkdir -p /etc/m0n0 && chmod +x /etc/update-motd.d/05-m0n0 /usr/bin/m0n0-palette /usr/lib/m0n0/m0n0-refresh-updates \
  && echo '[ -r /etc/profile.d/m0n0-prompt.sh ] && . /etc/profile.d/m0n0-prompt.sh' >> /etc/bash.bashrc \
  && apt-get update -qq
 EXPOSE 22

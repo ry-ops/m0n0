@@ -24,9 +24,19 @@ mem=$(awk -v u="$mu" -v t="$mt" 'BEGIN{printf "%.1f / %.0f GB", u/1048576, t/104
 
 read -r dsize dused dpct < <(df -P -BG / | awk 'NR==2{gsub("G","",$2);gsub("G","",$3);gsub("%","",$5);print $2,$3,$5}')
 
-ups=$(apt-get -s -o Debug::NoLocking=1 upgrade 2>/dev/null | grep '^Inst' || true)
-upn=$(grep -c . <<<"$ups"); [[ -z $ups ]] && upn=0
-sec=$(grep -ci security <<<"$ups"); [[ -z $ups ]] && sec=0
+# Update counts come from a cache kept fresh by the apt hook; never run apt here.
+upn= sec= chk=
+if [[ -r /var/lib/m0n0/updates ]]; then
+  while IFS='=' read -r k v; do
+    [[ $v =~ ^[0-9]+$ ]] || continue
+    case $k in PENDING) upn=$v ;; SECURITY) sec=$v ;; CHECKED) chk=$v ;; esac
+  done < /var/lib/m0n0/updates
+fi
+if [[ -z $upn && -x /usr/lib/m0n0/m0n0-refresh-updates ]]; then
+  setsid -f /usr/lib/m0n0/m0n0-refresh-updates >/dev/null 2>&1 </dev/null
+fi
+age=
+if [[ -n $chk ]]; then d=$(( ($(date +%s) - chk) / 86400 )); (( d >= 1 )) && age=" / CHECKED $(printf '%03d' "$d")D AGO"; fi
 
 failed=()
 if [[ -d /run/systemd/system ]]; then
@@ -46,8 +56,9 @@ row "[SY]" "$os" "UPTIME $uptime"
 row "[CP]" "LOAD $l1 $l5 $l15" "$(bar "$cpu") $(printf '%3d%%' "$cpu")"
 row "[ME]" "$mem" "$(bar "$mp") $(printf '%3d%%' "$mp")"
 row "[DK]" "/  $dused / $dsize GB" "$(bar "$dpct") $(printf '%3d%%' "$dpct")"
-if (( upn > 0 )); then printf '%s%s%s\n' "$B$U" "[UP]  $upn PENDING / $sec SECURITY" "$R"
-else row "[UP]" "0 PENDING" ""; fi
+if [[ -z $upn ]]; then row "[UP]" "CHECKING _" ""
+elif (( upn > 0 )); then printf '%s%s%s%s%s\n' "$B$U" "[UP]  $upn PENDING / $sec SECURITY" "$R" "$D" "$age$R"
+else printf '%s%s%s\n' "[UP]  0 PENDING" "$D" "$age$R"; fi
 row "[SV]" "$sv" ""
 for f in "${failed[@]}"; do
   echo; printf "%s %-$((W-1))s%s\n" "$I" "[!!] FAILED / $(tr '[:lower:]' '[:upper:]' <<<"$f")" "$R"

@@ -1,0 +1,4 @@
+// m0n0: refresh the login dashboard's update counts after apt changes anything.
+// Runs in the background so apt is not slowed down.
+APT::Update::Post-Invoke-Success { "if [ -x /usr/lib/m0n0/m0n0-refresh-updates ]; then setsid -f /usr/lib/m0n0/m0n0-refresh-updates >/dev/null 2>&1 </dev/null; fi; true"; };
+DPkg::Post-Invoke { "if [ -x /usr/lib/m0n0/m0n0-refresh-updates ]; then setsid -f /usr/lib/m0n0/m0n0-refresh-updates >/dev/null 2>&1 </dev/null; fi; true"; };

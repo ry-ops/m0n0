@@ -1,0 +1,13 @@
+#!/bin/bash
+# m0n0: count pending and security updates and cache them for the login dashboard.
+# Run by the apt hook (etc/apt/apt.conf.d/99m0n0) and, if no cache exists yet, by the dashboard.
+set -u
+dir=/var/lib/m0n0
+mkdir -p "$dir"
+ups=$(apt-get -s -o Debug::NoLocking=1 dist-upgrade 2>/dev/null | grep '^Inst' || true)
+if [[ -z $ups ]]; then n=0 s=0
+else n=$(grep -c . <<<"$ups"); s=$(grep -c -- '-security' <<<"$ups" || true); fi
+tmp=$(mktemp "$dir/.updates.XXXXXX")
+printf 'PENDING=%d\nSECURITY=%d\nCHECKED=%d\n' "$n" "$s" "$(date +%s)" >"$tmp"
+chmod 644 "$tmp"
+mv -f "$tmp" "$dir/updates"
