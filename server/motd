@@ -32,8 +32,8 @@ if [[ -r /var/lib/m0n0/updates ]]; then
     case $k in PENDING) upn=$v ;; SECURITY) sec=$v ;; CHECKED) chk=$v ;; esac
   done < /var/lib/m0n0/updates
 fi
-if [[ -z $upn && -x /usr/lib/m0n0/m0n0-refresh-updates ]]; then
-  setsid -f /usr/lib/m0n0/m0n0-refresh-updates >/dev/null 2>&1 </dev/null
+if [[ -z $upn && -x /usr/lib/m0n0/refresh-updates ]]; then
+  setsid -f /usr/lib/m0n0/refresh-updates >/dev/null 2>&1 </dev/null
 fi
 age=
 if [[ -n $chk ]]; then d=$(( ($(date +%s) - chk) / 86400 )); (( d >= 1 )) && age=" / CHECKED $(printf '%03d' "$d")D AGO"; fi
@@ -46,7 +46,7 @@ if [[ -d /run/systemd/system ]]; then
 else
   sv="N/A / NO SYSTEMD"
 fi
-[[ -e /etc/m0n0/demo-fail ]] && failed+=("DEMO.SERVICE")
+[[ -e /run/m0n0/demo-fail ]] && failed+=("DEMO.SERVICE")
 (( ${#failed[@]} )) && sv="$sv / ${#failed[@]} FAILED"
 
 echo

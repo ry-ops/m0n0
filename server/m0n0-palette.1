@@ -1,0 +1,30 @@
+.TH M0N0-PALETTE 1 "December 2026" "m0n0 0.1.0" "User Commands"
+.SH NAME
+m0n0-palette \- repaint the terminal's 16 colours in m0n0 grays
+.SH SYNOPSIS
+.B m0n0-palette
+.RB [ ink | paper | reset ]
+.SH DESCRIPTION
+.B m0n0-palette
+sends OSC 4, 10, 11 and 12 escape sequences that replace the 16 ANSI colours,
+the foreground, the background and the cursor of the terminal you are sitting
+at. It works over SSH, in terminals that honour OSC colour changes, such as
+GNOME Terminal, iTerm2, kitty, WezTerm and foot.
+.PP
+Alarm colours (red, yellow) map to the brightest grays and calm colours
+(green, blue, cyan) to quieter ones, so programs that rely on colour still
+show some contrast.
+.SH OPTIONS
+.TP
+.B ink
+Light gray text on warm black (#231F20). The default.
+.TP
+.B paper
+Warm black text on white.
+.TP
+.B reset
+Ask the terminal to restore its own palette.
+.SH EXIT STATUS
+0 on success, 2 for an unknown mode.
+.SH SEE ALSO
+The m0n0 style board: https://ry-ops.github.io/m0n0/

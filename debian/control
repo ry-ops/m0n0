@@ -1,0 +1,27 @@
+Source: m0n0
+Section: misc
+Priority: optional
+Maintainer: ry-ops <ry-ops@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://github.com/ry-ops/m0n0
+Vcs-Browser: https://github.com/ry-ops/m0n0
+Vcs-Git: https://github.com/ry-ops/m0n0.git
+Rules-Requires-Root: no
+
+Package: m0n0-server
+Architecture: all
+Depends: ${misc:Depends}, bash (>= 5.1), apt
+Suggests: git
+Description: monochrome login dashboard and prompt for Ubuntu Server
+ m0n0 is a strictly monochrome, flat skin for Ubuntu. This package covers
+ the server side:
+ .
+  * a login dashboard (MOTD) with host, uptime, load, memory, disk,
+    updates and failed services, drawn with weight and inversion only
+  * a bash prompt that shows the path, git state, failed exit codes and
+    slow commands without colour
+  * m0n0-palette, which repaints your terminal's 16 colours in grays
+ .
+ Ubuntu's stock banner, help text, news, sysinfo and update count are
+ hidden with dpkg diversions and come back when the package is removed.

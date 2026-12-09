@@ -1,6 +1,6 @@
 #!/bin/bash
 # m0n0: count pending and security updates and cache them for the login dashboard.
-# Run by the apt hook (etc/apt/apt.conf.d/99m0n0) and, if no cache exists yet, by the dashboard.
+# Run by the apt hook (/etc/apt/apt.conf.d/99m0n0) and, if no cache exists yet, by the dashboard.
 set -u
 dir=/var/lib/m0n0
 mkdir -p "$dir"

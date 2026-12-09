@@ -1,0 +1,6 @@
+m0n0 (0.1.0) noble; urgency=medium
+
+  * First release of m0n0-server: login dashboard, prompt, m0n0-palette,
+    cached update counts with an apt hook.
+
+ -- ry-ops <ry-ops@users.noreply.github.com>  Wed, 09 Dec 2026 12:00:00 +0000

@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+
+# Stock update-motd parts that m0n0's dashboard replaces. Each is diverted out
+# of /etc/update-motd.d into /var/lib/m0n0/stock-motd, so pam_motd's
+# run-parts --lsbsysinit cannot run it under any name. Updates of the owning
+# package land on the diverted path, and removing m0n0-server moves every one
+# of them back. Ubuntu's other notices (reboot required, release upgrade,
+# HWE end of life...) are left alone.
+DIVERTED="/etc/update-motd.d/00-header /etc/update-motd.d/10-help-text /etc/update-motd.d/50-motd-news /etc/update-motd.d/50-landscape-sysinfo /etc/update-motd.d/90-updates-available"
+
+case "$1" in
+    install|upgrade)
+        mkdir -p /var/lib/m0n0/stock-motd
+        for f in $DIVERTED; do
+            dpkg-divert --package m0n0-server --add --rename --divert "/var/lib/m0n0/stock-motd/${f##*/}" "$f" >/dev/null
+        done
+        ;;
+esac
+
+#DEBHELPER#
+exit 0

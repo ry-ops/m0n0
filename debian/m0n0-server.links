@@ -1,0 +1,2 @@
+usr/lib/m0n0/motd       etc/update-motd.d/05-m0n0
+usr/lib/m0n0/prompt.sh  etc/profile.d/m0n0-prompt.sh

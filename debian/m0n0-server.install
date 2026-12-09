@@ -1,0 +1,5 @@
+server/motd             usr/lib/m0n0/
+server/prompt.sh        usr/lib/m0n0/
+server/refresh-updates  usr/lib/m0n0/
+server/m0n0-palette     usr/bin/
+debian/extra/99m0n0     etc/apt/apt.conf.d/

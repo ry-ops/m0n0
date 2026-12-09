@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        # Fill the update-count cache in the background; never slow apt down.
+        if [ -x /usr/lib/m0n0/refresh-updates ]; then
+            setsid -f /usr/lib/m0n0/refresh-updates >/dev/null 2>&1 </dev/null || true
+        fi
+        ;;
+esac
+
+#DEBHELPER#
+exit 0
