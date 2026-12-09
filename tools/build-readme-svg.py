@@ -182,6 +182,11 @@ def themed_css(src, theme):
     css = css.replace("color-scheme:light dark", f"color-scheme:{theme}")
     css = re.sub(r"^html\{[^}]*\}\n", "", css, flags=re.M)
     css = css.replace(":root{", ".m0{").replace("body{", ".m0{")
+    # Freeze the desktop layout. Inside an SVG shown as <img>, media queries and vw
+    # follow the *displayed* width (about 870px on GitHub), which would reflow the
+    # board into its tablet layout and push the bottom out of the fixed height.
+    css = re.sub(r"^@media\(max-width:[^\n]*\n", "", css, flags=re.M)
+    css = re.sub(r"(\d+(?:\.\d+)?)vw", lambda m: f"{float(m.group(1)) * WIDTH / 100:g}px", css)
     faces = "".join(
         "@font-face{font-family:'%s';font-weight:%d;font-style:normal;src:url(data:font/woff2;base64,%s) format('woff2')}\n"
         % (fam, w, base64.b64encode((FONTS / f).read_bytes()).decode())
