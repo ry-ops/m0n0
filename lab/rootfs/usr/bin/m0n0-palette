@@ -1,0 +1,14 @@
+#!/bin/bash
+# m0n0-palette ink|paper|reset
+# Repaints the 16 ANSI colours of the terminal you are sitting at (OSC 4/10/11/12).
+# Works over SSH in terminals that honour OSC colour changes (iTerm2, GNOME Terminal, kitty, WezTerm, foot...).
+ink=(231F20 FFFFFF A8A4A5 F2F0F0 8E8A8B BDBABA CFCCCC E6E4E4 5C5859 FFFFFF C4C1C1 FFFFFF A8A4A5 D9D6D6 E6E4E4 FFFFFF)
+paper=(231F20 000000 5C5859 1A1718 706C6D 4A4647 3A3637 BDBABA 8E8A8B 000000 4A4647 000000 5C5859 3A3637 2E2A2B E6E4E4)
+case ${1:-ink} in
+  ink)   c=("${ink[@]}");   fg=E6E4E4; bg=231F20 ;;
+  paper) c=("${paper[@]}"); fg=231F20; bg=FFFFFF ;;
+  reset) printf '\e]104\a\e]110\a\e]111\a\e]112\a'; exit 0 ;;
+  *) echo "usage: m0n0-palette ink|paper|reset" >&2; exit 2 ;;
+esac
+for i in "${!c[@]}"; do printf '\e]4;%d;#%s\a' "$i" "${c[$i]}"; done
+printf '\e]10;#%s\a\e]11;#%s\a\e]12;#%s\a' "$fg" "$bg" "$fg"

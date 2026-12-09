@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>m0n0 Style Board</title>
+<meta name="claude:search" content="The m0n0 style board: a strictly monochrome, flat skin for Ubuntu Desktop and Server. It defines ink and paper palettes, a grayscale 16-color terminal palette, typography, line-art motifs, and mock-ups of GRUB, the boot splash, the login message dashboard, the shell prompt and the GNOME top bar. It reads like a black and white technical zine, with numbered sections and 1px rules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a visual spec read by the people who build the skin
+   IDEA   the board is "Vol 00" of a black and white technical zine: running heads, three-digit numbers, line art
+   PICTURE a wireframe sphere on an ink cover, then real-size mock-ups of every OS surface
+   COLOUR ink #231F20 and paper #FFFFFF only, five grays for hierarchy; no hue anywhere
+   TYPE   Titillium Web (display, body, labels) + IBM Plex Mono (terminal)
+   LAYOUT ink cover band: title and contents left, sphere right; phone: title, sphere, contents. Sections follow in paper (or ink at night) */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#231F20);--ink:light-dark(#231F20,#fff);--dim:light-dark(#5C5859,#BDBABA);--rule:light-dark(#231F20,#8E8A8B);--soft:light-dark(#E6E4E4,#3A3637);--K:#231F20;--P:#fff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.55 'Titillium Web',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;text-transform:uppercase;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:28px}
+h3{font-size:15px;letter-spacing:.02em;margin-bottom:12px}
+p{margin:0 0 14px;max-width:62ch}
+a{color:inherit}
+.run{display:block;font:400 13px/1 'Titillium Web',sans-serif;text-transform:uppercase;margin-bottom:18px;color:var(--dim)}
+.run b{font-weight:700;color:var(--ink)}
+.nm{text-transform:none}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+hr{border:0;border-top:1px solid var(--rule);margin:0}
+.cover{background:var(--K);color:var(--P)}
+.cover .run{color:#BDBABA}
+.cover .run b{color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.lede{color:#E6E4E4;margin-top:20px}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:36px;padding:0;list-style:none}
+.toc a{display:flex;gap:14px;align-items:center;text-decoration:none;min-height:44px}
+.toc b{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}
+.toc span{font-size:13px;text-transform:uppercase;line-height:1.3}
+.toc a:hover span,.toc a:focus-visible span{text-decoration:underline}
+.fig{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin-inline:auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.sph{fill:none;stroke:currentColor;stroke-width:.6}
+.sph .bk{stroke-dasharray:2.2 2.2}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.mode{border:1px solid var(--rule);padding:22px}
+.mode.ink{background:var(--K);color:var(--P);border-color:#8E8A8B}
+.mode.paper{background:var(--P);color:var(--K);border-color:var(--K)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px;margin-top:6px}
+.role i{display:block;height:56px;border:1px solid currentColor;margin-bottom:6px}
+.role small{display:block;font:400 13px/1.35 'IBM Plex Mono',monospace}
+.ramp{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:28px;border:1px solid var(--rule)}
+.ramp div{padding:64px 8px 10px;font:400 13px/1.3 'IBM Plex Mono',monospace;overflow-wrap:anywhere}
+.spec{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);border-top:1px solid var(--rule)}
+.spec>div{padding:20px 0;border-bottom:1px solid var(--soft)}
+.spec .m{font-size:13px;line-height:1.45;color:var(--dim);padding-right:16px}
+.spec .m b{display:block;color:var(--ink);text-transform:uppercase;font-weight:600}
+.s-disp{font-size:clamp(32px,4.4vw,48px);font-weight:600;text-transform:uppercase;line-height:1.05}
+.s-num{font-size:40px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.s-label{font-size:13px;font-weight:400;text-transform:uppercase}
+.s-mono{font:400 15px/1.5 'IBM Plex Mono',monospace;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--soft);vertical-align:top}
+th{font-weight:600;font-size:13px;text-transform:uppercase;border-bottom:1px solid var(--rule)}
+.motifs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.motif{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:18px;display:flex;flex-direction:column;gap:14px;min-height:190px}
+.motif .show{flex:1;display:grid;place-items:center;align-content:center}
+.motif small{font-size:13px;line-height:1.4;color:var(--dim)}
+.frame{width:100%;border:1px solid currentColor;border-radius:6px;height:90px}
+.frame i{display:flex;gap:4px;padding:6px 8px;border-bottom:1px solid currentColor}
+.frame i b{width:7px;height:7px;border:1px solid currentColor;border-radius:50%;display:block}
+.inv{background:var(--ink);color:var(--bg);padding:2px 8px;font-weight:600}
+.term{background:var(--K);color:#E6E4E4;border:1px solid #8E8A8B;border-radius:6px;overflow:hidden}
+.term.paper{background:#fff;color:#231F20;border-color:#231F20}
+.term .bar{display:flex;gap:5px;align-items:center;padding:7px 10px;border-bottom:1px solid currentColor}
+.term .bar i{width:8px;height:8px;border:1px solid currentColor;border-radius:50%}
+.term .bar span{margin-left:auto;font:400 12px/1 'Titillium Web',sans-serif;text-transform:uppercase}
+.term pre{margin:0;padding:16px 18px;font:400 14px/1.55 'IBM Plex Mono',monospace;overflow-x:auto}
+.term .x{background:#fff;color:#231F20;font-weight:600}
+.term.paper .x{background:#231F20;color:#fff}
+.chips{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:1px solid var(--rule);margin-bottom:12px}
+.chip{padding:44px 6px 8px;font:400 12px/1.3 'IBM Plex Mono',monospace;overflow-wrap:anywhere}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{font:600 14px/1 'Titillium Web',sans-serif;text-transform:uppercase;min-height:44px;padding:0 16px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:0;cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.surf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:28px}
+.cap{font-size:13px;text-transform:uppercase;margin-top:10px;color:var(--dim)}
+.cap b{color:var(--ink);font-weight:700}
+.screen{background:var(--K);color:#fff;aspect-ratio:16/10;position:relative;overflow:hidden;border:1px solid #5C5859}
+.grub{display:flex;flex-direction:column;padding:6% 8%;gap:4px}
+.grub .hd{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase;color:#8E8A8B;margin-bottom:auto}
+.grub ol{list-style:none;padding:0;margin:0 0 auto}
+.grub li{display:flex;gap:14px;font-size:clamp(13px,1.5vw,16px);text-transform:uppercase;padding:4px 10px}
+.grub li b{font-weight:600;font-variant-numeric:tabular-nums}
+.grub li.on{background:#fff;color:var(--K)}
+.grub .ft{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12px;text-transform:uppercase;color:#BDBABA;border-top:1px solid #5C5859;padding-top:10px}
+.ply{display:grid;place-items:center}
+.ply .in{width:46%;display:grid;justify-items:center;gap:12px}
+.ply .s{position:relative;width:64%;aspect-ratio:1}
+.ply .s svg{position:absolute;inset:0;width:100%;height:100%}
+.ply .t{font-size:clamp(13px,1.6vw,18px)}
+.ply .pr{width:100%;height:1px;background:#5C5859;position:relative}
+.ply .pr::after{content:"";position:absolute;left:0;top:-1px;height:3px;width:62%;background:#fff}
+.ply .v{position:absolute;bottom:5%;left:0;right:0;text-align:center;font-size:12px;color:#8E8A8B;text-transform:uppercase}
+.gbar{background:var(--K);color:#fff;border:1px solid #5C5859}
+.gbar .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:7px 14px;border-bottom:1px solid #5C5859;font-size:14px;text-transform:uppercase}
+.gbar .top .r{display:flex;justify-content:flex-end;gap:14px}
+.gbar svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.3}
+.desk{display:flex;justify-content:flex-end;padding:18px;min-height:190px;background:repeating-linear-gradient(0deg,transparent 0 23px,#2E2A2B 23px 24px)}
+.note{width:min(340px,100%);background:var(--K);border:1px solid #fff;padding:14px 16px;align-self:flex-start}
+.note .h{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase;color:#BDBABA;margin-bottom:6px}
+.note b{display:block;font-weight:600;text-transform:uppercase}
+.note p{font-size:14px;color:#E6E4E4;margin:4px 0 0}
+.st td:nth-child(3){font-family:'IBM Plex Mono',monospace;font-size:14px;white-space:nowrap}
+.w{font-weight:600;border-bottom:1px solid currentColor}
+.d{color:var(--dim)}
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.rules ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.rules li{padding:10px 0;border-bottom:1px solid var(--soft);font-size:16px}
+.alt{background:var(--soft)}
+footer{font-size:13px;text-transform:uppercase;color:var(--dim)}
+@media(max-width:900px){.motifs{grid-template-columns:repeat(2,minmax(0,1fr))}.chips{grid-template-columns:repeat(4,minmax(0,1fr))}.tgrid,.surf{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cgrid,.modes,.rules{grid-template-columns:minmax(0,1fr)}.cgrid .fig{max-width:300px}.spec{grid-template-columns:minmax(0,1fr)}.spec .m{border-bottom:0;padding-bottom:0}.ramp{grid-template-columns:repeat(4,minmax(0,1fr))}.toc{gap:8px 18px;margin-top:24px}table{font-size:13px}th,td{padding:6px 6px 6px 0}.gbar .top{grid-template-columns:1fr auto;font-size:12px;padding:7px 10px}.gbar .top .c{display:none}.motif{min-height:160px}.term pre{font-size:12px;padding:12px}}
+</style>
+</head>
+<body>
+
+<header class="band cover" id="top">
+<div class="wrap cgrid">
+  <div>
+    <span class="run"><b>000</b> / <span class="nm">m0n0</span> / Style board / Vol 00</span>
+    <h1><span class="nm">m0n0.</span> Ink and paper for Ubuntu</h1>
+    <p class="lede">A strictly monochrome, flat skin for Ubuntu Desktop and Server, from GRUB to the GNOME top bar. Two values, five grays, 1px lines, numbered everything.</p>
+    <ul class="toc">
+      <li><a href="#palette"><b>001</b><span>Palette</span></a></li>
+      <li><a href="#type"><b>002</b><span>Type</span></a></li>
+      <li><a href="#motifs"><b>003</b><span>Motifs</span></a></li>
+      <li><a href="#terminal"><b>004</b><span>Terminal<br>palette</span></a></li>
+      <li><a href="#surfaces"><b>005</b><span>Surfaces</span></a></li>
+      <li><a href="#status"><b>006</b><span>Status without<br>colour</span></a></li>
+      <li><a href="#rules"><b>007</b><span>Rules</span></a></li>
+    </ul>
+  </div>
+  <div class="fig" role="img" aria-label="Wireframe sphere, the skin's mark"><svg class="sphere" viewBox="-110 -110 220 220"></svg></div>
+</div>
+</header>
+
+<section class="band" id="palette"><div class="wrap">
+  <span class="run"><b>001</b> / Palette</span>
+  <h2>Two values. Five grays for hierarchy.</h2>
+  <p>Ink is a warm print black, never #000. Every surface ships in both modes, the way the zine flips between spreads. Grays carry hierarchy only: secondary text, rules, disabled states. They never carry meaning.</p>
+  <div class="modes" id="modes"></div>
+  <div class="ramp" id="ramp"></div>
+  <div class="btns"><button type="button" data-copy="css">Copy CSS tokens</button></div>
+</div></section>
+
+<section class="band alt" id="type"><div class="wrap">
+  <span class="run"><b>002</b> / Type</span>
+  <h2>One family, one mono.</h2>
+  <div class="spec">
+    <div class="m"><b>Display</b>Titillium Web 600, uppercase<br>32 to 48px, line 1.05</div><div class="s-disp">System status</div>
+    <div class="m"><b>Numeral</b>Titillium Web 600, tabular<br>always 3 digits, zero-padded</div><div class="s-num">004 012 134</div>
+    <div class="m"><b>Body</b>Titillium Web 300<br>16 to 17px, line 1.55</div><div>Ubuntu is updated, four packages are waiting, and every service except one is running. Nothing on screen needs a colour to say so.</div>
+    <div class="m"><b>Label / running head</b>Titillium Web 400, uppercase<br>13px</div><div class="s-label"><b>012</b> / Network / Interfaces</div>
+    <div class="m"><b>Mono</b>IBM Plex Mono 400<br>14 to 15px, terminal and code</div><div class="s-mono">$ shasum -a 256 m0n0_0.1.0_all.deb</div>
+  </div>
+  <h3 style="margin-top:36px">Where each face runs</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Surface</th><th>Face</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>GNOME Shell, GTK, GDM</td><td>Titillium Web</td><td>Bundled TTF, set through a gsettings override</td></tr>
+      <tr><td>GRUB</td><td>Titillium Web</td><td>Converted with grub-mkfont at install</td></tr>
+      <tr><td>Plymouth</td><td>Titillium Web</td><td>TTF loaded by a script theme</td></tr>
+      <tr><td>Terminal emulator</td><td>IBM Plex Mono</td><td>Bundled, set as the default profile font</td></tr>
+      <tr><td>Linux console (TTY)</td><td>Terminus</td><td>Bitmap PSF; TrueType cannot run here</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:14px;font-size:15px" class="d">All three faces are under the SIL Open Font License, so they can ship inside the .deb.</p>
+</div></section>
+
+<section class="band" id="motifs"><div class="wrap">
+  <span class="run"><b>003</b> / Motifs</span>
+  <h2>Eight marks, used everywhere.</h2>
+  <div class="motifs">
+    <div class="motif"><h3>Rule</h3><div class="show" style="width:100%;gap:14px"><hr style="width:100%"><hr style="width:100%;border-top-style:dashed"></div><small>1px solid for structure. Dashed for the hidden side of things.</small></div>
+    <div class="motif"><h3>Window frame</h3><div class="show" style="width:100%"><div class="frame"><i><b></b><b></b><b></b></i></div></div><small>Three open circles, 6px corners. The only rounded shape in the system.</small></div>
+    <div class="motif"><h3>Prompt</h3><div class="show" style="font-size:24px">&gt;COMMAND_</div><small>Leading caret, trailing underscore. Titles of dashboards and splash screens.</small></div>
+    <div class="motif"><h3>Bracket tag</h3><div class="show mono" style="font-size:18px">[SY] [CP] [!!]</div><small>Two characters, always. Categories in lists, status in alerts.</small></div>
+    <div class="motif"><h3>Running head</h3><div class="show s-label"><span><b>012</b> / Section</span></div><small>Number, slash, name. Top of every panel and page.</small></div>
+    <div class="motif"><h3>Inversion</h3><div class="show"><span class="inv mono">[!!] FAILED</span></div><small>The loudest thing the system can do. Reserved for failures.</small></div>
+    <div class="motif"><h3>Wireframe</h3><div class="show"><svg class="sphere" viewBox="-110 -110 220 220" style="width:96px;height:96px"></svg></div><small>Line-art objects, solid front, dashed back. Splash, wallpaper, empty states.</small></div>
+    <div class="motif"><h3>Numeral</h3><div class="show s-num">004</div><small>Three digits for sections, menus, boot entries and counters.</small></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="terminal"><div class="wrap">
+  <span class="run"><b>004</b> / Terminal palette</span>
+  <h2>Sixteen colours, all of them gray.</h2>
+  <p>Terminal programs ask for red, green and blue. This palette answers with brightness: alarm colours (red, yellow) map to the brightest values, calm colours (green, blue, cyan) to quieter ones. Our own tools never rely on it; they use brackets and inversion.</p>
+  <div class="tgrid">
+    <div>
+      <h3>Ink mode</h3><div class="chips" id="chipsK"></div>
+      <h3 style="margin-top:20px">Paper mode</h3><div class="chips" id="chipsP"></div>
+      <div class="btns"><button type="button" data-copy="xk">Copy Xresources, ink</button><button type="button" data-copy="xp">Copy Xresources, paper</button></div>
+    </div>
+    <div class="term" data-pal="K">
+      <div class="bar"><i></i><i></i><i></i><span>004 / Terminal</span></div>
+<pre><span style="color:var(--a15)">&gt;srv-01 / ~ / projects _</span> ls -l --color
+<span style="color:var(--a8)">drwxr-xr-x</span>  <b style="color:var(--a4)">core/</b>
+<span style="color:var(--a8)">-rwxr-xr-x</span>  <b style="color:var(--a2)">build.sh</b>
+<span style="color:var(--a8)">-rw-r--r--</span>  README.md
+<span style="color:var(--a8)">lrwxrwxrwx</span>  <span style="color:var(--a6)">latest</span> -&gt; core/
+<span style="color:var(--a15)">&gt;srv-01 / ~ / projects _</span> git diff --stat
+ motd/10-status | 12 <span style="color:var(--a2)">+++++++</span><b style="color:var(--a1)">-----</b>
+ <span style="color:var(--a8)">1 file changed, 7 insertions, 5 deletions</span>
+<span style="color:var(--a15)">&gt;srv-01 / ~ / projects _</span> cat missing.conf
+<b style="color:var(--a1)">cat: missing.conf: No such file or directory</b>
+<span class="x">[!! 001]</span> <span style="color:var(--a15)">&gt;srv-01 / ~ / projects _</span></pre>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="surfaces"><div class="wrap">
+  <span class="run"><b>005</b> / Surfaces</span>
+  <h2>Boot to desktop, one language.</h2>
+  <div class="surf">
+    <div><div class="screen grub">
+      <div class="hd"><span>Boot menu</span><span>GRUB 2.12</span></div>
+      <ol>
+        <li class="on"><b>001</b>Ubuntu</li>
+        <li><b>002</b>Advanced options for Ubuntu</li>
+        <li><b>003</b>Memory test</li>
+        <li><b>004</b>UEFI firmware settings</li>
+      </ol>
+      <div class="ft"><span>&uarr;&darr; Select / Enter boot / E edit</span><span>Auto boot in 05</span></div>
+    </div><div class="cap"><b>005.1</b> / GRUB</div></div>
+    <div><div class="screen ply">
+      <div class="in"><div class="s"><svg class="sphere" viewBox="-110 -110 220 220"></svg></div><div class="t">&gt;BOOTING_</div><div class="pr"></div></div>
+      <div class="v">Ubuntu 26.04 LTS</div>
+    </div><div class="cap"><b>005.2</b> / Plymouth boot splash</div></div>
+  </div>
+  <div class="surf">
+    <div><div class="term"><div class="bar"><i></i><i></i><i></i><span>ssh srv-01</span></div>
+<pre><b>&gt;SRV-01_</b>                      <span style="color:#8E8A8B">001 / SYSTEM STATUS</span>
+
+[SY]  UBUNTU 26.04 LTS        UPTIME 014D 06H
+[CP]  LOAD 0.42 0.38 0.31     [#---------]  12%
+[ME]  6.1 / 32 GB             [##--------]  19%
+[DK]  /  212 / 480 GB         [####------]  44%
+<b style="text-decoration:underline">[UP]  4 PENDING / 0 SECURITY</b>
+[SV]  38 OK / 1 FAILED
+
+<span class="x"> [!!] FAILED / NGINX.SERVICE                    </span></pre></div>
+    <div class="cap"><b>005.3</b> / Login message, ink, one failure</div></div>
+    <div><div class="term paper"><div class="bar"><i></i><i></i><i></i><span>ssh srv-02</span></div>
+<pre><b>&gt;SRV-02_</b>                      <span style="color:#8E8A8B">001 / SYSTEM STATUS</span>
+
+[SY]  UBUNTU 24.04 LTS        UPTIME 120D 02H
+[CP]  LOAD 0.08 0.11 0.09     [----------]   2%
+[ME]  1.9 / 8 GB              [##--------]  24%
+[DK]  /  31 / 120 GB          [###-------]  26%
+[UP]  0 PENDING
+[SV]  24 OK
+
+<span style="color:#8E8A8B">[--]  LAST LOGIN 08 DEC 16:21 FROM 10.0.0.12</span></pre></div>
+    <div class="cap"><b>005.4</b> / Login message, paper, all clear</div></div>
+  </div>
+  <div class="surf">
+    <div><div class="term"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div>
+<pre><b>&gt;srv-01 / ~ / projects _</b>
+<b>&gt;srv-01 / ~ / m0n0</b> <span style="color:#8E8A8B">[GT] main +2</span> <b>_</b>
+<span class="x">[!! 127]</span> <b>&gt;srv-01 / ~ / m0n0 _</b>
+<b>&gt;srv-01 / ~ / m0n0</b> <span style="color:#8E8A8B">[..] 4.2s</span> <b>_</b></pre></div>
+    <div class="cap"><b>005.5</b> / Prompt: plain, in a repo, after a failure, after a slow command</div></div>
+    <div><div class="gbar">
+      <div class="top"><span>Activities</span><span class="c">Tue 08 Dec / 16:25</span><span class="r">
+        <svg viewBox="0 0 16 16" role="img" aria-label="Network"><path d="M1.5 6a9.5 9.5 0 0 1 13 0M4 8.8a6 6 0 0 1 8 0M6.4 11.4a2.6 2.6 0 0 1 3.2 0"/><circle cx="8" cy="13.6" r=".6"/></svg>
+        <svg viewBox="0 0 16 16" role="img" aria-label="Volume"><path d="M2 6h3l4-3v10l-4-3H2zM11.5 5.5a4 4 0 0 1 0 5"/></svg>
+        <svg viewBox="0 0 16 16" role="img" aria-label="Power"><path d="M8 1.5v6M4.6 3.8a5.5 5.5 0 1 0 6.8 0"/></svg>
+      </span></div>
+      <div class="desk"><div class="note"><div class="h"><span>[UP] Updates</span><span>16:24</span></div><b>4 updates ready</b><p>0 security. Install now or at next shutdown.</p></div></div>
+    </div>
+    <div class="cap"><b>005.6</b> / GNOME top bar and notification</div></div>
+  </div>
+  <p class="d" style="font-size:15px">Host names, figures and addresses in these mock-ups are sample values.</p>
+</div></section>
+
+<section class="band alt" id="status"><div class="wrap">
+  <span class="run"><b>006</b> / Status without colour</span>
+  <h2>Loudness comes from weight and inversion.</h2>
+  <div class="scroll"><table class="st">
+    <thead><tr><th>State</th><th>Treatment</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Info</td><td>Dim gray, regular</td><td><span class="d">[--] LAST LOGIN 16:21</span></td></tr>
+      <tr><td>OK</td><td>Plain ink, regular</td><td>[OK] 38 SERVICES</td></tr>
+      <tr><td>Busy</td><td>Trailing cursor</td><td>[..] APT UPDATE _</td></tr>
+      <tr><td>Warn</td><td>Semibold, underlined</td><td><span class="w">[!] 4 UPDATES PENDING</span></td></tr>
+      <tr><td>Fail</td><td>Inverted block, full width</td><td><span class="inv">[!!] NGINX.SERVICE</span></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="rules"><div class="wrap">
+  <span class="run"><b>007</b> / Rules</span>
+  <h2>What the skin never does.</h2>
+  <div class="rules">
+    <div><h3>Always</h3><ul>
+      <li>Ink #231F20 and paper #FFFFFF, plus the five grays</li>
+      <li>1px strokes; dashed only for hidden or inactive</li>
+      <li>Uppercase for headings and labels, sentence case for body</li>
+      <li>Three-digit numbering on menus, sections and counters</li>
+      <li>Status through brackets, weight and inversion</li>
+      <li>Both modes for every surface</li>
+    </ul></div>
+    <div><h3>Never</h3><ul>
+      <li>Any hue, including for errors and success</li>
+      <li>Gradients, shadows, blur or translucency</li>
+      <li>Filled or multicolour icons; line icons only</li>
+      <li>Corner radius anywhere but the window frame</li>
+      <li>Emoji, mascots or colour photography</li>
+      <li>A third typeface</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap"><hr style="margin-bottom:18px"><span>000 / <span class="nm">m0n0</span> / Style board / Vol 00. Design language inspired by the NODE zine; this project uses none of its names, marks or artwork.</span></div></footer>
+
+<script>
+{
+const GR=[['ink','#231F20'],['gray-1','#3A3637'],['gray-2','#5C5859'],['gray-3','#8E8A8B'],['gray-4','#BDBABA'],['gray-5','#E6E4E4'],['paper','#FFFFFF']];
+const ROLES={ink:[['bg','#231F20'],['surface','#2E2A2B'],['rule','#5C5859'],['text-dim','#BDBABA'],['text','#FFFFFF']],paper:[['bg','#FFFFFF'],['surface','#F2F0F0'],['rule','#231F20'],['text-dim','#5C5859'],['text','#231F20']]};
+const NAMES=['black','red','green','yellow','blue','magenta','cyan','white','br.black','br.red','br.green','br.yellow','br.blue','br.magenta','br.cyan','br.white'];
+const PAL={K:{bg:'#231F20',fg:'#E6E4E4',c:['#231F20','#FFFFFF','#A8A4A5','#F2F0F0','#8E8A8B','#BDBABA','#CFCCCC','#E6E4E4','#5C5859','#FFFFFF','#C4C1C1','#FFFFFF','#A8A4A5','#D9D6D6','#E6E4E4','#FFFFFF']},
+P:{bg:'#FFFFFF',fg:'#231F20',c:['#231F20','#000000','#5C5859','#1A1718','#706C6D','#4A4647','#3A3637','#BDBABA','#8E8A8B','#000000','#4A4647','#000000','#5C5859','#3A3637','#2E2A2B','#E6E4E4']}};
+const lum=h=>{const n=parseInt(h.slice(1),16);return (n>>16)*.299+((n>>8)&255)*.587+(n&255)*.114};
+const txt=h=>lum(h)>140?'#231F20':'#FFFFFF';
+document.getElementById('modes').innerHTML=Object.entries(ROLES).map(([m,rs])=>`<div class="mode ${m}"><h3>${m} mode</h3><div class="roles">${rs.map(([r,h])=>`<div class="role"><i style="background:${h}"></i><small>${r}<br>${h}</small></div>`).join('')}</div></div>`).join('');
+document.getElementById('ramp').innerHTML=GR.map(([n,h])=>`<div style="background:${h};color:${txt(h)}">${n}<br>${h}</div>`).join('');
+const chips=(id,p)=>{document.getElementById(id).innerHTML=p.c.map((h,i)=>`<div class="chip" style="background:${h};color:${txt(h)}">${String(i).padStart(2,'0')} ${NAMES[i]}<br>${h}</div>`).join('')};
+chips('chipsK',PAL.K);chips('chipsP',PAL.P);
+document.querySelectorAll('.term[data-pal]').forEach(t=>PAL[t.dataset.pal].c.forEach((h,i)=>t.style.setProperty('--a'+i,h)));
+const xres=p=>`*.background: ${p.bg}\n*.foreground: ${p.fg}\n*.cursorColor: ${p.fg}\n`+p.c.map((h,i)=>`*.color${i}: ${h}`).join('\n');
+const SNIP={css:':root{\n'+GR.map(([n,h])=>`  --${n}: ${h};`).join('\n')+'\n}',xk:xres(PAL.K),xp:xres(PAL.P)};
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const o=b.textContent;try{await navigator.clipboard.writeText(SNIP[b.dataset.copy]);b.textContent='Copied'}catch(e){b.textContent='Copy blocked'}setTimeout(()=>{b.textContent=o},1600)}));
+const R=100,E=.38,N=11;
+const spheres=[...document.querySelectorAll('svg.sphere')];
+const draw=t=>{let s='';for(let i=0;i<N;i++){const f=((i+t)%N)/N;const la=(f*2-1)*Math.PI/2*.98;const cy=-R*Math.sin(la)*Math.cos(E),rx=R*Math.cos(la),ry=rx*Math.sin(E);if(rx<2)continue;
+s+=`<path d="M${-rx} ${cy}A${rx} ${ry} 0 0 0 ${rx} ${cy}"/><path class="bk" d="M${-rx} ${cy}A${rx} ${ry} 0 0 1 ${rx} ${cy}"/>`}
+const g=`<g class="sph" transform="rotate(-24)"><circle r="${R}"/>${s}</g>`;spheres.forEach(v=>{v.innerHTML=g})};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0=null;const tick=ts=>{if(t0===null)t0=ts;draw(((ts-t0)/2600)%N);requestAnimationFrame(tick)};
+draw(.5);if(!still)requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

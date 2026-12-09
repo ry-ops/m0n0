@@ -1,0 +1,55 @@
+#!/bin/bash
+# M0N0 / 001 SYSTEM STATUS. Monochrome login dashboard.
+# Only bold, dim, underline and inverse: it inherits the terminal's own ink and paper.
+W=52
+B=$'\e[1m'; D=$'\e[2m'; U=$'\e[4m'; I=$'\e[7m'; R=$'\e[0m'
+
+bar() { local p=$1 n; n=$(( (p + 5) / 10 )); (( n > 10 )) && n=10
+  printf '[%s%s]' "$(printf '%*s' "$n" '' | tr ' ' '#')" "$(printf '%*s' $((10-n)) '' | tr ' ' '-')"; }
+row() { printf '%-4s  %-24s%s\n' "$1" "$2" "$3"; }
+
+host=$(hostname -s | tr '[:lower:]' '[:upper:]')
+. /etc/os-release
+os="$(echo "$NAME $VERSION_ID" | tr '[:lower:]' '[:upper:]')"; [[ $VERSION == *LTS* ]] && os="$os LTS"
+
+read -r up _ < /proc/uptime; up=${up%.*}
+uptime=$(printf '%03dD %02dH' $((up/86400)) $(((up%86400)/3600)))
+
+read -r l1 l5 l15 _ < /proc/loadavg
+cores=$(nproc); cpu=$(awk -v l="$l1" -v c="$cores" 'BEGIN{p=int(l/c*100+.5); if(p>100)p=100; print p}')
+
+mt=$(awk '/^MemTotal/{print $2}' /proc/meminfo); ma=$(awk '/^MemAvailable/{print $2}' /proc/meminfo)
+mu=$((mt-ma)); mp=$((mu*100/mt))
+mem=$(awk -v u="$mu" -v t="$mt" 'BEGIN{printf "%.1f / %.0f GB", u/1048576, t/1048576}')
+
+read -r dsize dused dpct < <(df -P -BG / | awk 'NR==2{gsub("G","",$2);gsub("G","",$3);gsub("%","",$5);print $2,$3,$5}')
+
+ups=$(apt-get -s -o Debug::NoLocking=1 upgrade 2>/dev/null | grep '^Inst' || true)
+upn=$(grep -c . <<<"$ups"); [[ -z $ups ]] && upn=0
+sec=$(grep -ci security <<<"$ups"); [[ -z $ups ]] && sec=0
+
+failed=()
+if [[ -d /run/systemd/system ]]; then
+  mapfile -t failed < <(systemctl --failed --no-legend --plain 2>/dev/null | awk '{print $1}')
+  okn=$(systemctl list-units --type=service --state=running --no-legend 2>/dev/null | wc -l)
+  sv="$okn OK"
+else
+  sv="N/A / NO SYSTEMD"
+fi
+[[ -e /etc/m0n0/demo-fail ]] && failed+=("DEMO.SERVICE")
+(( ${#failed[@]} )) && sv="$sv / ${#failed[@]} FAILED"
+
+echo
+printf '%s%-33s%s%s%19s%s\n' "$B" ">${host}_" "$R" "$D" "001 / SYSTEM STATUS" "$R"
+echo
+row "[SY]" "$os" "UPTIME $uptime"
+row "[CP]" "LOAD $l1 $l5 $l15" "$(bar "$cpu") $(printf '%3d%%' "$cpu")"
+row "[ME]" "$mem" "$(bar "$mp") $(printf '%3d%%' "$mp")"
+row "[DK]" "/  $dused / $dsize GB" "$(bar "$dpct") $(printf '%3d%%' "$dpct")"
+if (( upn > 0 )); then printf '%s%s%s\n' "$B$U" "[UP]  $upn PENDING / $sec SECURITY" "$R"
+else row "[UP]" "0 PENDING" ""; fi
+row "[SV]" "$sv" ""
+for f in "${failed[@]}"; do
+  echo; printf "%s %-$((W-1))s%s\n" "$I" "[!!] FAILED / $(tr '[:lower:]' '[:upper:]' <<<"$f")" "$R"
+done
+echo
