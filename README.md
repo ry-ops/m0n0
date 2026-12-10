@@ -25,12 +25,12 @@
 >m0n0_                                         001 / INSTALL
 ```
 
-Install the latest release from GitHub ([v0.2.0](https://github.com/ry-ops/m0n0/releases/tag/v0.2.0), pre-release).
+Install the latest release from GitHub ([v0.2.1](https://github.com/ry-ops/m0n0/releases/tag/v0.2.1), pre-release).
 
 Kubuntu 26.04 desktop (Plasma 6): everything, from boot menu to terminal prompt.
 
 ```sh
-v=0.2.0; base=https://github.com/ry-ops/m0n0/releases/download/v$v
+v=0.2.1; base=https://github.com/ry-ops/m0n0/releases/download/v$v
 wget -q $base/SHA256SUMS $(for p in m0n0 m0n0-server m0n0-plasma m0n0-fonts m0n0-grub-theme m0n0-plymouth-theme; do echo $base/${p}_${v}_all.deb; done)
 sha256sum -c SHA256SUMS
 sudo apt install ./m0n0*_${v}_all.deb
@@ -41,7 +41,7 @@ Then choose **m0n0 ink** or **m0n0 paper** in System Settings > Colors & Themes 
 Ubuntu Server: the login dashboard and prompt only.
 
 ```sh
-v=0.2.0; base=https://github.com/ry-ops/m0n0/releases/download/v$v
+v=0.2.1; base=https://github.com/ry-ops/m0n0/releases/download/v$v
 wget -q $base/SHA256SUMS $base/m0n0-server_${v}_all.deb
 sha256sum -c --ignore-missing SHA256SUMS
 sudo apt install ./m0n0-server_${v}_all.deb
@@ -60,12 +60,12 @@ Or build it yourself:
 
 ```sh
 ./tools/build-deb.sh
-sudo apt install ./dist/m0n0*_0.2.0_all.deb
+sudo apt install ./dist/m0n0*_0.2.1_all.deb
 ```
 
 Opt out of the prompt with `export M0N0_PROMPT=0` or `touch ~/.config/m0n0/no-prompt`. Recolour your terminal with `m0n0-palette ink`, `paper` or `reset`. Choosing another global theme puts your own fonts, widget style, Konsole profile and wallpaper back. `sudo apt purge 'm0n0*'` restores the rest.
 
-Status: 0.2.0 is tested on Kubuntu 26.04 (Plasma 6.6) and Ubuntu Server 24.04. Known gaps: Breeze icons stay as they are (filled folders, colour app icons); the GRUB entries are not numbered.
+Status: 0.2.1 is tested on Kubuntu 26.04 (Plasma 6.6) and Ubuntu Server 24.04. Known gaps: Breeze icons stay as they are (filled folders, colour app icons); the GRUB entries are not numbered.
 
 License: [MIT](LICENSE). Fonts: [Titillium Web](https://fonts.google.com/specimen/Titillium+Web) and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono), both under the SIL Open Font License (see `design/fonts/`).
 Design language inspired by the [NODE](https://n-o-d-e.net) zine; m0n0 uses none of its names, marks or artwork.

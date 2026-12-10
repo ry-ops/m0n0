@@ -1,3 +1,12 @@
+m0n0 (0.2.1) resolute; urgency=medium
+
+  * m0n0-plymouth-theme: drop the dependency on initramfs-tools. Kubuntu
+    26.04 builds its initramfs with dracut, which conflicts with
+    initramfs-tools, so installing 0.2.0 replaced dracut. dracut provides
+    update-initramfs, which the postinst already calls when present.
+
+ -- ry-ops <ry-ops@users.noreply.github.com>  Thu, 10 Dec 2026 13:00:00 +0000
+
 m0n0 (0.2.0) resolute; urgency=medium
 
   * Desktop: m0n0-plasma with two Plasma global themes (ink, paper), a

@@ -67,11 +67,12 @@ Description: monochrome GRUB boot menu for m0n0
 
 Package: m0n0-plymouth-theme
 Architecture: all
-Depends: ${misc:Depends}, plymouth, plymouth-label, initramfs-tools
+Depends: ${misc:Depends}, plymouth, plymouth-label
 Description: monochrome Plymouth boot splash for m0n0
  Ink background, the wireframe sphere, >BOOTING_ and a 1px progress rule;
  the disk-passphrase prompt uses the same field and rule. Registered as the
- default.plymouth alternative with priority 200.
+ default.plymouth alternative with priority 200; the initramfs is rebuilt
+ with whichever generator the system uses (dracut or initramfs-tools).
 
 Package: m0n0
 Architecture: all
