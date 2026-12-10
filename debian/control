@@ -39,8 +39,8 @@ Package: m0n0-plasma
 Architecture: all
 Depends: ${misc:Depends}, m0n0-fonts (= ${binary:Version}), fonts-ibm-plex,
  plasma-workspace (>= 4:6.0), kwin-style-aurorae, qt-style-kvantum,
- libkf6config-bin, dbus-bin
-Recommends: sddm, konsole
+ libkf6config-bin, dbus-bin, breeze-icon-theme, breeze-cursor-theme
+Recommends: sddm, konsole, sound-theme-freedesktop
 Description: monochrome, flat global theme for KDE Plasma (Kubuntu)
  m0n0 is a strictly monochrome, flat skin for Ubuntu. This package is the
  Plasma desktop: two global themes, m0n0 ink and m0n0 paper, listed in
@@ -50,6 +50,10 @@ Description: monochrome, flat global theme for KDE Plasma (Kubuntu)
   * a Kvantum widget style: square, 1px rules, no gradients or shadows
   * a Plasma style for panels, menus and tooltips
   * an Aurorae window frame with three open circles
+  * line icons (places, file types, devices, apps, settings) that follow
+    the colour scheme; anything not drawn comes from Breeze
+  * a flat cursor theme: paper shapes with an ink edge
+  * a sound theme of short, quiet sine tones
   * the wireframe-sphere wallpaper, the login splash, Konsole colours
   * Titillium Web and IBM Plex Mono as the interface and fixed fonts
  .
@@ -74,12 +78,24 @@ Description: monochrome Plymouth boot splash for m0n0
  default.plymouth alternative with priority 200; the initramfs is rebuilt
  with whichever generator the system uses (dracut or initramfs-tools).
 
+Package: m0n0-wallpapers
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Enhances: plasma-workspace
+Description: five monochrome SVG wallpapers from m0n0
+ Line drawings in ink and paper, each with a light and a dark variant
+ (Plasma picks the one that matches the colour scheme): horizon, orbit,
+ drift, moire and field. SVG, so they stay sharp at any resolution.
+ They appear in Plasma's wallpaper settings.
+
 Package: m0n0
 Architecture: all
 Depends: ${misc:Depends}, m0n0-server (= ${binary:Version}),
  m0n0-plasma (= ${binary:Version}), m0n0-grub-theme (= ${binary:Version}),
- m0n0-plymouth-theme (= ${binary:Version})
+ m0n0-plymouth-theme (= ${binary:Version}),
+ m0n0-wallpapers (= ${binary:Version})
 Description: monochrome skin for Ubuntu (Kubuntu desktop), metapackage
  This metapackage installs every part of m0n0: the server login
  dashboard and prompt, the Plasma global themes and login screen, the
- GRUB menu and the boot splash.
+ GRUB menu, the boot splash and the extra wallpapers.

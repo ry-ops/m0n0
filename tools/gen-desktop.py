@@ -4,7 +4,8 @@
 Usage: tools/gen-desktop.py OUTDIR
 Writes SVG sources and renders PNGs (rsvg-convert, Pillow for JPEG) for:
 wallpapers, the Plasma style, the Aurorae window frame, the Kvantum widget
-style, KSplash, SDDM, GRUB, Plymouth and the global-theme previews.
+style, KSplash, SDDM, GRUB, Plymouth and the global-theme previews, plus
+the icon, cursor and sound themes and the extra wallpapers (gen_*.py).
 Everything is drawn here: no third-party artwork.
 """
 import json, math, os, shutil, subprocess, sys
@@ -442,6 +443,16 @@ def main():
     sddm_assets()
     grub_assets()
     plymouth_assets()
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gen_icons, gen_cursors, gen_sounds, gen_wallpapers
+    gen_icons.build(OUT, ROOT, {"ink": ("m0n0 ink", PAPER, "breeze-dark,hicolor"),
+                                # paper's own stroke is a dark gray, not ink: Plasma recolours it to the
+                                # scheme's text colour, and the gray stays visible where it does not
+                                # (the icon chooser's preview on a dark scheme)
+                                "paper": ("m0n0 paper", G2, "breeze,hicolor")}, INK, PAPER)
+    gen_cursors.build(OUT, os.path.join(ROOT, "desktop", "fonts", "titillium-web", "TitilliumWeb-SemiBold.ttf"))
+    gen_sounds.build(OUT)
+    gen_wallpapers.build(OUT, {k: dict(v, bg=MODES[k]["bg"]) for k, v in MODES.items()}, sphere)
     shutil.rmtree(os.path.join(OUT, ".fontconfig"), ignore_errors=True)
     print("generated", OUT)
 

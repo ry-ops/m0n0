@@ -1,3 +1,21 @@
+m0n0 (0.2.2) resolute; urgency=medium
+
+  * m0n0-plasma: icon themes m0n0-ink and m0n0-paper: monochrome line icons
+    for places, file types, devices, apps, settings and menu categories,
+    recoloured with the colour scheme; Breeze covers the rest.
+  * m0n0-plasma: m0n0 cursor theme (flat paper shapes, ink edge), written
+    as Xcursor files at build time; breeze_cursors covers the rest.
+  * m0n0-plasma: m0n0 sound theme, short sine tones under the freedesktop
+    event names. Global themes set icons, cursor and sounds; the SDDM login
+    screen uses the m0n0 cursor.
+  * m0n0-plasma: the global themes name the Aurorae v2 decoration engine,
+    which handles SVG Aurorae themes in Plasma 6.6 (System Settings showed
+    no decoration selected and could rewrite the engine).
+  * New package m0n0-wallpapers: five SVG wallpapers (horizon, orbit,
+    drift, moire, field), each with light and dark variants.
+
+ -- ry-ops <ry-ops@users.noreply.github.com>  Thu, 10 Dec 2026 18:00:00 +0000
+
 m0n0 (0.2.1) resolute; urgency=medium
 
   * m0n0-plymouth-theme: drop the dependency on initramfs-tools. Kubuntu

@@ -11,3 +11,7 @@ build/desktop/plasma/wallpapers/m0n0 usr/share/wallpapers/
 build/desktop/plasma/sddm/m0n0 usr/share/sddm/themes/
 build/desktop/plasma/sddm/90-m0n0.conf usr/share/m0n0/sddm/
 build/desktop/plasma/bin/m0n0-plasma-sync usr/lib/m0n0/
+build/desktop/icons/m0n0-ink usr/share/icons/
+build/desktop/icons/m0n0-paper usr/share/icons/
+build/desktop/icons/m0n0 usr/share/icons/
+build/desktop/sounds/m0n0 usr/share/sounds/

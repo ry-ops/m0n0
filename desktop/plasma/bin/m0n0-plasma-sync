@@ -2,8 +2,8 @@
 # m0n0-plasma-sync: finish applying a m0n0 global theme for this user.
 #
 # A Plasma global theme sets colours, widget style, Plasma style, window frame,
-# icons, cursor, splash and wallpaper, but not fonts, the Kvantum theme or the
-# Konsole profile. This runs at login and whenever ~/.config/kdeglobals changes
+# icons, cursor, splash and wallpaper, but not fonts, the Kvantum theme, the
+# sound theme or the Konsole profile. This runs at login and whenever ~/.config/kdeglobals changes
 # (systemd user path unit). When the global theme is m0n0 ink or paper it saves
 # the user's own values once, then sets m0n0's; when the user picks another
 # global theme it puts the saved values back. Nothing happens for users who
@@ -51,14 +51,15 @@ notify() {
 }
 
 if [ -n "$mode" ]; then
-  [ "$applied" = "$mode" ] && exit 0
+  # (also re-run when the sound theme is missing: 0.2.1 did not set it)
+  [ "$applied" = "$mode" ] && [ "$(r kdeglobals Sounds Theme)" = m0n0 ] && exit 0
   mkdir -p "$state"
   if [ -z "$applied" ]; then
     : > "$state/saved"
     while IFS= read -r k; do
       f=${k%%:*}; rest=${k#*:}; g=${rest%:*}; key=${rest##*:}
       printf '%s\t%s\n' "$k" "$(r "$f" "$g" "$key")" >> "$state/saved"
-    done < <(printf '%s\n' "kdeglobals:General:font" "kdeglobals:General:menuFont" "kdeglobals:General:toolBarFont" "kdeglobals:General:smallestReadableFont" "kdeglobals:General:fixed" "kdeglobals:WM:activeFont" "konsolerc:Desktop Entry:DefaultProfile")
+    done < <(printf '%s\n' "kdeglobals:General:font" "kdeglobals:General:menuFont" "kdeglobals:General:toolBarFont" "kdeglobals:General:smallestReadableFont" "kdeglobals:General:fixed" "kdeglobals:WM:activeFont" "kdeglobals:Sounds:Theme" "konsolerc:Desktop Entry:DefaultProfile")
     kv=$(r Kvantum/kvantum.kvconfig General theme); printf 'kvantum\t%s\n' "$kv" >> "$state/saved"
     printf 'wallpaper\t%s\n' "$(wallpaper_get)" >> "$state/saved"
   fi
@@ -69,6 +70,7 @@ if [ -n "$mode" ]; then
   w kdeglobals General smallestReadableFont "Titillium Web,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
   w kdeglobals General fixed "IBM Plex Mono,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
   w kdeglobals WM activeFont "Titillium Web,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1"
+  w kdeglobals Sounds Theme m0n0
   w konsolerc "Desktop Entry" DefaultProfile "m0n0-$mode.profile"
   mkdir -p "$cfg/Kvantum"
   if [ "$mode" = ink ]; then kvt=M0n0Ink; else kvt=M0n0Paper; fi
@@ -92,6 +94,8 @@ elif [ -n "$applied" ]; then
       w "$f" "$g" "$key" "$v"
     done < "$state/saved"
   fi
+  # set by m0n0 after the values were saved (upgrade from 0.2.1): drop it
+  grep -q "^kdeglobals:Sounds:Theme	" "$state/saved" 2>/dev/null || w kdeglobals Sounds Theme ""
   rm -rf "$state"
   notify
 fi

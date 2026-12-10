@@ -5,7 +5,7 @@ widgetStyle=kvantum
 ColorScheme=M0n0Paper
 
 [kdeglobals][Icons]
-Theme=breeze
+Theme=m0n0-paper
 
 [plasmarc][Theme]
 name=m0n0
@@ -14,7 +14,7 @@ name=m0n0
 Image=m0n0
 
 [kcminputrc][Mouse]
-cursorTheme=breeze_cursors
+cursorTheme=m0n0
 
 [kwinrc][WindowSwitcher]
 LayoutName=org.kde.breeze.desktop
@@ -23,8 +23,11 @@ LayoutName=org.kde.breeze.desktop
 LayoutName=org.kde.breeze.desktop
 
 [kwinrc][org.kde.kdecoration2]
-library=org.kde.kwin.aurorae
+library=org.kde.kwin.aurorae.v2
 theme=__aurorae__svg__m0n0-paper
+
+[kdeglobals][Sounds]
+Theme=m0n0
 
 [KSplash]
 Theme=io.github.ryops.m0n0.paper

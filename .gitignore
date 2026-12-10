@@ -4,3 +4,4 @@ lab/labkey*
 dist/
 lab/*.deb
 build/
+__pycache__/

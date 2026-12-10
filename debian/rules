@@ -6,4 +6,4 @@ override_dh_auto_build:
 	python3 tools/gen-desktop.py build/desktop
 
 override_dh_auto_clean:
-	rm -rf build
+	rm -rf build tools/__pycache__
