@@ -10,7 +10,8 @@ So this script:
   - wraps the board's own HTML and CSS in an SVG <foreignObject>.
 
 The board stays the single source of truth: data is read from its <script>.
-Needs Google Chrome (headless) to measure the page height.
+Needs Google Chrome (headless) to measure the page height; set CHROME to
+point at it if it is not found.
 
 Usage: tools/build-readme-svg.py
 """
@@ -30,7 +31,16 @@ SRC = ROOT / "design" / "style-board.html"
 FONTS = ROOT / "design" / "fonts"
 OUT = ROOT / "assets" / "readme"
 WIDTH = 1280
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+import os
+import shutil
+
+# Chrome: $CHROME, else the macOS app, else google-chrome or chromium on PATH.
+CHROME = os.environ.get("CHROME") or next(
+    (c for c in ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                 shutil.which("google-chrome"), shutil.which("chromium"))
+     if c and os.path.exists(c)),
+    None,
+)
 
 FONT_FILES = [
     ("Titillium Web", 300, "TitilliumWeb-300.woff2"),
@@ -206,6 +216,8 @@ def measure(css, body):
     )
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as fh:
         fh.write(page)
+    if not CHROME:
+        sys.exit("Google Chrome not found: set CHROME to its path")
     dom = subprocess.run(
         [CHROME, "--headless=new", "--disable-gpu", f"--window-size={WIDTH},1000",
          "--virtual-time-budget=4000", "--dump-dom", "file://" + fh.name],
