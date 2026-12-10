@@ -175,7 +175,7 @@ install_pkgs() {  # install_pkgs pkg...
     files+=("$tmp/$f")
   done
   (cd "$tmp" && sha256sum --quiet -c selected) || die "Checksum mismatch: nothing was installed."
-  ok "checksums verified (${#files[@]} files)"
+  if [ ${#files[@]} -eq 1 ]; then ok "checksum verified (1 file)"; else ok "checksums verified (${#files[@]} files)"; fi
   step "apt-get update"
   as_root apt-get update -qq || die "apt-get update failed."
   step "apt-get install"
@@ -368,7 +368,18 @@ case $MODE in
     ;;
   update) ;;
   remove)
-    msg="Purge these packages?\n\n  ${INSTALLED[*]}\n\nThe stock login messages, boot menu and boot splash come back."
+    msg="Purge these packages?\n"
+    for p in "${INSTALLED[@]}"; do msg+="\n  $p"; done
+    back=()
+    [[ " ${INSTALLED[*]} " == *" m0n0-server "* ]] && back+=("login messages")
+    [[ " ${INSTALLED[*]} " == *" m0n0-plasma "* ]] && back+=("login screen")
+    [[ " ${INSTALLED[*]} " == *" m0n0-grub-theme "* ]] && back+=("boot menu")
+    [[ " ${INSTALLED[*]} " == *" m0n0-plymouth-theme "* ]] && back+=("boot splash")
+    case ${#back[@]} in
+      0) ;;
+      1) msg+="\n\nThe stock ${back[0]} come back." ;;
+      *) last=${back[-1]}; unset 'back[-1]'; msg+="\n\nThe stock $(IFS=,; echo "${back[*]}" | sed 's/,/, /g') and $last come back." ;;
+    esac
     wt --title "$(title "003 / REMOVE")" --yes-button "Remove" --no-button "Quit" --defaultno --yesno "$msg" "$(fit "$msg" 7)" $W || exit 0
     if [ -n "$IN_SESSION" ]; then
       case $(lnf_current) in io.github.ryops.m0n0.*)
@@ -377,11 +388,12 @@ case $MODE in
           to=$(wt --title "$(title "004 / GLOBAL THEME")" --ok-button "Switch" --cancel-button "Quit" --notags --menu \
             "A m0n0 global theme is in use. Switch to another first, so m0n0 puts your own fonts, widget style, sounds and wallpaper back:" \
             $H $W $(( ${#opts[@]} / 2 > 8 ? 8 : ${#opts[@]} / 2 )) "${opts[@]}") || exit 0
-          clear; leave_m0n0_theme "$to"
+          clear; switched=1; leave_m0n0_theme "$to"
         fi ;;
       esac
     fi
-    clear; remove_all
+    [ -n "${switched:-}" ] || clear
+    remove_all
     printf '\n'; exit 0
     ;;
 esac
@@ -410,7 +422,7 @@ fi
 done_msg="m0n0 $VERSION is installed."
 [ -n "$DRY" ] && done_msg="Dry run finished: nothing was downloaded or changed."
 n=$(next_boot_note "${PK[@]}"); [ -n "$n" ] && done_msg+="\n\n$n"
-[[ " ${PK[*]} " == *" m0n0-server "* ]] && done_msg+="\n\nThe prompt starts in new terminals. Turn it off with: export M0N0_PROMPT=0"
+[[ " ${PK[*]} " == *" m0n0-server "* ]] && done_msg+="\n\nThe prompt starts in new terminals. To turn it off:\n\n  export M0N0_PROMPT=0"
 done_msg+="\n\nRemove it any time: bash install.sh --remove"
 wt --title "$(title "006 / DONE")" --msgbox "$done_msg" "$(fit "$done_msg" 7)" $W || true
 # no clear: the install log above stays readable
