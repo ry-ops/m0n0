@@ -16,7 +16,8 @@ Current release: 0.2.4 (pre-release), tested on Kubuntu 26.04 (Plasma 6.6) and U
 
 ## Use
 
-- Install: download the .deb files and SHA256SUMS from https://github.com/ry-ops/m0n0/releases, run `sha256sum -c SHA256SUMS`, then `sudo apt install ./m0n0*_0.2.4_all.deb`.
+- Install with the installer: `wget https://raw.githubusercontent.com/ry-ops/m0n0/main/install.sh`, then `bash install.sh` (menus) or `bash install.sh --all` / `--parts plasma,grub,plymouth,wallpapers,server` / `--server`. It also updates (`--update`) and removes (`--remove`), and checks every package against SHA256SUMS.
+- Install by hand: download the .deb files and SHA256SUMS from https://github.com/ry-ops/m0n0/releases, run `sha256sum -c SHA256SUMS`, then `sudo apt install ./m0n0*_0.2.4_all.deb`.
 - Apply: System Settings > Colors & Themes > Global Theme > m0n0 ink or m0n0 paper.
 - Turn off the prompt: `export M0N0_PROMPT=0` or create `~/.config/m0n0/no-prompt`.
 - Uninstall: choose another global theme (m0n0 restores your fonts, widget style, sound theme, Konsole profile and wallpaper), then `sudo apt purge 'm0n0*'`.

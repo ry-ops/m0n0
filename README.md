@@ -25,6 +25,7 @@
 | `tools/build-deb.sh` | Builds the `.deb` packages in an Ubuntu 24.04 container (needs Docker). Output: `dist/`. |
 | `tools/test-deb.sh` | Lifecycle test for `m0n0-server`: install, reinstall, remove and purge on a fresh Ubuntu 24.04 container; proves purge restores the system exactly. Run `build-deb.sh` first. |
 | `tools/build-readme-svg.py` | Regenerates the README image from the board (needs Google Chrome or Chromium; set `CHROME` if it is not found). |
+| `install.sh` | The installer: menus (or options) to install everything or only some parts, update, or remove m0n0. Downloads from the GitHub release and checks `SHA256SUMS`. |
 | `lab/` | Ubuntu 24.04 over SSH with the real `m0n0-server` package installed (needs Docker): `lab/run.sh`, then `ssh -p 2222 user@localhost` (password `m0n0`). |
 
 ```
@@ -33,7 +34,17 @@
 
 Install the latest release from GitHub ([v0.2.4](https://github.com/ry-ops/m0n0/releases/tag/v0.2.4), pre-release).
 
-Kubuntu 26.04 desktop (Plasma 6): everything, from boot menu to terminal prompt.
+The installer has menus to install everything or only the parts you want, and to update or remove m0n0 later. Run it as yourself; it asks for sudo to install. It downloads the packages from the release and checks them against `SHA256SUMS` before installing.
+
+```sh
+wget https://raw.githubusercontent.com/ry-ops/m0n0/main/install.sh
+less install.sh    # read it first
+bash install.sh    # menus; bash install.sh --help for options
+```
+
+Options skip the menus: `--all`, `--parts plasma,grub,plymouth,wallpapers,server`, `--server`, `--update`, `--remove`, `--apply ink|paper`, `--yes`, `--dry-run`.
+
+Or by hand. Kubuntu 26.04 desktop (Plasma 6): everything, from boot menu to terminal prompt.
 
 ```sh
 v=0.2.4; base=https://github.com/ry-ops/m0n0/releases/download/v$v

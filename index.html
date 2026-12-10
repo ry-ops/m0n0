@@ -56,7 +56,7 @@
         {"@type": "Question", "name": "Does m0n0 work on Ubuntu with GNOME?",
          "acceptedAnswer": {"@type": "Answer", "text": "Only the m0n0-server package: the login dashboard, the bash prompt and m0n0-palette work on any Ubuntu, desktop or server. The desktop theme is built for KDE Plasma 6, as on Kubuntu."}},
         {"@type": "Question", "name": "How do I install m0n0?",
-         "acceptedAnswer": {"@type": "Answer", "text": "Download the .deb packages and SHA256SUMS from the GitHub release, check them with sha256sum -c SHA256SUMS, and install them with sudo apt install ./m0n0*_0.2.4_all.deb. Then choose m0n0 ink or m0n0 paper in System Settings > Colors & Themes > Global Theme."}},
+         "acceptedAnswer": {"@type": "Answer", "text": "Download the installer from https://raw.githubusercontent.com/ry-ops/m0n0/main/install.sh and run it with bash install.sh. Its menus install everything or only the parts you want, check each package against the release's SHA256SUMS, and offer to apply m0n0 ink or m0n0 paper. By hand: download the .deb packages and SHA256SUMS from the GitHub release, check them with sha256sum -c SHA256SUMS, install them with sudo apt install ./m0n0*_0.2.4_all.deb, then choose m0n0 ink or m0n0 paper in System Settings > Colors & Themes > Global Theme."}},
         {"@type": "Question", "name": "How do I switch between the dark and light versions?",
          "acceptedAnswer": {"@type": "Answer", "text": "m0n0 ink is the dark global theme and m0n0 paper the light one. Pick either in System Settings > Colors & Themes > Global Theme. In a terminal, m0n0-palette ink or m0n0-palette paper repaints the 16 terminal colours, and m0n0-palette reset puts them back."}},
         {"@type": "Question", "name": "How do I turn off the m0n0 bash prompt?",
@@ -161,6 +161,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px}
 <section class="band alt" id="install"><div class="wrap">
   <span class="run"><b>002</b> / Install</span>
   <h2>Install <span class="nm">m0n0</span>.</h2>
+  <h3>The installer</h3>
+  <p>Menus to install everything or only the parts you want, and to update or remove <span class="nm">m0n0</span> later. Run it as yourself; it asks for sudo to install, and checks every package against the release's SHA256SUMS first.</p>
+<pre><code>wget https://raw.githubusercontent.com/ry-ops/m0n0/main/install.sh
+less install.sh    # read it first
+bash install.sh    # menus; bash install.sh --help for options</code></pre>
+  <p style="margin-bottom:32px">Or by hand:</p>
   <div class="two">
     <div>
       <h3>Kubuntu 26.04 desktop (Plasma 6)</h3>
@@ -193,6 +199,8 @@ sudo apt install ./m0n0-server_${v}_all.deb</code></pre>
     <dd>m0n0 0.2.4 is tested on Kubuntu 26.04 with Plasma 6.6, and its server package on Ubuntu Server 24.04. The desktop packages need KDE Plasma 6; the server package needs bash 5.1 or later.</dd>
     <dt>Does it work on Ubuntu with GNOME?</dt>
     <dd>Only the <code>m0n0-server</code> package: the login dashboard, the bash prompt and <code>m0n0-palette</code> work on any Ubuntu, desktop or server. The desktop theme is built for KDE Plasma 6, as on Kubuntu.</dd>
+    <dt>How do I install it?</dt>
+    <dd>Run the installer: <code>bash install.sh</code>. Its menus install everything or only the parts you want, check each package against the release's SHA256SUMS, and offer to apply m0n0 ink or paper. <code>bash install.sh --help</code> lists options for scripted installs, updates and removal.</dd>
     <dt>How do I switch between dark and light?</dt>
     <dd>m0n0 ink is the dark global theme and m0n0 paper the light one: pick either in System Settings &gt; Colors &amp; Themes &gt; Global Theme. In a terminal, <code>m0n0-palette ink</code> or <code>paper</code> repaints the 16 terminal colours and <code>m0n0-palette reset</code> puts them back.</dd>
     <dt>How do I turn off the prompt?</dt>
