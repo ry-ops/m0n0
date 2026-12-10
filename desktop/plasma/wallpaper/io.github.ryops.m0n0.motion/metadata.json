@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Id": "io.github.ryops.m0n0.motion",
+        "Name": "m0n0 motion",
+        "Description": "Slow monochrome line animations from m0n0: a turning sphere, orbits, drifting lines",
+        "Icon": "preferences-desktop-wallpaper",
+        "Authors": [
+            {
+                "Name": "ry-ops"
+            }
+        ],
+        "License": "MIT",
+        "Website": "https://github.com/ry-ops/m0n0",
+        "EnabledByDefault": true
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

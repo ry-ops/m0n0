@@ -82,12 +82,17 @@ Package: m0n0-wallpapers
 Architecture: all
 Multi-Arch: foreign
 Depends: ${misc:Depends}
+Recommends: qml6-module-org-kde-kitemmodels, qml6-module-qtquick-shapes
 Enhances: plasma-workspace
-Description: five monochrome SVG wallpapers from m0n0
+Description: monochrome SVG and animated wallpapers from m0n0
  Line drawings in ink and paper, each with a light and a dark variant
  (Plasma picks the one that matches the colour scheme): horizon, orbit,
  drift, moire and field. SVG, so they stay sharp at any resolution.
  They appear in Plasma's wallpaper settings.
+ .
+ Also "m0n0 motion", a wallpaper type that draws slow line animations
+ live: a turning sphere, orbits, or drifting lines. It pauses while a
+ maximised or full-screen window covers the screen.
 
 Package: m0n0
 Architecture: all

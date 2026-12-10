@@ -1,3 +1,14 @@
+m0n0 (0.2.4) resolute; urgency=medium
+
+  * m0n0-wallpapers: m0n0 motion, a Plasma wallpaper type that draws slow
+    line animations live with QtQuick Shapes: the sphere with its rings
+    drifting pole to pole, a small sphere with planets on its orbits, or
+    sixty drifting lines. Ink, paper or follow the colour scheme; speed and
+    frame rate (default 20 fps) are adjustable. It pauses while a maximised
+    or full-screen window covers its screen.
+
+ -- ry-ops <ry-ops@users.noreply.github.com>  Thu, 10 Dec 2026 21:00:00 +0000
+
 m0n0 (0.2.3) resolute; urgency=medium
 
   * m0n0-grub-theme: number the boot menu entries 001, 002, ... as on the
