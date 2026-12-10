@@ -23,6 +23,17 @@
 >m0n0_                                         001 / INSTALL
 ```
 
+Install the latest release from GitHub ([v0.1.0](https://github.com/ry-ops/m0n0/releases/tag/v0.1.0), pre-release):
+
+```sh
+wget -q https://github.com/ry-ops/m0n0/releases/download/v0.1.0/m0n0-server_0.1.0_all.deb \
+        https://github.com/ry-ops/m0n0/releases/download/v0.1.0/SHA256SUMS
+sha256sum -c SHA256SUMS
+sudo apt install ./m0n0-server_0.1.0_all.deb
+```
+
+Or build it yourself:
+
 ```sh
 ./tools/build-deb.sh
 sudo apt install ./dist/m0n0-server_0.1.0_all.deb
