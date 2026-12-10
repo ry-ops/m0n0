@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>m0n0 Style Board</title>
-<meta name="claude:search" content="The m0n0 style board: a strictly monochrome, flat skin for Kubuntu Desktop and Server. It defines ink and paper palettes, a grayscale 16-color terminal palette, typography, line-art motifs, and mock-ups of GRUB, the boot splash, the login message dashboard, the shell prompt and the GNOME top bar. It reads like a black and white technical zine, with numbered sections and 1px rules.">
+<meta name="claude:search" content="The m0n0 style board: a strictly monochrome, flat skin for Kubuntu Desktop and Server. It defines ink and paper palettes, a grayscale 16-color terminal palette, typography, line-art motifs, and mock-ups of GRUB, the boot splash, the login message dashboard, the shell prompt and the Plasma panel. It reads like a black and white technical zine, with numbered sections and 1px rules.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -111,12 +111,21 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .ply .pr{width:100%;height:1px;background:#5C5859;position:relative}
 .ply .pr::after{content:"";position:absolute;left:0;top:-1px;height:3px;width:62%;background:#fff}
 .ply .v{position:absolute;bottom:5%;left:0;right:0;text-align:center;font-size:12px;color:#8E8A8B;text-transform:uppercase}
-.gbar{background:var(--K);color:#fff;border:1px solid #5C5859}
-.gbar .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:7px 14px;border-bottom:1px solid #5C5859;font-size:14px;text-transform:uppercase}
-.gbar .top .r{display:flex;justify-content:flex-end;gap:14px}
-.gbar svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.3}
-.desk{display:flex;justify-content:flex-end;padding:18px;min-height:190px;background:repeating-linear-gradient(0deg,transparent 0 23px,#2E2A2B 23px 24px)}
-.note{width:min(340px,100%);background:var(--K);border:1px solid #fff;padding:14px 16px;align-self:flex-start}
+.gbar{background:var(--K);color:#fff;border:1px solid #5C5859;display:flex;flex-direction:column}
+.gbar svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.3;display:block}
+.pnl{display:flex;align-items:stretch;height:40px;border-top:1px solid #5C5859;font-size:14px;text-transform:uppercase}
+.pnl .k{display:flex;align-items:center;padding:0 12px;border-right:1px solid #5C5859}
+.pnl .k svg{width:22px;height:22px}
+.pnl .t{display:flex;align-items:center;gap:8px;padding:0 12px;white-space:nowrap}
+.pnl .t.on{background:#4A4647;box-shadow:inset 0 -2px 0 #fff}
+.pnl .t span{font-size:13px}
+.pnl .r{margin-left:auto;display:flex;align-items:center;gap:14px;padding:0 14px}
+.pnl .r svg{width:16px;height:16px}
+.pnl .clk{text-align:right;line-height:1.05;padding-left:12px;border-left:1px solid #5C5859}
+.pnl .clk b{display:block;font-size:15px;font-weight:600}
+.pnl .clk small{font-size:11px;color:#BDBABA}
+.desk{flex:1;display:flex;justify-content:flex-end;align-items:flex-end;padding:18px;min-height:190px;background:repeating-linear-gradient(0deg,transparent 0 23px,#2E2A2B 23px 24px)}
+.note{width:min(340px,100%);background:var(--K);border:1px solid #fff;padding:14px 16px;}
 .note .h{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase;color:#BDBABA;margin-bottom:6px}
 .note b{display:block;font-weight:600;text-transform:uppercase}
 .note p{font-size:14px;color:#E6E4E4;margin:4px 0 0}
@@ -129,7 +138,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .alt{background:var(--soft)}
 footer{font-size:13px;text-transform:uppercase;color:var(--dim)}
 @media(max-width:900px){.motifs{grid-template-columns:repeat(2,minmax(0,1fr))}.chips{grid-template-columns:repeat(4,minmax(0,1fr))}.tgrid,.surf{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.cgrid,.modes,.rules{grid-template-columns:minmax(0,1fr)}.cgrid .fig{max-width:300px}.spec{grid-template-columns:minmax(0,1fr)}.spec .m{border-bottom:0;padding-bottom:0}.ramp{grid-template-columns:repeat(4,minmax(0,1fr))}.toc{gap:8px 18px;margin-top:24px}table{font-size:13px}th,td{padding:6px 6px 6px 0}.gbar .top{grid-template-columns:1fr auto;font-size:12px;padding:7px 10px}.gbar .top .c{display:none}.motif{min-height:160px}.term pre{font-size:12px;padding:12px}}
+@media(max-width:600px){.cgrid,.modes,.rules{grid-template-columns:minmax(0,1fr)}.cgrid .fig{max-width:300px}.spec{grid-template-columns:minmax(0,1fr)}.spec .m{border-bottom:0;padding-bottom:0}.ramp{grid-template-columns:repeat(4,minmax(0,1fr))}.toc{gap:8px 18px;margin-top:24px}table{font-size:13px}th,td{padding:6px 6px 6px 0}.pnl .t span{display:none}.motif{min-height:160px}.term pre{font-size:12px;padding:12px}}
 </style>
 </head>
 <body>
@@ -281,14 +290,15 @@ footer{font-size:13px;text-transform:uppercase;color:var(--dim)}
 <b>&gt;srv-01 / ~ / m0n0</b> <span style="color:#8E8A8B">[..] 4.2s</span> <b>_</b></pre></div>
     <div class="cap"><b>005.5</b> / Prompt: plain, in a repo, after a failure, after a slow command</div></div>
     <div><div class="gbar">
-      <div class="top"><span>Activities</span><span class="c">Tue 08 Dec / 16:25</span><span class="r">
+      <div class="desk"><div class="note"><div class="h"><span>[UP] Updates</span><span>16:24</span></div><b>4 updates ready</b><p>0 security. Install now or at next shutdown.</p></div></div>
+      <div class="pnl"><span class="k" role="img" aria-label="Application launcher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.2" ry="9"/><ellipse cx="12" cy="12" rx="6.4" ry="9"/><ellipse cx="12" cy="12" rx="9" ry="3" transform="rotate(-24 12 12)"/></svg></span>
+        <span class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.5h7l2 2h10v12h-19z"/></svg><span>Files</span></span><span class="t on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15"/><path d="M6.5 9l3 3-3 3"/><path d="M11.5 15.5h6"/></svg><span>Konsole</span></span><span class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="1"/><path d="M2.5 7.5h19"/><circle cx="12" cy="14" r="4.6"/><ellipse cx="12" cy="14" rx="1.9" ry="4.6"/><path d="M7.4 14h9.2"/></svg><span>Firefox</span></span>
+        <span class="r">
         <svg viewBox="0 0 16 16" role="img" aria-label="Network"><path d="M1.5 6a9.5 9.5 0 0 1 13 0M4 8.8a6 6 0 0 1 8 0M6.4 11.4a2.6 2.6 0 0 1 3.2 0"/><circle cx="8" cy="13.6" r=".6"/></svg>
         <svg viewBox="0 0 16 16" role="img" aria-label="Volume"><path d="M2 6h3l4-3v10l-4-3H2zM11.5 5.5a4 4 0 0 1 0 5"/></svg>
-        <svg viewBox="0 0 16 16" role="img" aria-label="Power"><path d="M8 1.5v6M4.6 3.8a5.5 5.5 0 1 0 6.8 0"/></svg>
-      </span></div>
-      <div class="desk"><div class="note"><div class="h"><span>[UP] Updates</span><span>16:24</span></div><b>4 updates ready</b><p>0 security. Install now or at next shutdown.</p></div></div>
+        <span class="clk"><b>16:25</b><small>Tue 08 Dec</small></span></span></div>
     </div>
-    <div class="cap"><b>005.6</b> / GNOME top bar and notification</div></div>
+    <div class="cap"><b>005.6</b> / Plasma panel and notification</div></div>
   </div>
   <p class="d" style="font-size:15px">Host names, figures and addresses in these mock-ups are sample values.</p>
 </div></section>

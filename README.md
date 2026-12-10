@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/m0n0-board-dark.svg">
-  <img alt="m0n0 style board: a strictly monochrome, flat skin for Kubuntu Desktop. Ink and paper palettes, a grayscale terminal palette, Titillium Web and IBM Plex Mono, line-art motifs, and mock-ups of GRUB, the Plymouth boot splash, the SSH login dashboard, the shell prompt and the GNOME top bar." src="assets/readme/m0n0-board-light.svg" width="100%">
+  <img alt="m0n0 style board: a strictly monochrome, flat skin for Kubuntu Desktop. Ink and paper palettes, a grayscale terminal palette, Titillium Web and IBM Plex Mono, line-art motifs, and mock-ups of GRUB, the Plymouth boot splash, the SSH login dashboard, the shell prompt and the Plasma panel." src="assets/readme/m0n0-board-light.svg" width="100%">
 </picture>
 
 ---
@@ -19,7 +19,7 @@
 | `tools/gen_icons.py`, `gen_cursors.py`, `gen_sounds.py`, `gen_wallpapers.py` | The line icons, the cursors (written as Xcursor files), the sound theme (synthesised tones) and the five SVG wallpapers, also drawn at build time. |
 | `tools/build-deb.sh` | Builds the `.deb` packages in an Ubuntu 24.04 container (needs Docker). Output: `dist/`. |
 | `tools/test-deb.sh` | Lifecycle test for `m0n0-server`: install, reinstall, remove and purge on a fresh Ubuntu 24.04 container; proves purge restores the system exactly. Run `build-deb.sh` first. |
-| `tools/build-readme-svg.py` | Regenerates the README image from the board (needs Google Chrome; the path in the script is the macOS one). |
+| `tools/build-readme-svg.py` | Regenerates the README image from the board (needs Google Chrome or Chromium; set `CHROME` if it is not found). |
 | `lab/` | Ubuntu 24.04 over SSH with the real `m0n0-server` package installed (needs Docker): `lab/run.sh`, then `ssh -p 2222 user@localhost` (password `m0n0`). |
 
 ```
