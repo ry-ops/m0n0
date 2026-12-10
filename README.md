@@ -3,6 +3,10 @@
   <img alt="m0n0 style board: a strictly monochrome, flat skin for Kubuntu Desktop. Ink and paper palettes, a grayscale terminal palette, Titillium Web and IBM Plex Mono, line-art motifs, and mock-ups of GRUB, the Plymouth boot splash, the SSH login dashboard, the shell prompt and the Plasma panel." src="assets/readme/m0n0-board-light.svg" width="100%">
 </picture>
 
+**m0n0** is a free, strictly monochrome, flat theme for **Kubuntu and KDE Plasma 6**, with a login dashboard and bash prompt for **Ubuntu Server**. It skins everything from the GRUB boot menu to the terminal prompt in ink, paper and five grays: no colour, no gradients, 1px lines, numbered everything.
+
+**Website: [ry-ops.github.io/m0n0](https://ry-ops.github.io/m0n0/)** · [Style board](https://ry-ops.github.io/m0n0/design/style-board.html) · [Releases](https://github.com/ry-ops/m0n0/releases)
+
 ---
 
 ```
@@ -11,7 +15,8 @@
 
 | Path | What |
 |---|---|
-| `design/style-board.html` | The style board: palettes, type, motifs and mock-ups. Live, with working copy buttons: **[ry-ops.github.io/m0n0](https://ry-ops.github.io/m0n0/)** |
+| `index.html` | The website's home page, [ry-ops.github.io/m0n0](https://ry-ops.github.io/m0n0/): what m0n0 is, install and FAQ. `sitemap.xml`, `llms.txt` and `assets/social/` go with it. |
+| `design/style-board.html` | The style board: palettes, type, motifs and mock-ups. Live, with working copy buttons: **[ry-ops.github.io/m0n0/design/style-board.html](https://ry-ops.github.io/m0n0/design/style-board.html)** |
 | `server/` | `m0n0-server`: login dashboard, bash prompt, `m0n0-palette`, cached update counts. |
 | `debian/` | Packaging. Stock MOTD parts are moved aside with dpkg diversions and come back on removal. |
 | `desktop/` | Plasma global themes, Kvantum style, Konsole profiles, the m0n0 motion wallpaper, SDDM, GRUB and Plymouth themes; Titillium Web; the Breeze icon names m0n0 replaces. |
@@ -73,6 +78,18 @@ Firefox: m0n0 is also a [Firefox Color](https://color.firefox.com/) theme. Open 
 Opt out of the prompt with `export M0N0_PROMPT=0` or `touch ~/.config/m0n0/no-prompt`. Recolour your terminal with `m0n0-palette ink`, `paper` or `reset`. Choosing another global theme puts your own fonts, widget style, sound theme, Konsole profile and wallpaper back. `sudo apt purge 'm0n0*'` restores the rest.
 
 Status: 0.2.4 is tested on Kubuntu 26.04 (Plasma 6.6) and Ubuntu Server 24.04. Known gaps: icons m0n0 does not draw (actions, most status icons, apps outside a default Kubuntu install) come from Breeze; snap apps other than Firefox bring their own icon.
+
+```
+>m0n0_                                       002 / QUESTIONS
+```
+
+**Does m0n0 work on Ubuntu with GNOME?** Only `m0n0-server` (login dashboard, prompt, `m0n0-palette`), which works on any Ubuntu. The desktop theme is built for KDE Plasma 6, as on Kubuntu.
+
+**Dark or light?** m0n0 ink is the dark global theme, m0n0 paper the light one. `m0n0-palette ink` or `paper` does the same for the 16 terminal colours.
+
+**What does it need?** Kubuntu 26.04 or another system with Plasma 6 for the desktop packages; bash 5.1 or later for the prompt.
+
+**Is it free?** Yes: MIT license, and both fonts are under the SIL Open Font License.
 
 Contributors: [ry-ops](https://github.com/ry-ops).
 

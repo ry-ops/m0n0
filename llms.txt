@@ -1,0 +1,29 @@
+# m0n0
+
+> m0n0 is a free, MIT-licensed, strictly monochrome and flat theme for Kubuntu (KDE Plasma 6), with a login dashboard and bash prompt for Ubuntu Server. It skins everything from the GRUB boot menu to the terminal prompt in ink (#231F20), paper (#FFFFFF) and five grays, with 1px lines and three-digit numbering. It ships as .deb packages.
+
+Current release: 0.2.4 (pre-release), tested on Kubuntu 26.04 (Plasma 6.6) and Ubuntu Server 24.04. The desktop packages need KDE Plasma 6; on Ubuntu with GNOME only m0n0-server applies.
+
+## Packages
+
+- m0n0: metapackage that installs all of the below.
+- m0n0-server: login dashboard (MOTD), bash prompt and m0n0-palette (repaints the 16 terminal colours: `m0n0-palette ink|paper|reset`). Works on servers and desktops; needs bash 5.1+.
+- m0n0-plasma: Plasma global themes "m0n0 ink" (dark) and "m0n0 paper" (light): colour schemes, Kvantum widget style, Plasma style, Aurorae window frame, line icons, cursors, system sounds, wallpaper, splash, Konsole colours and fonts; plus the SDDM login screen.
+- m0n0-fonts: Titillium Web. IBM Plex Mono comes from Ubuntu's fonts-ibm-plex.
+- m0n0-grub-theme: GRUB boot menu with numbered entries.
+- m0n0-plymouth-theme: boot splash and disk-passphrase prompt.
+- m0n0-wallpapers: five SVG wallpapers (horizon, orbit, drift, moire, field), light and dark, and "m0n0 motion", an animated wallpaper type.
+
+## Use
+
+- Install: download the .deb files and SHA256SUMS from https://github.com/ry-ops/m0n0/releases, run `sha256sum -c SHA256SUMS`, then `sudo apt install ./m0n0*_0.2.4_all.deb`.
+- Apply: System Settings > Colors & Themes > Global Theme > m0n0 ink or m0n0 paper.
+- Turn off the prompt: `export M0N0_PROMPT=0` or create `~/.config/m0n0/no-prompt`.
+- Uninstall: choose another global theme (m0n0 restores your fonts, widget style, sound theme, Konsole profile and wallpaper), then `sudo apt purge 'm0n0*'`.
+
+## Links
+
+- [Home](https://ry-ops.github.io/m0n0/): what m0n0 is, install, FAQ
+- [Style board](https://ry-ops.github.io/m0n0/design/style-board.html): palettes, type, motifs and mock-ups of every surface
+- [Source code](https://github.com/ry-ops/m0n0)
+- [Releases](https://github.com/ry-ops/m0n0/releases)

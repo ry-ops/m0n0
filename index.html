@@ -1,5 +1,224 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>m0n0</title>
-<meta http-equiv="refresh" content="0; url=design/style-board.html">
-<link rel="canonical" href="design/style-board.html"></head>
-<body style="background:#231F20;color:#fff;font-family:sans-serif"><a href="design/style-board.html" style="color:#fff">m0n0 style board</a></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>m0n0: a monochrome theme for Kubuntu (KDE Plasma 6) and Ubuntu Server</title>
+<meta name="description" content="m0n0 is a free, strictly monochrome, flat theme for Kubuntu and KDE Plasma 6, from the GRUB menu and boot splash to the login screen, desktop, icons and terminal prompt. Installs as .deb packages.">
+<link rel="canonical" href="https://ry-ops.github.io/m0n0/">
+<meta name="theme-color" content="#231F20">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="m0n0">
+<meta property="og:title" content="m0n0: ink and paper for Kubuntu">
+<meta property="og:description" content="A strictly monochrome, flat theme for Kubuntu (KDE Plasma 6) and Ubuntu Server. Two values, five grays, 1px lines, numbered everything.">
+<meta property="og:url" content="https://ry-ops.github.io/m0n0/">
+<meta property="og:image" content="https://ry-ops.github.io/m0n0/assets/social/m0n0-card.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="m0n0: ink and paper for Kubuntu. A wireframe sphere on an ink-black cover.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23231F20' stroke-width='1.5'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cellipse cx='12' cy='12' rx='3.2' ry='9'/%3E%3Cellipse cx='12' cy='12' rx='6.4' ry='9'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://ry-ops.github.io/m0n0/#app",
+      "name": "m0n0",
+      "description": "A strictly monochrome, flat theme for Kubuntu and KDE Plasma 6: GRUB menu, Plymouth boot splash, SDDM login screen, Plasma global themes (ink and paper), Kvantum widget style, window frame, line icons, cursors, system sounds, wallpapers, Konsole colours, plus a login dashboard (MOTD) and bash prompt for Ubuntu Server.",
+      "url": "https://ry-ops.github.io/m0n0/",
+      "applicationCategory": "DesktopEnhancementApplication",
+      "operatingSystem": "Kubuntu 26.04 (KDE Plasma 6); Ubuntu Server 24.04 and later",
+      "softwareVersion": "0.2.4",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/ry-ops/m0n0/releases/tag/v0.2.4",
+      "image": "https://ry-ops.github.io/m0n0/assets/social/m0n0-card.png",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "author": {"@type": "Person", "name": "ry-ops", "url": "https://github.com/ry-ops"}
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "m0n0",
+      "codeRepository": "https://github.com/ry-ops/m0n0",
+      "programmingLanguage": ["Shell", "Python", "QML"],
+      "license": "https://opensource.org/licenses/MIT",
+      "targetProduct": {"@id": "https://ry-ops.github.io/m0n0/#app"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "What is m0n0?",
+         "acceptedAnswer": {"@type": "Answer", "text": "m0n0 is a free, MIT-licensed, strictly monochrome and flat theme for Kubuntu (KDE Plasma 6). It skins every surface from the GRUB boot menu to the terminal prompt in ink (#231F20), paper (#FFFFFF) and five grays, with 1px lines and three-digit numbering. It ships as .deb packages."}},
+        {"@type": "Question", "name": "Which versions of Kubuntu and Ubuntu does m0n0 support?",
+         "acceptedAnswer": {"@type": "Answer", "text": "m0n0 0.2.4 is tested on Kubuntu 26.04 with Plasma 6.6, and its server package on Ubuntu Server 24.04. The desktop packages need KDE Plasma 6; the server package needs bash 5.1 or later."}},
+        {"@type": "Question", "name": "Does m0n0 work on Ubuntu with GNOME?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Only the m0n0-server package: the login dashboard, the bash prompt and m0n0-palette work on any Ubuntu, desktop or server. The desktop theme is built for KDE Plasma 6, as on Kubuntu."}},
+        {"@type": "Question", "name": "How do I install m0n0?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Download the .deb packages and SHA256SUMS from the GitHub release, check them with sha256sum -c SHA256SUMS, and install them with sudo apt install ./m0n0*_0.2.4_all.deb. Then choose m0n0 ink or m0n0 paper in System Settings > Colors & Themes > Global Theme."}},
+        {"@type": "Question", "name": "How do I switch between the dark and light versions?",
+         "acceptedAnswer": {"@type": "Answer", "text": "m0n0 ink is the dark global theme and m0n0 paper the light one. Pick either in System Settings > Colors & Themes > Global Theme. In a terminal, m0n0-palette ink or m0n0-palette paper repaints the 16 terminal colours, and m0n0-palette reset puts them back."}},
+        {"@type": "Question", "name": "How do I turn off the m0n0 bash prompt?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Set export M0N0_PROMPT=0 in your shell, or create the file ~/.config/m0n0/no-prompt."}},
+        {"@type": "Question", "name": "How do I uninstall m0n0?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Choose another global theme first: m0n0 then puts back your own fonts, widget style, sound theme, Konsole profile and wallpaper. Then run sudo apt purge 'm0n0*', which restores the stock login messages, boot menu and boot splash."}},
+        {"@type": "Question", "name": "Which fonts does m0n0 use?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Titillium Web for the interface, login screen, boot menu and splash, and IBM Plex Mono for the terminal. Both are under the SIL Open Font License."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+@font-face{font-family:'Titillium Web';font-weight:300;src:url(design/fonts/TitilliumWeb-300.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Titillium Web';font-weight:400;src:url(design/fonts/TitilliumWeb-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Titillium Web';font-weight:600;src:url(design/fonts/TitilliumWeb-600.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Titillium Web';font-weight:700;src:url(design/fonts/TitilliumWeb-700.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;src:url(design/fonts/IBMPlexMono-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'IBM Plex Mono';font-weight:600;src:url(design/fonts/IBMPlexMono-600.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#231F20);--ink:light-dark(#231F20,#fff);--dim:light-dark(#5C5859,#BDBABA);--rule:light-dark(#231F20,#8E8A8B);--soft:light-dark(#E6E4E4,#3A3637);--K:#231F20}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.55 'Titillium Web',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;text-transform:uppercase;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:28px}
+h3{font-size:16px;letter-spacing:.02em;margin:0 0 8px}
+p{margin:0 0 14px;max-width:62ch}
+a{color:inherit}
+b,strong{font-weight:600}
+code,pre{font-family:'IBM Plex Mono',monospace;font-size:14px}
+.nm{text-transform:none}
+.run{display:block;font-size:13px;text-transform:uppercase;margin-bottom:22px}
+.run b{font-weight:700}
+.cover{background:var(--K);color:#fff;border-bottom:1px solid #5C5859}
+.cover .lede{font-size:clamp(17px,1.8vw,20px);color:#E6E4E4;margin-top:22px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.sphere{width:100%;max-width:440px;justify-self:center;overflow:visible}
+.sphere .sph{fill:none;stroke:#fff;stroke-width:1.4}
+.sphere .bk{stroke-dasharray:4 4;stroke-width:1}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;padding:0;list-style:none}
+.cta a{display:inline-block;padding:10px 16px;border:1px solid #fff;text-decoration:none;text-transform:uppercase;font-size:14px;font-weight:600}
+.cta a.on{background:#fff;color:#231F20}
+.cta a:hover,.cta a:focus-visible{background:#fff;color:#231F20;outline:none}
+.cta a.on:hover,.cta a.on:focus-visible{background:#231F20;color:#fff}
+.alt{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;padding:0;margin:0;list-style:none;border-top:1px solid var(--rule)}
+.grid li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--soft);font-size:16px}
+.alt .grid li{border-bottom-color:var(--bg)}
+.grid li b{flex:none;width:2.4em}
+pre{margin:0 0 22px;padding:16px 18px;background:var(--K);color:#E6E4E4;overflow-x:auto;line-height:1.6;border:1px solid #5C5859}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+dl{margin:0;border-top:1px solid var(--rule)}
+dt{font-weight:600;text-transform:uppercase;font-size:16px;padding-top:16px}
+dd{margin:6px 0 0;padding-bottom:16px;border-bottom:1px solid var(--soft);max-width:75ch}
+footer{font-size:13px;text-transform:uppercase;color:var(--dim)}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}.sphere{max-width:260px}.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band cover">
+<div class="wrap cgrid">
+  <div>
+    <span class="run"><b>000</b> / <span class="nm">m0n0</span> / Kubuntu / KDE Plasma 6</span>
+    <h1><span class="nm">m0n0.</span> Ink and paper for Kubuntu</h1>
+    <p class="lede"><strong>m0n0</strong> is a free, strictly monochrome, flat theme for Kubuntu and KDE Plasma 6. It skins everything from the GRUB boot menu to the terminal prompt in ink, paper and five grays: no colour, no gradients, 1px lines, numbered everything.</p>
+    <ul class="cta">
+      <li><a class="on" href="#install">Install</a></li>
+      <li><a href="design/style-board.html">Style board</a></li>
+      <li><a href="https://github.com/ry-ops/m0n0">GitHub</a></li>
+    </ul>
+  </div>
+  <svg class="sphere" viewBox="-120 -120 240 240" role="img" aria-label="m0n0's wireframe sphere"></svg>
+</div>
+</header>
+
+<main>
+<section class="band" id="surfaces"><div class="wrap">
+  <span class="run"><b>001</b> / What it skins</span>
+  <h2>From boot menu to prompt.</h2>
+  <ul class="grid">
+    <li><b>001</b>GRUB boot menu, numbered entries</li>
+    <li><b>002</b>Plymouth boot splash and disk passphrase</li>
+    <li><b>003</b>SDDM login screen</li>
+    <li><b>004</b>Plasma global themes: m0n0 ink and m0n0 paper</li>
+    <li><b>005</b>Colour schemes with no hue</li>
+    <li><b>006</b>Kvantum widget style and Plasma style</li>
+    <li><b>007</b>Aurorae window frame</li>
+    <li><b>008</b>Line icons and flat cursors</li>
+    <li><b>009</b>Quiet sine-tone system sounds</li>
+    <li><b>010</b>Five SVG wallpapers and m0n0 motion</li>
+    <li><b>011</b>Konsole colours, IBM Plex Mono</li>
+    <li><b>012</b>Server login dashboard (MOTD) and bash prompt</li>
+  </ul>
+</div></section>
+
+<section class="band alt" id="install"><div class="wrap">
+  <span class="run"><b>002</b> / Install</span>
+  <h2>Install <span class="nm">m0n0</span>.</h2>
+  <div class="two">
+    <div>
+      <h3>Kubuntu 26.04 desktop (Plasma 6)</h3>
+      <p>Everything, from boot menu to terminal prompt.</p>
+<pre><code>v=0.2.4; base=https://github.com/ry-ops/m0n0/releases/download/v$v
+wget -q $base/SHA256SUMS $(for p in m0n0 m0n0-server m0n0-plasma m0n0-fonts m0n0-grub-theme m0n0-plymouth-theme m0n0-wallpapers; do echo $base/${p}_${v}_all.deb; done)
+sha256sum -c SHA256SUMS
+sudo apt install ./m0n0*_${v}_all.deb</code></pre>
+      <p>Then choose <b>m0n0 ink</b> or <b>m0n0 paper</b> in System Settings &gt; Colors &amp; Themes &gt; Global Theme. The login screen, boot menu and boot splash change on the next boot.</p>
+    </div>
+    <div>
+      <h3>Ubuntu Server</h3>
+      <p>The login dashboard and prompt only.</p>
+<pre><code>v=0.2.4; base=https://github.com/ry-ops/m0n0/releases/download/v$v
+wget -q $base/SHA256SUMS $base/m0n0-server_${v}_all.deb
+sha256sum -c --ignore-missing SHA256SUMS
+sudo apt install ./m0n0-server_${v}_all.deb</code></pre>
+      <p>Remove it all with <code>sudo apt purge 'm0n0*'</code>. Release notes and every package: <a href="https://github.com/ry-ops/m0n0/releases">GitHub releases</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+  <span class="run"><b>003</b> / Questions</span>
+  <h2>Questions.</h2>
+  <dl>
+    <dt>What is <span class="nm">m0n0</span>?</dt>
+    <dd>A free, MIT-licensed, strictly monochrome and flat theme for Kubuntu (KDE Plasma 6). It skins every surface from the GRUB boot menu to the terminal prompt in ink (#231F20), paper (#FFFFFF) and five grays, with 1px lines and three-digit numbering. It ships as .deb packages.</dd>
+    <dt>Which versions of Kubuntu and Ubuntu does it support?</dt>
+    <dd>m0n0 0.2.4 is tested on Kubuntu 26.04 with Plasma 6.6, and its server package on Ubuntu Server 24.04. The desktop packages need KDE Plasma 6; the server package needs bash 5.1 or later.</dd>
+    <dt>Does it work on Ubuntu with GNOME?</dt>
+    <dd>Only the <code>m0n0-server</code> package: the login dashboard, the bash prompt and <code>m0n0-palette</code> work on any Ubuntu, desktop or server. The desktop theme is built for KDE Plasma 6, as on Kubuntu.</dd>
+    <dt>How do I switch between dark and light?</dt>
+    <dd>m0n0 ink is the dark global theme and m0n0 paper the light one: pick either in System Settings &gt; Colors &amp; Themes &gt; Global Theme. In a terminal, <code>m0n0-palette ink</code> or <code>paper</code> repaints the 16 terminal colours and <code>m0n0-palette reset</code> puts them back.</dd>
+    <dt>How do I turn off the prompt?</dt>
+    <dd><code>export M0N0_PROMPT=0</code>, or create <code>~/.config/m0n0/no-prompt</code>.</dd>
+    <dt>How do I uninstall it?</dt>
+    <dd>Choose another global theme first: m0n0 then puts back your own fonts, widget style, sound theme, Konsole profile and wallpaper. Then <code>sudo apt purge 'm0n0*'</code> restores the stock login messages, boot menu and boot splash.</dd>
+    <dt>Which fonts does it use?</dt>
+    <dd>Titillium Web for the interface, login screen, boot menu and splash; IBM Plex Mono for the terminal. Both are under the SIL Open Font License.</dd>
+  </dl>
+</div></section>
+</main>
+
+<footer class="band alt"><div class="wrap">
+  <nav aria-label="Links"><a href="https://github.com/ry-ops/m0n0">GitHub</a><a href="design/style-board.html">Style board</a><a href="https://github.com/ry-ops/m0n0/releases">Releases</a><a href="https://github.com/ry-ops/m0n0/blob/main/LICENSE">MIT license</a></nav>
+  <p>000 / <span class="nm">m0n0</span> by <a href="https://github.com/ry-ops">ry-ops</a>. Design language inspired by the NODE zine; <span class="nm">m0n0</span> uses none of its names, marks or artwork.</p>
+</div></footer>
+
+<script>
+{
+const R=100,E=.38,N=11,v=document.querySelector('svg.sphere');
+const draw=t=>{let s='';for(let i=0;i<N;i++){const f=((i+t)%N)/N,la=(f*2-1)*Math.PI/2*.98,cy=-R*Math.sin(la)*Math.cos(E),rx=R*Math.cos(la),ry=rx*Math.sin(E);if(rx<2)continue;
+s+=`<path d="M${-rx} ${cy}A${rx} ${ry} 0 0 0 ${rx} ${cy}"/><path class="bk" d="M${-rx} ${cy}A${rx} ${ry} 0 0 1 ${rx} ${cy}"/>`}
+v.innerHTML=`<g class="sph" transform="rotate(-24)"><circle r="${R}"/>${s}</g>`};
+draw(.5);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let t0=null;const tick=ts=>{if(t0===null)t0=ts;draw(((ts-t0)/2600)%N);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+}
+</script>
+</body>
+</html>
