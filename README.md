@@ -15,6 +15,7 @@
 
 | Path | What |
 |---|---|
+| [`ROADMAP.md`](ROADMAP.md) | What is left to do: owner-only settings, checks on real Kubuntu, the release checklist, next steps. |
 | `index.html` | The website's home page, [ry-ops.github.io/m0n0](https://ry-ops.github.io/m0n0/): what m0n0 is, install and FAQ. `sitemap.xml`, `llms.txt` and `assets/social/` go with it. |
 | `design/style-board.html` | The style board: palettes, type, motifs and mock-ups. Live, with working copy buttons: **[ry-ops.github.io/m0n0/design/style-board.html](https://ry-ops.github.io/m0n0/design/style-board.html)** |
 | `server/` | `m0n0-server`: login dashboard, bash prompt, `m0n0-palette`, cached update counts. |
