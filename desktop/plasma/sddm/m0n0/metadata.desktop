@@ -1,0 +1,15 @@
+[SddmGreeterTheme]
+Name=m0n0
+Description=m0n0 login screen: monochrome, flat, Titillium Web
+Author=ry-ops
+Copyright=(c) 2026 ry-ops
+License=MIT
+Type=sddm-theme
+Version=0.2.0
+Website=https://github.com/ry-ops/m0n0
+Screenshot=preview.png
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=m0n0
+Theme-API=2.0
+QtVersion=6

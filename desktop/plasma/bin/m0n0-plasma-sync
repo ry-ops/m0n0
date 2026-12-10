@@ -1,0 +1,98 @@
+#!/bin/bash
+# m0n0-plasma-sync: finish applying a m0n0 global theme for this user.
+#
+# A Plasma global theme sets colours, widget style, Plasma style, window frame,
+# icons, cursor, splash and wallpaper, but not fonts, the Kvantum theme or the
+# Konsole profile. This runs at login and whenever ~/.config/kdeglobals changes
+# (systemd user path unit). When the global theme is m0n0 ink or paper it saves
+# the user's own values once, then sets m0n0's; when the user picks another
+# global theme it puts the saved values back. Nothing happens for users who
+# never choose m0n0.
+set -u
+cfg=${XDG_CONFIG_HOME:-$HOME/.config}
+state=${XDG_STATE_HOME:-$HOME/.local/state}/m0n0
+r() { kreadconfig6 --file "$1" --group "$2" --key "$3" 2>/dev/null; }
+w() { if [ -n "$4" ]; then kwriteconfig6 --file "$1" --group "$2" --key "$3" "$4"; else kwriteconfig6 --file "$1" --group "$2" --key "$3" --delete; fi; }
+
+
+case $(r kdeglobals KDE LookAndFeelPackage) in
+  io.github.ryops.m0n0.ink)   mode=ink ;;
+  io.github.ryops.m0n0.paper) mode=paper ;;
+  *) mode= ;;
+esac
+applied=$(cat "$state/applied" 2>/dev/null || true)
+
+# Desktop wallpaper. A global theme's wallpaper only reaches desktops that do
+# not set their own, and Kubuntu sets one, so set it through plasmashell's
+# scripting API (it may still be starting at login: retry for 30 s).
+plasma_js() {
+  local out i
+  for i in $(seq 30); do
+    if out=$(dbus-send --session --print-reply=literal --dest=org.kde.plasmashell /PlasmaShell \
+        org.kde.PlasmaShell.evaluateScript string:"$1" 2>/dev/null); then
+      printf '%s' "$out" | sed 's/^ *//'
+      return 0
+    fi
+    sleep 1
+  done
+  return 1
+}
+wallpaper_get() {
+  plasma_js 'var d = desktops()[0]; d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"]; print(d.wallpaperPlugin == "org.kde.image" ? d.readConfig("Image") : "")'
+}
+wallpaper_set() {
+  local img=${1//\\/\\\\}; img=${img//\"/\\\"}
+  plasma_js 'desktops().forEach(function (d) { d.wallpaperPlugin = "org.kde.image"; d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"]; d.writeConfig("Image", "'"$img"'"); })' >/dev/null
+}
+
+notify() {
+  # FontChanged (1) and StyleChanged (2), so running KDE apps pick them up.
+  for t in 1 2; do dbus-send --session --type=signal /KGlobalSettings org.kde.KGlobalSettings.notifyChange int32:$t int32:0 2>/dev/null || true; done
+}
+
+if [ -n "$mode" ]; then
+  [ "$applied" = "$mode" ] && exit 0
+  mkdir -p "$state"
+  if [ -z "$applied" ]; then
+    : > "$state/saved"
+    while IFS= read -r k; do
+      f=${k%%:*}; rest=${k#*:}; g=${rest%:*}; key=${rest##*:}
+      printf '%s\t%s\n' "$k" "$(r "$f" "$g" "$key")" >> "$state/saved"
+    done < <(printf '%s\n' "kdeglobals:General:font" "kdeglobals:General:menuFont" "kdeglobals:General:toolBarFont" "kdeglobals:General:smallestReadableFont" "kdeglobals:General:fixed" "kdeglobals:WM:activeFont" "konsolerc:Desktop Entry:DefaultProfile")
+    kv=$(r Kvantum/kvantum.kvconfig General theme); printf 'kvantum\t%s\n' "$kv" >> "$state/saved"
+    printf 'wallpaper\t%s\n' "$(wallpaper_get)" >> "$state/saved"
+  fi
+  ui="Titillium Web,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+  w kdeglobals General font "$ui"
+  w kdeglobals General menuFont "$ui"
+  w kdeglobals General toolBarFont "Titillium Web,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+  w kdeglobals General smallestReadableFont "Titillium Web,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+  w kdeglobals General fixed "IBM Plex Mono,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+  w kdeglobals WM activeFont "Titillium Web,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1"
+  w konsolerc "Desktop Entry" DefaultProfile "m0n0-$mode.profile"
+  mkdir -p "$cfg/Kvantum"
+  if [ "$mode" = ink ]; then kvt=M0n0Ink; else kvt=M0n0Paper; fi
+  kwriteconfig6 --file "$cfg/Kvantum/kvantum.kvconfig" --group General --key theme "$kvt"
+  wallpaper_set "file:///usr/share/wallpapers/m0n0"
+  echo "$mode" > "$state/applied"
+  notify
+elif [ -n "$applied" ]; then
+  if [ -f "$state/saved" ]; then
+    while IFS=$'\t' read -r k v; do
+      if [ "$k" = wallpaper ]; then
+        [ -n "$v" ] && wallpaper_set "$v"
+        continue
+      fi
+      if [ "$k" = kvantum ]; then
+        if [ -n "$v" ]; then kwriteconfig6 --file "$cfg/Kvantum/kvantum.kvconfig" --group General --key theme "$v"
+        else kwriteconfig6 --file "$cfg/Kvantum/kvantum.kvconfig" --group General --key theme --delete; fi
+        continue
+      fi
+      f=${k%%:*}; rest=${k#*:}; g=${rest%:*}; key=${rest##*:}
+      w "$f" "$g" "$key" "$v"
+    done < "$state/saved"
+  fi
+  rm -rf "$state"
+  notify
+fi
+exit 0

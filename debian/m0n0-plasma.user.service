@@ -1,0 +1,10 @@
+[Unit]
+Description=Finish applying the m0n0 global theme (fonts, Kvantum, Konsole)
+After=plasma-core.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/m0n0/m0n0-plasma-sync
+
+[Install]
+WantedBy=plasma-workspace.target

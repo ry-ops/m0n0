@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+case "$1" in
+    remove|deconfigure)
+        update-alternatives --remove default.plymouth /usr/share/plymouth/themes/m0n0/m0n0.plymouth
+        ;;
+esac
+#DEBHELPER#
+exit 0

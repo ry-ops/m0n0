@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+theme=/boot/grub/themes/m0n0
+fonts=/usr/share/fonts/truetype/titillium-web
+
+case "$1" in
+    configure)
+        if [ -d /boot/grub ]; then
+            # GRUB reads its theme from /boot, which may be its own partition.
+            rm -rf "$theme"
+            mkdir -p "$theme"
+            cp -a /usr/share/m0n0/grub/m0n0/. "$theme"/
+            for s in 16 22; do
+                grub-mkfont -n "m0n0 Regular $s" -s "$s" -o "$theme/m0n0-regular-$s.pf2" "$fonts/TitilliumWeb-Regular.ttf"
+            done
+            grub-mkfont -n "m0n0 SemiBold 22" -s 22 -o "$theme/m0n0-semibold-22.pf2" "$fonts/TitilliumWeb-SemiBold.ttf"
+            # The console (e for edit, c for command line) needs a fixed-width face.
+            grub-mkfont -n "m0n0 Mono 16" -s 16 -o "$theme/m0n0-mono-16.pf2" /usr/share/fonts/truetype/ibm-plex/IBMPlexMono-Regular.ttf 2>/dev/null  # warns about unsupported OpenType features
+            mkdir -p /etc/default/grub.d
+            printf '%s\n' "# Written by m0n0-grub-theme; removed with the package." \
+                "GRUB_THEME=$theme/theme.txt" > /etc/default/grub.d/m0n0.cfg
+            if [ -e /boot/grub/grub.cfg ] && command -v update-grub >/dev/null 2>&1; then
+                update-grub || echo "m0n0-grub-theme: update-grub failed; run it by hand" >&2
+            fi
+        fi
+        ;;
+esac
+#DEBHELPER#
+exit 0

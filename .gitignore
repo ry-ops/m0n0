@@ -3,3 +3,4 @@ lab/labkey*
 *.deb
 dist/
 lab/*.deb
+build/

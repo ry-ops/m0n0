@@ -1,0 +1,77 @@
+# m0n0 GRUB theme. Fonts (m0n0-*.pf2) are generated from Titillium Web
+# by grub-mkfont when the package is configured.
+title-text: ""
+desktop-color: "#231F20"
+terminal-font: "m0n0 Mono 16"
+
++ label {
+    top = 7%
+    left = 8%
+    width = 42%
+    height = 24
+    text = "BOOT MENU"
+    font = "m0n0 Regular 16"
+    color = "#8E8A8B"
+}
++ label {
+    top = 7%
+    left = 50%
+    width = 42%
+    height = 24
+    align = "right"
+    text = "000 / M0N0"
+    font = "m0n0 Regular 16"
+    color = "#8E8A8B"
+}
++ image {
+    top = 7%+32
+    left = 8%
+    width = 84%
+    height = 1
+    file = "rule.png"
+}
++ boot_menu {
+    top = 7%+56
+    left = 8%
+    width = 84%
+    height = 66%
+    item_font = "m0n0 Regular 22"
+    item_color = "#FFFFFF"
+    selected_item_font = "m0n0 SemiBold 22"
+    selected_item_color = "#231F20"
+    selected_item_pixmap_style = "select_*.png"
+    item_height = 40
+    item_padding = 14
+    item_spacing = 4
+    icon_width = 0
+    icon_height = 0
+    item_icon_space = 0
+    scrollbar = false
+}
++ image {
+    top = 88%
+    left = 8%
+    width = 84%
+    height = 1
+    file = "rule.png"
+}
++ label {
+    top = 88%+14
+    left = 8%
+    width = 60%
+    height = 24
+    text = "UP/DOWN SELECT / ENTER BOOT / E EDIT / C CONSOLE"
+    font = "m0n0 Regular 16"
+    color = "#BDBABA"
+}
++ label {
+    id = "__timeout__"
+    top = 88%+14
+    left = 50%
+    width = 42%
+    height = 24
+    align = "right"
+    text = "AUTO BOOT IN %d"
+    font = "m0n0 Regular 16"
+    color = "#BDBABA"
+}

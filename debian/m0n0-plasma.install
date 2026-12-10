@@ -1,0 +1,13 @@
+build/desktop/plasma/look-and-feel/io.github.ryops.m0n0.ink usr/share/plasma/look-and-feel/
+build/desktop/plasma/look-and-feel/io.github.ryops.m0n0.paper usr/share/plasma/look-and-feel/
+build/desktop/plasma/desktoptheme/m0n0 usr/share/plasma/desktoptheme/
+build/desktop/plasma/color-schemes/*.colors usr/share/color-schemes/
+build/desktop/plasma/aurorae/m0n0-ink usr/share/aurorae/themes/
+build/desktop/plasma/aurorae/m0n0-paper usr/share/aurorae/themes/
+build/desktop/plasma/kvantum/M0n0Ink usr/share/Kvantum/
+build/desktop/plasma/kvantum/M0n0Paper usr/share/Kvantum/
+build/desktop/plasma/konsole/* usr/share/konsole/
+build/desktop/plasma/wallpapers/m0n0 usr/share/wallpapers/
+build/desktop/plasma/sddm/m0n0 usr/share/sddm/themes/
+build/desktop/plasma/sddm/90-m0n0.conf usr/share/m0n0/sddm/
+build/desktop/plasma/bin/m0n0-plasma-sync usr/lib/m0n0/

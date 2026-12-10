@@ -14,7 +14,9 @@
 | `design/style-board.html` | The style board, the source of truth. Live, with working copy buttons: **[ry-ops.github.io/m0n0](https://ry-ops.github.io/m0n0/)** |
 | `server/` | `m0n0-server`: login dashboard, bash prompt, `m0n0-palette`, cached update counts. |
 | `debian/` | Packaging. Stock MOTD parts are moved aside with dpkg diversions and come back on removal. |
-| `tools/build-deb.sh` | Builds the `.deb` in an Ubuntu 24.04 container. Output: `dist/`. |
+| `desktop/` | Plasma, SDDM, GRUB and Plymouth themes; Titillium Web. |
+| `tools/gen-desktop.py` | Draws every desktop image (sphere wallpaper, window frame, Kvantum SVG, previews, boot art) from one palette at build time. |
+| `tools/build-deb.sh` | Builds the `.deb` packages in an Ubuntu 24.04 container. Output: `dist/`. |
 | `tools/test-deb.sh` | Install, remove and purge on a fresh Ubuntu 24.04; proves purge restores the system exactly. |
 | `tools/build-readme-svg.py` | Regenerates the README image from the board (needs Google Chrome). |
 | `lab/` | Ubuntu 24.04 over SSH with the real package installed: `lab/run.sh`, then `ssh -p 2222 user@localhost` (password `m0n0`). |
@@ -23,25 +25,47 @@
 >m0n0_                                         001 / INSTALL
 ```
 
-Install the latest release from GitHub ([v0.1.0](https://github.com/ry-ops/m0n0/releases/tag/v0.1.0), pre-release):
+Install the latest release from GitHub ([v0.2.0](https://github.com/ry-ops/m0n0/releases/tag/v0.2.0), pre-release).
+
+Kubuntu 26.04 desktop (Plasma 6): everything, from boot menu to terminal prompt.
 
 ```sh
-wget -q https://github.com/ry-ops/m0n0/releases/download/v0.1.0/m0n0-server_0.1.0_all.deb \
-        https://github.com/ry-ops/m0n0/releases/download/v0.1.0/SHA256SUMS
+v=0.2.0; base=https://github.com/ry-ops/m0n0/releases/download/v$v
+wget -q $base/SHA256SUMS $(for p in m0n0 m0n0-server m0n0-plasma m0n0-fonts m0n0-grub-theme m0n0-plymouth-theme; do echo $base/${p}_${v}_all.deb; done)
 sha256sum -c SHA256SUMS
-sudo apt install ./m0n0-server_0.1.0_all.deb
+sudo apt install ./m0n0*_${v}_all.deb
 ```
+
+Then choose **m0n0 ink** or **m0n0 paper** in System Settings > Colors & Themes > Global Theme. The login screen, GRUB menu and boot splash change on the next boot.
+
+Ubuntu Server: the login dashboard and prompt only.
+
+```sh
+v=0.2.0; base=https://github.com/ry-ops/m0n0/releases/download/v$v
+wget -q $base/SHA256SUMS $base/m0n0-server_${v}_all.deb
+sha256sum -c --ignore-missing SHA256SUMS
+sudo apt install ./m0n0-server_${v}_all.deb
+```
+
+| Package | What it does |
+| --- | --- |
+| `m0n0` | Metapackage: installs all of the below. |
+| `m0n0-server` | Login dashboard (MOTD), prompt, `m0n0-palette`. Works on servers and desktops. |
+| `m0n0-plasma` | Global themes m0n0 ink and m0n0 paper: colours, Kvantum widget style, Plasma style, window frame, wallpaper, splash, Konsole, fonts. Also the SDDM login screen. |
+| `m0n0-fonts` | Titillium Web. IBM Plex Mono comes from Ubuntu's `fonts-ibm-plex`. |
+| `m0n0-grub-theme` | Boot menu. |
+| `m0n0-plymouth-theme` | Boot splash and disk-passphrase prompt. |
 
 Or build it yourself:
 
 ```sh
 ./tools/build-deb.sh
-sudo apt install ./dist/m0n0-server_0.1.0_all.deb
+sudo apt install ./dist/m0n0*_0.2.0_all.deb
 ```
 
-Opt out of the prompt with `export M0N0_PROMPT=0` or `touch ~/.config/m0n0/no-prompt`. Recolour your terminal with `m0n0-palette ink`, `paper` or `reset`. `sudo apt purge m0n0-server` puts everything back.
+Opt out of the prompt with `export M0N0_PROMPT=0` or `touch ~/.config/m0n0/no-prompt`. Recolour your terminal with `m0n0-palette ink`, `paper` or `reset`. Choosing another global theme puts your own fonts, widget style, Konsole profile and wallpaper back. `sudo apt purge 'm0n0*'` restores the rest.
 
-Status: `m0n0-server` 0.1.0 works and is tested on Ubuntu 24.04. Desktop is next.
+Status: 0.2.0 is tested on Kubuntu 26.04 (Plasma 6.6) and Ubuntu Server 24.04. Known gaps: Breeze icons stay as they are (filled folders, colour app icons); the GRUB entries are not numbered.
 
 License: [MIT](LICENSE). Fonts: [Titillium Web](https://fonts.google.com/specimen/Titillium+Web) and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono), both under the SIL Open Font License (see `design/fonts/`).
 Design language inspired by the [NODE](https://n-o-d-e.net) zine; m0n0 uses none of its names, marks or artwork.

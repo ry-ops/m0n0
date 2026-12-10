@@ -1,3 +1,16 @@
+m0n0 (0.2.0) resolute; urgency=medium
+
+  * Desktop: m0n0-plasma with two Plasma global themes (ink, paper), a
+    Kvantum widget style, Plasma style, Aurorae window frame, colour
+    schemes, Konsole profiles, wallpaper, KSplash and SDDM login screen.
+  * m0n0-grub-theme and m0n0-plymouth-theme for the boot path.
+  * m0n0-fonts ships Titillium Web; IBM Plex Mono comes from fonts-ibm-plex.
+  * m0n0 metapackage installs everything.
+  * Prompt: time commands from PS0 instead of a DEBUG trap, so other
+    PROMPT_COMMAND hooks (systemd's on 26.04) no longer count idle time.
+
+ -- ry-ops <ry-ops@users.noreply.github.com>  Thu, 10 Dec 2026 12:00:00 +0000
+
 m0n0 (0.1.0) noble; urgency=medium
 
   * First release of m0n0-server: login dashboard, prompt, m0n0-palette,

@@ -6,6 +6,11 @@ Files: *
 Copyright: 2026 ry-ops
 License: Expat
 
+Files: desktop/fonts/titillium-web/*
+Copyright: 2008-2016 Accademia di Belle Arti di Urbino
+License: OFL-1.1
+ See desktop/fonts/titillium-web/OFL.txt.
+
 Files: design/fonts/*
 Copyright: 2008-2016 Accademia di Belle Arti di Urbino; 2017 IBM Corp.
 License: OFL-1.1

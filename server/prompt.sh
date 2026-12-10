@@ -10,15 +10,19 @@
 (( BASH_VERSINFO[0] > 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] >= 1) )) || return 0
 
 _m0n0_t0=
-# Time commands only if nobody else owns the DEBUG trap (bash-preexec, etc.).
-if [[ -z $(trap -p DEBUG) ]]; then
-  trap '[[ -z $_m0n0_t0 ]] && _m0n0_t0=$EPOCHREALTIME' DEBUG
+# Start the timer from PS0, which bash expands once per command line, right
+# before running it, and never for an empty line or for PROMPT_COMMAND hooks.
+# (A DEBUG trap also fires for other prompt hooks, such as systemd's on
+# Ubuntu 26.04, and then counted idle time.) The arithmetic assigns in this
+# shell and the zero-length substring prints nothing.
+if [[ $PS0 != *_m0n0_t0* ]]; then
+  PS0='${_m0n0_t0:0:$(( _m0n0_t0=${EPOCHREALTIME/[.,]/}, 0 ))}'"${PS0-}"
 fi
 
 _m0n0_prompt() {
   local ec=$? d='\[\e[2m\]' b='\[\e[1m\]' i='\[\e[7m\]' r='\[\e[0m\]' p br n dur= s=
   if [[ -n $_m0n0_t0 ]]; then
-    local a=${_m0n0_t0//[.,]/} z=${EPOCHREALTIME//[.,]/}
+    local a=$_m0n0_t0 z=${EPOCHREALTIME//[.,]/}
     local us=$(( z - a ))
     (( us >= 2000000 )) && dur=$(printf '%d.%ds' $(( us / 1000000 )) $(( us % 1000000 / 100000 )))
   fi

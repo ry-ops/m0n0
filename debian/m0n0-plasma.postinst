@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+case "$1" in
+    configure)
+        # The m0n0 login screen becomes the default, above Kubuntu's own
+        # (20-kubuntu.conf). A choice made in System Settings lands in
+        # kde_settings.conf, which sorts later and wins. Not a conffile: it goes
+        # away when the package is removed, so SDDM never points at a theme
+        # that is not installed.
+        if [ -d /etc/sddm.conf.d ] || command -v sddm >/dev/null 2>&1; then
+            mkdir -p /etc/sddm.conf.d
+            cp /usr/share/m0n0/sddm/90-m0n0.conf /etc/sddm.conf.d/90-m0n0.conf
+        fi
+        ;;
+esac
+#DEBHELPER#
+exit 0

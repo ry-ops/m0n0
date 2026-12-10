@@ -1,0 +1,63 @@
+# m0n0 Plymouth theme. SPDX-License-Identifier: MIT
+Window.SetBackgroundTopColor(0.137, 0.122, 0.125);
+Window.SetBackgroundBottomColor(0.137, 0.122, 0.125);
+
+W = Window.GetWidth(); H = Window.GetHeight();
+X = Window.GetX(); Y = Window.GetY();
+
+sphere.image = Image("sphere.png");
+s = Math.Int(H * 0.24);
+if (s > 360) s = 360;
+sphere.image = sphere.image.Scale(s, s);
+sphere.sprite = Sprite(sphere.image);
+sphere.sprite.SetPosition(X + (W - s) / 2, Y + H * 0.40 - s / 2, 1);
+
+title.image = Image("booting.png");
+title.sprite = Sprite(title.image);
+title.sprite.SetPosition(X + (W - title.image.GetWidth()) / 2, Y + H * 0.40 + s / 2 + H * 0.04, 1);
+
+head.image = Image("head.png");
+head.sprite = Sprite(head.image);
+head.sprite.SetPosition(X + (W - head.image.GetWidth()) / 2, Y + H * 0.40 + s / 2 + H * 0.04 + 56, 1);
+
+bar.base = Image("dot.png");
+bar.sprite = Sprite();
+bar.sprite.SetPosition(X, Y + H - 1, 2);
+
+fun progress_cb(duration, progress) {
+    w = Math.Int(W * progress);
+    if (w < 1) w = 1;
+    bar.sprite.SetImage(bar.base.Scale(w, 1));
+}
+Plymouth.SetBootProgressFunction(progress_cb);
+
+# Disk passphrase: the field, # per typed character, no colour.
+field.image = Image("field.png");
+bullet.image = Image("bullet.png");
+fun hide_prompt() {
+    field.sprite = NULL; prompt.sprite = NULL;
+    for (i = 0; i < 64; i++) bullets[i] = NULL;
+}
+fun password_cb(text, count) {
+    fy = Y + H * 0.40 + s / 2 + H * 0.04 + 96;
+    fx = X + (W - field.image.GetWidth()) / 2;
+    field.sprite = Sprite(field.image);
+    field.sprite.SetPosition(fx, fy, 3);
+    prompt.image = Image.Text(text, 0.741, 0.729, 0.729);
+    prompt.sprite = Sprite(prompt.image);
+    prompt.sprite.SetPosition(fx, fy - prompt.image.GetHeight() - 8, 3);
+    for (i = 0; i < 64; i++) bullets[i] = NULL;
+    for (i = 0; i < count && i < 22; i++) {
+        bullets[i] = Sprite(bullet.image);
+        bullets[i].SetPosition(fx + 11 + i * 16, fy + 11, 4);
+    }
+}
+Plymouth.SetDisplayPasswordFunction(password_cb);
+Plymouth.SetDisplayNormalFunction(hide_prompt);
+
+fun message_cb(text) {
+    msg.image = Image.Text(text, 0.741, 0.729, 0.729);
+    msg.sprite = Sprite(msg.image);
+    msg.sprite.SetPosition(X + (W - msg.image.GetWidth()) / 2, Y + H * 0.92, 3);
+}
+Plymouth.SetMessageFunction(message_cb);

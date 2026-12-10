@@ -2,7 +2,7 @@ Source: m0n0
 Section: misc
 Priority: optional
 Maintainer: ry-ops <ry-ops@users.noreply.github.com>
-Build-Depends: debhelper-compat (= 13)
+Build-Depends: debhelper-compat (= 13), python3, python3-pil, librsvg2-bin
 Standards-Version: 4.7.0
 Homepage: https://github.com/ry-ops/m0n0
 Vcs-Browser: https://github.com/ry-ops/m0n0
@@ -13,7 +13,7 @@ Package: m0n0-server
 Architecture: all
 Depends: ${misc:Depends}, bash (>= 5.1), apt
 Suggests: git
-Description: monochrome login dashboard and prompt for Ubuntu Server
+Description: monochrome login dashboard and prompt for Ubuntu
  m0n0 is a strictly monochrome, flat skin for Ubuntu. This package covers
  the server side:
  .
@@ -25,3 +25,60 @@ Description: monochrome login dashboard and prompt for Ubuntu Server
  .
  Ubuntu's stock banner, help text, news, sysinfo and update count are
  hidden with dpkg diversions and come back when the package is removed.
+
+Package: m0n0-fonts
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: Titillium Web, the m0n0 interface typeface
+ Titillium Web (Accademia di Belle Arti di Urbino), under the SIL Open Font
+ License 1.1, packaged for m0n0's desktop, login screen, GRUB menu and boot
+ splash. Light, regular, semibold and bold, with italics.
+
+Package: m0n0-plasma
+Architecture: all
+Depends: ${misc:Depends}, m0n0-fonts (= ${binary:Version}), fonts-ibm-plex,
+ plasma-workspace (>= 4:6.0), kwin-style-aurorae, qt-style-kvantum,
+ libkf6config-bin, dbus-bin
+Recommends: sddm, konsole
+Description: monochrome, flat global theme for KDE Plasma (Kubuntu)
+ m0n0 is a strictly monochrome, flat skin for Ubuntu. This package is the
+ Plasma desktop: two global themes, m0n0 ink and m0n0 paper, listed in
+ System Settings > Colors & Themes > Global Theme. Each sets:
+ .
+  * a colour scheme with no hue: ink, paper and five grays
+  * a Kvantum widget style: square, 1px rules, no gradients or shadows
+  * a Plasma style for panels, menus and tooltips
+  * an Aurorae window frame with three open circles
+  * the wireframe-sphere wallpaper, the login splash, Konsole colours
+  * Titillium Web and IBM Plex Mono as the interface and fixed fonts
+ .
+ It also installs the m0n0 SDDM login screen and makes it the default.
+
+Package: m0n0-grub-theme
+Architecture: all
+Depends: ${misc:Depends}, m0n0-fonts (= ${binary:Version}), fonts-ibm-plex,
+ grub2-common
+Description: monochrome GRUB boot menu for m0n0
+ An ink-black GRUB theme in Titillium Web: running head, 1px rules, the
+ selected entry inverted. Fonts are converted with grub-mkfont and the
+ theme is copied to /boot/grub/themes/m0n0 when the package is configured;
+ GRUB_THEME is set in /etc/default/grub.d/m0n0.cfg.
+
+Package: m0n0-plymouth-theme
+Architecture: all
+Depends: ${misc:Depends}, plymouth, plymouth-label, initramfs-tools
+Description: monochrome Plymouth boot splash for m0n0
+ Ink background, the wireframe sphere, >BOOTING_ and a 1px progress rule;
+ the disk-passphrase prompt uses the same field and rule. Registered as the
+ default.plymouth alternative with priority 200.
+
+Package: m0n0
+Architecture: all
+Depends: ${misc:Depends}, m0n0-server (= ${binary:Version}),
+ m0n0-plasma (= ${binary:Version}), m0n0-grub-theme (= ${binary:Version}),
+ m0n0-plymouth-theme (= ${binary:Version})
+Description: monochrome skin for Ubuntu (Kubuntu desktop), metapackage
+ This metapackage installs every part of m0n0: the server login
+ dashboard and prompt, the Plasma global themes and login screen, the
+ GRUB menu and the boot splash.

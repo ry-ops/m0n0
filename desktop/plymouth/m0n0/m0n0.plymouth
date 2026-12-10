@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=m0n0
+Description=m0n0 boot splash: ink, the wireframe sphere, >BOOTING_ and a 1px progress rule.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/m0n0
+ScriptFile=/usr/share/plymouth/themes/m0n0/m0n0.script

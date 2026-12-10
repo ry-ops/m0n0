@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+case "$1" in
+    configure)
+        update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth \
+            /usr/share/plymouth/themes/m0n0/m0n0.plymouth 200
+        if command -v update-initramfs >/dev/null 2>&1; then
+            update-initramfs -u
+        fi
+        ;;
+esac
+#DEBHELPER#
+exit 0

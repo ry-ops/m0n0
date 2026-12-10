@@ -1,0 +1,19 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "ry-ops"
+      }
+    ],
+    "Category": "",
+    "Description": "m0n0 paper: strictly monochrome and flat. Ink is a warm print black, paper is white; status comes from weight and inversion, never hue.",
+    "Id": "io.github.ryops.m0n0.paper",
+    "License": "MIT",
+    "Name": "m0n0 paper",
+    "Version": "0.2.0",
+    "Website": "https://github.com/ry-ops/m0n0"
+  },
+  "Keywords": "Desktop;Workspace;Appearance;Look and Feel;monochrome;m0n0;",
+  "X-Plasma-APIVersion": "2"
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch for global theme changes (m0n0)
+
+[Path]
+PathChanged=%h/.config/kdeglobals
+Unit=m0n0-plasma.service
+
+[Install]
+WantedBy=plasma-workspace.target

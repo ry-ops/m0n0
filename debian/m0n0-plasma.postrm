@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+case "$1" in
+    remove|purge)
+        rm -f /etc/sddm.conf.d/90-m0n0.conf
+        ;;
+esac
+#DEBHELPER#
+exit 0
