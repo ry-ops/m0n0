@@ -13,8 +13,8 @@ Package: m0n0-server
 Architecture: all
 Depends: ${misc:Depends}, bash (>= 5.1), apt
 Suggests: git
-Description: monochrome login dashboard and prompt for Ubuntu
- m0n0 is a strictly monochrome, flat skin for Ubuntu. This package covers
+Description: monochrome login dashboard and prompt for Kubuntu
+ m0n0 is a strictly monochrome, flat skin for Kubuntu. This package covers
  the server side:
  .
   * a login dashboard (MOTD) with host, uptime, load, memory, disk,
@@ -42,7 +42,7 @@ Depends: ${misc:Depends}, m0n0-fonts (= ${binary:Version}), fonts-ibm-plex,
  libkf6config-bin, dbus-bin, breeze-icon-theme, breeze-cursor-theme
 Recommends: sddm, konsole, sound-theme-freedesktop
 Description: monochrome, flat global theme for KDE Plasma (Kubuntu)
- m0n0 is a strictly monochrome, flat skin for Ubuntu. This package is the
+ m0n0 is a strictly monochrome, flat skin for Kubuntu. This package is the
  Plasma desktop: two global themes, m0n0 ink and m0n0 paper, listed in
  System Settings > Colors & Themes > Global Theme. Each sets:
  .
@@ -100,7 +100,7 @@ Depends: ${misc:Depends}, m0n0-server (= ${binary:Version}),
  m0n0-plasma (= ${binary:Version}), m0n0-grub-theme (= ${binary:Version}),
  m0n0-plymouth-theme (= ${binary:Version}),
  m0n0-wallpapers (= ${binary:Version})
-Description: monochrome skin for Ubuntu (Kubuntu desktop), metapackage
+Description: monochrome skin for Kubuntu, metapackage
  This metapackage installs every part of m0n0: the server login
  dashboard and prompt, the Plasma global themes and login screen, the
  GRUB menu, the boot splash and the extra wallpapers.
