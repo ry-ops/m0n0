@@ -388,11 +388,12 @@ case $MODE in
           to=$(wt --title "$(title "004 / GLOBAL THEME")" --ok-button "Switch" --cancel-button "Quit" --notags --menu \
             "A m0n0 global theme is in use. Switch to another first, so m0n0 puts your own fonts, widget style, sounds and wallpaper back:" \
             $H $W $(( ${#opts[@]} / 2 > 8 ? 8 : ${#opts[@]} / 2 )) "${opts[@]}") || exit 0
-          clear; leave_m0n0_theme "$to"
+          clear; switched=1; leave_m0n0_theme "$to"
         fi ;;
       esac
     fi
-    clear; remove_all
+    [ -n "${switched:-}" ] || clear
+    remove_all
     printf '\n'; exit 0
     ;;
 esac

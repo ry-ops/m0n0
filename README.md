@@ -24,6 +24,7 @@
 | `tools/gen_icons.py`, `gen_cursors.py`, `gen_sounds.py`, `gen_wallpapers.py` | The line icons, the cursors (written as Xcursor files), the sound theme (synthesised tones) and the five SVG wallpapers, also drawn at build time. |
 | `tools/build-deb.sh` | Builds the `.deb` packages in an Ubuntu 24.04 container (needs Docker). Output: `dist/`. |
 | `tools/test-deb.sh` | Lifecycle test for `m0n0-server`: install, reinstall, remove and purge on a fresh Ubuntu 24.04 container; proves purge restores the system exactly. Run `build-deb.sh` first. |
+| `tools/installer-screens.sh` | Regenerates the screenshots in [`docs/installer.md`](docs/installer.md) by running `install.sh --dry-run` in `tmux` (needs `tmux`, `whiptail`, Chrome or Chromium). |
 | `tools/build-readme-svg.py` | Regenerates the README image from the board (needs Google Chrome or Chromium; set `CHROME` if it is not found). |
 | `install.sh` | The installer: menus (or options) to install everything or only some parts, update, or remove m0n0. Downloads from the GitHub release and checks `SHA256SUMS`. |
 | `lab/` | Ubuntu 24.04 over SSH with the real `m0n0-server` package installed (needs Docker): `lab/run.sh`, then `ssh -p 2222 user@localhost` (password `m0n0`). |
@@ -41,6 +42,8 @@ wget https://raw.githubusercontent.com/ry-ops/m0n0/main/install.sh
 less install.sh    # read it first
 bash install.sh    # menus; bash install.sh --help for options
 ```
+
+Every screen, step by step: **[docs/installer.md](docs/installer.md)**.
 
 Options skip the menus: `--all`, `--parts plasma,grub,plymouth,wallpapers,server`, `--server`, `--update`, `--remove`, `--apply ink|paper`, `--yes`, `--dry-run`.
 
