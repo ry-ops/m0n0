@@ -1,1 +1,3 @@
 build/desktop/grub/m0n0/* usr/share/m0n0/grub/m0n0/
+build/desktop/grub/bin/update-grub usr/sbin/
+build/desktop/grub/bin/grub-number usr/lib/m0n0/

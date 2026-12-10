@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+
+# m0n0 numbers the boot menu entries (001, 002, ...) by wrapping update-grub.
+# Debian's update-grub is diverted to update-grub.distrib; the wrapper runs it,
+# then /usr/lib/m0n0/grub-number. Removing m0n0-grub-theme puts it back.
+case "$1" in
+    install|upgrade)
+        dpkg-divert --package m0n0-grub-theme --add --rename \
+            --divert /usr/sbin/update-grub.distrib /usr/sbin/update-grub >/dev/null
+        ;;
+esac
+
+#DEBHELPER#
+exit 0

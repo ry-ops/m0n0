@@ -45,14 +45,33 @@ wallpaper_set() {
   plasma_js 'desktops().forEach(function (d) { d.wallpaperPlugin = "org.kde.image"; d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"]; d.writeConfig("Image", "'"$img"'"); })' >/dev/null
 }
 
+# Snap Firefox names its icon by path (/snap/firefox/current/default256.png),
+# which no icon theme can replace. While m0n0 is applied, a copy of its
+# launcher entry in ~/.local/share/applications (read before the snap's)
+# names the themed "firefox" icon instead; it is removed with the theme.
+apps=${XDG_DATA_HOME:-$HOME/.local/share}/applications
+fx_snap=/var/lib/snapd/desktop/applications/firefox_firefox.desktop
+fx_user=$apps/firefox_firefox.desktop
+firefox_icon_set() {
+  [ -f "$fx_snap" ] || return 0
+  if [ -e "$fx_user" ] && ! grep -q '^X-m0n0-Override=true' "$fx_user"; then return 0; fi  # the user's own
+  mkdir -p "$apps"
+  sed -e 's|^Icon=.*|Icon=firefox|' -e '0,/^\[Desktop Entry\]/s||[Desktop Entry]\nX-m0n0-Override=true|' "$fx_snap" > "$fx_user.tmp" && mv "$fx_user.tmp" "$fx_user"
+}
+firefox_icon_unset() {
+  if [ -f "$fx_user" ] && grep -q '^X-m0n0-Override=true' "$fx_user"; then rm -f "$fx_user"; fi
+}
+
 notify() {
   # FontChanged (1) and StyleChanged (2), so running KDE apps pick them up.
   for t in 1 2; do dbus-send --session --type=signal /KGlobalSettings org.kde.KGlobalSettings.notifyChange int32:$t int32:0 2>/dev/null || true; done
 }
 
 if [ -n "$mode" ]; then
-  # (also re-run when the sound theme is missing: 0.2.1 did not set it)
-  [ "$applied" = "$mode" ] && [ "$(r kdeglobals Sounds Theme)" = m0n0 ] && exit 0
+  # (also re-run when something newer releases set is missing)
+  if [ "$applied" = "$mode" ] && [ "$(r kdeglobals Sounds Theme)" = m0n0 ]; then
+    if [ ! -f "$fx_snap" ] || [ -e "$fx_user" ]; then exit 0; fi
+  fi
   mkdir -p "$state"
   if [ -z "$applied" ]; then
     : > "$state/saved"
@@ -76,6 +95,7 @@ if [ -n "$mode" ]; then
   if [ "$mode" = ink ]; then kvt=M0n0Ink; else kvt=M0n0Paper; fi
   kwriteconfig6 --file "$cfg/Kvantum/kvantum.kvconfig" --group General --key theme "$kvt"
   wallpaper_set "file:///usr/share/wallpapers/m0n0"
+  firefox_icon_set
   echo "$mode" > "$state/applied"
   notify
 elif [ -n "$applied" ]; then
@@ -96,6 +116,7 @@ elif [ -n "$applied" ]; then
   fi
   # set by m0n0 after the values were saved (upgrade from 0.2.1): drop it
   grep -q "^kdeglobals:Sounds:Theme	" "$state/saved" 2>/dev/null || w kdeglobals Sounds Theme ""
+  firefox_icon_unset
   rm -rf "$state"
   notify
 fi

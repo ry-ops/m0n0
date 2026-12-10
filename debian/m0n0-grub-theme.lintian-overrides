@@ -1,0 +1,2 @@
+# update-grub(8) comes with grub2-common; this is a wrapper around the diverted original
+m0n0-grub-theme: no-manual-page [usr/sbin/update-grub]

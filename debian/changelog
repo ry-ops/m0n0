@@ -1,3 +1,18 @@
+m0n0 (0.2.3) resolute; urgency=medium
+
+  * m0n0-grub-theme: number the boot menu entries 001, 002, ... as on the
+    style board. update-grub is diverted and wrapped; the wrapper adds a
+    counter that GRUB evaluates at boot, so entries hidden by platform tests
+    (memtest, firmware settings) leave no gaps. The result is checked with
+    grub-script-check before it replaces grub.cfg; removal restores Debian's
+    update-grub and regenerates the menu.
+  * m0n0-plasma: an original m0n0 browser icon (window and wireframe globe)
+    for firefox and other browsers. Snap Firefox names its icon by path, so
+    m0n0-plasma-sync points a per-user copy of its launcher entry at the
+    themed icon while a m0n0 global theme is applied, and removes it after.
+
+ -- ry-ops <ry-ops@users.noreply.github.com>  Thu, 10 Dec 2026 20:00:00 +0000
+
 m0n0 (0.2.2) resolute; urgency=medium
 
   * m0n0-plasma: icon themes m0n0-ink and m0n0-paper: monochrome line icons

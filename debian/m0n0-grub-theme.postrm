@@ -1,12 +1,25 @@
 #!/bin/sh
 set -e
+
+undivert() {
+    if [ "$(dpkg-divert --listpackage /usr/sbin/update-grub)" = "m0n0-grub-theme" ]; then
+        dpkg-divert --package m0n0-grub-theme --remove --rename \
+            --divert /usr/sbin/update-grub.distrib /usr/sbin/update-grub >/dev/null
+    fi
+}
+
 case "$1" in
     remove|purge)
+        undivert
         rm -rf /boot/grub/themes/m0n0
         rm -f /etc/default/grub.d/m0n0.cfg
+        # Debian's own update-grub again: the menu loses theme and numbers
         if [ -e /boot/grub/grub.cfg ] && command -v update-grub >/dev/null 2>&1; then
             update-grub || true
         fi
+        ;;
+    abort-install|disappear)
+        undivert
         ;;
 esac
 #DEBHELPER#

@@ -1,0 +1,58 @@
+#!/bin/sh
+# grub-number: number the top-level GRUB menu entries 001, 002, ...
+#
+# Several entries are wrapped in platform tests (memtest for EFI or BIOS,
+# x86_64 or i386; firmware settings on EFI only), so the number has to be
+# worked out by GRUB at boot, not written into the file: a small counter
+# function goes after 00_header, and each top-level menuentry/submenu calls
+# it and puts "${m0n0_n}  " in front of its title. Entries inside a submenu
+# keep their titles. The result is checked with grub-script-check before it
+# replaces grub.cfg.
+set -e
+cfg=${1:-/boot/grub/grub.cfg}
+[ -f "$cfg" ] || exit 0
+grep -q '^function m0n0_next' "$cfg" && exit 0
+tmp=$(mktemp "$cfg.m0n0.XXXXXX")
+trap 'rm -f "$tmp"' EXIT
+awk '
+function counter(    d) {
+    print "### m0n0: numbered boot menu (m0n0-grub-theme) ###"
+    print "set m0n0_t=0"
+    print "set m0n0_d=0"
+    print "function m0n0_next {"
+    print "  if [ \"$m0n0_d\" = 9 ]; then"
+    print "    m0n0_d=0"
+    for (d = 0; d < 9; d++)
+        printf "    %s [ \"$m0n0_t\" = %d ]; then m0n0_t=%d\n", (d ? "elif" : "if"), d, d + 1
+    print "    fi"
+    for (d = 0; d < 9; d++)
+        printf "  elif [ \"$m0n0_d\" = %d ]; then m0n0_d=%d\n", d, d + 1
+    print "  fi"
+    print "  m0n0_n=\"0${m0n0_t}${m0n0_d}\""
+    print "}"
+}
+{
+    line = $0
+    if (depth == 0 && match(line, /^[ \t]*(menuentry|submenu)[ \t]+/)) {
+        head = substr(line, 1, RLENGTH)
+        indent = head
+        sub(/[^ \t].*$/, "", indent)
+        print indent "m0n0_next"
+        line = head "\"${m0n0_n}  \"" substr(line, RLENGTH + 1)
+    }
+    print line
+    if (line ~ /^### END \/etc\/grub.d\/00_header ###/) counter()
+    if (line ~ /\{[ \t]*$/) {
+        sp++
+        menu[sp] = (line ~ /^[ \t]*(menuentry|submenu)[ \t]/) ? 1 : 0
+        depth += menu[sp]
+    } else if (line ~ /^[ \t]*\}[ \t]*$/ && sp > 0) {
+        depth -= menu[sp]
+        sp--
+    }
+}' "$cfg" > "$tmp"
+grep -q '^function m0n0_next' "$tmp"
+grub-script-check "$tmp"
+chmod --reference="$cfg" "$tmp"
+mv "$tmp" "$cfg"
+trap - EXIT

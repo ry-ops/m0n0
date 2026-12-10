@@ -67,6 +67,8 @@ G = {
     "laptop": [R(4.5, 5.5, 15, 10), P("M2.5 18.5h19")],
     "tv": [R(2.5, 5.5, 19, 13), P("M8.5 2.5l3.5 3 3.5-3"), P("M7 21h10")],
     "globe": globe(),
+    # an original browser mark (window + wireframe globe), not Firefox's logo
+    "browser": [R(2.5, 3.5, 19, 17, 1), P("M2.5 7.5h19"), C(12, 14, 4.6), E(12, 14, 1.9, 4.6), P("M7.4 14h9.2")],
     "sphere": sphere(),
     "cloud": [P("M7 18.5h10.5a3.5 3.5 0 0 0 .4-7A5.5 5.5 0 0 0 7.3 10 4.25 4.25 0 0 0 7 18.5z")],
     "lock": [R(5.5, 10.5, 13, 10), P("M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"), P("M12 14v3")],
@@ -299,7 +301,8 @@ APPS = {
     "bug": "tools-report-bug apport drkonqi",
     "sphere": "start-here-kde-plasma start-here-kde start-here-kubuntu start-here plasma plasmashell kde kde-frameworks",
     "gamepad": "kmahjongg kmines kpat org.kde.kmahjongg org.kde.kmines org.kde.kpat",
-    "globe": "internet-web-browser kubuntu-web-link knetattach",
+    "globe": "kubuntu-web-link knetattach",
+    "browser": "firefox firefox-esr org.mozilla.firefox internet-web-browser web-browser falkon org.kde.falkon konqueror",
     "bulb": "ktip",
     "search": "baloo krunner plasma-search kfind",
     "monitor": "xorg",

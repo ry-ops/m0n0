@@ -1,0 +1,8 @@
+#!/bin/sh
+# m0n0-grub-theme: Debian's update-grub, then number the boot menu entries.
+# The original is diverted to /usr/sbin/update-grub.distrib and comes back
+# when m0n0-grub-theme is removed.
+set -e
+/usr/sbin/update-grub.distrib "$@"
+/usr/lib/m0n0/grub-number /boot/grub/grub.cfg ||
+    echo "m0n0-grub-theme: could not number the boot menu; it is unchanged" >&2
