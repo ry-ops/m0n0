@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/m0n0-board-dark.svg">
-  <img alt="m0n0 style board: a strictly monochrome, flat skin for Ubuntu Desktop and Server. Ink and paper palettes, a grayscale terminal palette, Titillium Web and IBM Plex Mono, line-art motifs, and mock-ups of GRUB, the Plymouth boot splash, the SSH login dashboard, the shell prompt and the GNOME top bar." src="assets/readme/m0n0-board-light.svg" width="100%">
+  <img alt="m0n0 style board: a strictly monochrome, flat skin for Kbuntu Desktop. Ink and paper palettes, a grayscale terminal palette, Titillium Web and IBM Plex Mono, line-art motifs, and mock-ups of GRUB, the Plymouth boot splash, the SSH login dashboard, the shell prompt and the GNOME top bar." src="assets/readme/m0n0-board-light.svg" width="100%">
 </picture>
 
 ---
