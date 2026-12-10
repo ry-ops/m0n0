@@ -74,5 +74,7 @@ Opt out of the prompt with `export M0N0_PROMPT=0` or `touch ~/.config/m0n0/no-pr
 
 Status: 0.2.4 is tested on Kubuntu 26.04 (Plasma 6.6) and Ubuntu Server 24.04. Known gaps: icons m0n0 does not draw (actions, most status icons, apps outside a default Kubuntu install) come from Breeze; snap apps other than Firefox bring their own icon.
 
+Contributors: [ry-ops](https://github.com/ry-ops).
+
 License: [MIT](LICENSE). Fonts: [Titillium Web](https://fonts.google.com/specimen/Titillium+Web) and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono), both under the SIL Open Font License (see `design/fonts/`).
 Design language inspired by the [NODE](https://n-o-d-e.net) zine; m0n0 uses none of its names, marks or artwork.
