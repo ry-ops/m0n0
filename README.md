@@ -15,6 +15,7 @@
 
 | Path | What |
 |---|---|
+| [`CLAUDE.md`](CLAUDE.md) | House rules for Claude sessions, including keeping the changelog and version current. |
 | [`ROADMAP.md`](ROADMAP.md) | What is left to do: owner-only settings, checks on real Kubuntu, the release checklist, next steps. |
 | `index.html` | The website's home page, [ry-ops.github.io/m0n0](https://ry-ops.github.io/m0n0/): what m0n0 is, install and FAQ. `sitemap.xml`, `llms.txt` and `assets/social/` go with it. |
 | `design/style-board.html` | The style board: palettes, type, motifs and mock-ups. Live, with working copy buttons: **[ry-ops.github.io/m0n0/design/style-board.html](https://ry-ops.github.io/m0n0/design/style-board.html)** |
@@ -25,6 +26,7 @@
 | `tools/gen_icons.py`, `gen_cursors.py`, `gen_sounds.py`, `gen_wallpapers.py` | The line icons, the cursors (written as Xcursor files), the sound theme (synthesised tones) and the five SVG wallpapers, also drawn at build time. |
 | `tools/build-deb.sh` | Builds the `.deb` packages in an Ubuntu 24.04 container (needs Docker). Output: `dist/`. |
 | `tools/test-deb.sh` | Lifecycle test for `m0n0-server`: install, reinstall, remove and purge on a fresh Ubuntu 24.04 container; proves purge restores the system exactly. Run `build-deb.sh` first. |
+| `tools/version.sh` | Keeps the version in step: `debian/changelog` holds the next version (`UNRELEASED`) as work lands; `check` verifies every user-facing file names the released one; `release` moves them all at once. |
 | `tools/installer-screens.sh` | Regenerates the screenshots in [`docs/installer.md`](docs/installer.md) by running `install.sh --dry-run` in `tmux` (needs `tmux`, `whiptail`, Chrome or Chromium). |
 | `tools/build-readme-svg.py` | Regenerates the README image from the board (needs Google Chrome or Chromium; set `CHROME` if it is not found). |
 | `install.sh` | The installer: menus (or options) to install everything or only some parts, update, or remove m0n0. Downloads from the GitHub release and checks `SHA256SUMS`. |

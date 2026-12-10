@@ -19,7 +19,7 @@ cd "$(dirname "$0")/.."
 ROOT=$PWD
 OUT=$ROOT/docs/installer
 COLS=84 ROWS=26
-VERSION=0.2.4
+VERSION=$(sed -n 's/^FALLBACK_VERSION=//p' install.sh)   # the released version (tools/version.sh)
 
 for c in tmux whiptail python3; do command -v $c >/dev/null || { echo "needs $c" >&2; exit 1; }; done
 CHROME=${CHROME:-}

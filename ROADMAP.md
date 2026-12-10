@@ -4,7 +4,8 @@ What is left to do for m0n0, most urgent first. Items marked **you** need the re
 
 ## Now: needs you
 
-- [ ] **Merge the installer-guide PR.** PR #2 was merged before its last two commits reached GitHub, so `main` is missing the installer polish and `docs/installer.md` with its screenshots. They are in a new PR.
+- [ ] **Merge the roadmap PR.** PR #2 was merged before its last two commits reached GitHub, so `main` is missing the installer polish and `docs/installer.md` with its screenshots. They are in the same PR as this roadmap.
+- [ ] **Publish 0.2.5** when the Kubuntu checks below pass: the release steps are under *Every release*. It is the first release with `install.sh` and the Kubuntu package descriptions.
 - [ ] **Repo description.** It still says "Ubuntu Desktop". Repo page > ⚙️ next to **About** > Description:
   `Strictly monochrome, flat theme for Kubuntu and KDE Plasma 6: GRUB, Plymouth, SDDM, Plasma, Kvantum, icons, cursors, wallpapers, plus an Ubuntu Server MOTD and bash prompt. Ink and paper, 1px lines.`
 - [ ] **Repo website link.** Same panel > Website: `https://ry-ops.github.io/m0n0/`
@@ -43,23 +44,20 @@ The installer was tested on Ubuntu 24.04 with real installs of `m0n0-server` onl
 
 ## Every release: you, with or without a Claude session
 
-The version is written into several files. Bump them all together:
+The next version is tracked as it is built: `debian/changelog` has an `UNRELEASED` entry on top (now **0.2.5**), and every change that ships adds a bullet to it. `tools/version.sh` shows where things stand. Then:
 
-- [ ] `debian/changelog`: a new entry.
-- [ ] `install.sh`: `FALLBACK_VERSION`, used when GitHub cannot be reached.
-- [ ] `README.md`: the release link, the install commands, the build command and the status line.
-- [ ] `index.html`: `softwareVersion`, `downloadUrl`, both install commands and the two FAQ answers that name the version.
-- [ ] `llms.txt`: "Current release".
+- [ ] `tools/version.sh release`: dates the changelog entry and moves `install.sh`, `README.md`, `index.html` and `llms.txt` to the new version in one go. Check the diff, then commit.
 - [ ] Build with `tools/build-deb.sh`. Test the server package with `tools/test-deb.sh`.
-- [ ] Publish the GitHub release as `vX.Y.Z` with **every** `.deb` and a `SHA256SUMS` that lists every file. The installer refuses any file that is not in `SHA256SUMS`.
-- [ ] If an installer screen changed, run `tools/installer-screens.sh` and commit the new images.
+- [ ] Publish the GitHub release as `vX.Y.Z` with **every** `.deb` and a `SHA256SUMS` that lists every file. The installer refuses any file that is not in `SHA256SUMS`. (A Claude session cannot publish releases.)
+- [ ] Run `tools/installer-screens.sh` so the screenshots show the new version, and commit them.
 - [ ] Run `bash install.sh --update` on a machine with the previous release.
+- [ ] Open the next `UNRELEASED` entry in `debian/changelog` when work on it starts.
 
 ## Next
 
 - [ ] **An apt repository, so m0n0 updates itself.** Today m0n0 updates only when someone reruns the installer. A Launchpad PPA (needs a Launchpad account and a signing key) would let `apt upgrade` deliver new releases. The installer could then add the PPA instead of downloading `.deb` files.
 - [ ] **A first stable release.** Every release so far is a pre-release. GitHub's "latest release" link skips pre-releases, so `releases/latest` shows nothing yet. Once the Kubuntu checks above pass, mark one stable.
-- [ ] **Continuous integration.** The repo has no GitHub Actions. A workflow could run `shellcheck` on `install.sh`, build the packages, run `tools/test-deb.sh`, and check that `tools/installer-screens.sh` leaves the screenshots unchanged.
+- [ ] **Continuous integration.** The repo has no GitHub Actions. A workflow could run `tools/version.sh check`, `shellcheck` on `install.sh`, build the packages, run `tools/test-deb.sh`, and check that `tools/installer-screens.sh` leaves the screenshots unchanged.
 - [ ] **Desktop package tests.** Nothing in the repo tests `m0n0-plasma`, `m0n0-grub-theme` or `m0n0-plymouth-theme`; "tested on Kubuntu 26.04" means tested by hand. A test like `tools/test-deb.sh` for install, remove and purge of the desktop packages in a Kubuntu container would cover them.
 - [ ] **Commit authorship (optional).** Two commits merged in PR #1 are authored "Claude", with no co-author. Rewriting `main` to change that would break everyone's clones, so the suggestion is to leave them. Later commits list ry-ops as co-author.
 
@@ -70,4 +68,5 @@ The version is written into several files. Bump them all together:
 - [x] Style board: the Plasma panel in place of the GNOME top bar.
 - [x] Website home page, share card, sitemap, `llms.txt`, structured data.
 - [x] `install.sh`, tested with real installs of `m0n0-server` on Ubuntu 24.04.
-- [x] `docs/installer.md` with generated screenshots (in the open PR).
+- [x] `docs/installer.md` with generated screenshots.
+- [x] Version tracking: `UNRELEASED` changelog entry, `tools/version.sh`, and `CLAUDE.md` rules so Claude sessions keep it current.

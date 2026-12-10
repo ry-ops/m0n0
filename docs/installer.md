@@ -24,7 +24,7 @@ In the menus: arrow keys move, Space ticks a box, Tab moves between the list and
 
 The installer shows what it found: your system, your Plasma version, the m0n0 version installed (if any) and the latest release.
 
-![001 / Welcome: Ubuntu 26.04 LTS, KDE Plasma 6.6.0, m0n0 not installed, m0n0 0.2.4 available](installer/01-welcome.png)
+![001 / Welcome: Ubuntu 26.04 LTS, KDE Plasma 6.6.0, m0n0 not installed, the latest m0n0 available](installer/01-welcome.png)
 
 ### 002 / Mode
 
@@ -82,9 +82,9 @@ The installer then goes on to 004 / Confirm, as above.
 
 When an older m0n0 is installed, the welcome screen says so, and **Update** comes first in 002 / Mode. It updates the m0n0 packages you have, and adds no others.
 
-![001 / Welcome with m0n0 0.2.3 installed](installer/08-welcome-installed.png)
+![001 / Welcome with an older m0n0 installed](installer/08-welcome-installed.png)
 
-![002 / Mode: Update m0n0 0.2.3 -> 0.2.4 first, Remove last](installer/09-mode-installed.png)
+![002 / Mode: Update from the installed version to the latest first, Remove last](installer/09-mode-installed.png)
 
 ![004 / Confirm for the update](installer/10-update-confirm.png)
 
@@ -173,8 +173,8 @@ It needs `tmux`, `whiptail`, `python3` and Google Chrome or Chromium (set `CHROM
 
 What it does, step by step:
 
-1. **Builds a sandbox** in a temporary folder that tells the installer what system it is on, so the Kubuntu screens can be drawn on any machine: a `dpkg-query` that reports Plasma 6.6 and, for the update and remove screens, m0n0 0.2.3; a `kreadconfig6` that reports the global theme in use; a sample `os-release`; and a home folder with the Breeze, Breeze Dark and Kubuntu global themes.
-2. **Runs a copy of `install.sh` with `--dry-run`** in a 84 x 26 `tmux` terminal, as a regular user (the theme screens only appear outside root). The copy differs only in where it reads `os-release`. Nothing is downloaded or installed.
+1. **Builds a sandbox** in a temporary folder that tells the installer what system it is on, so the Kubuntu screens can be drawn on any machine: a `dpkg-query` that reports Plasma 6.6 and, for the update and remove screens, an older m0n0 (0.2.3); a `kreadconfig6` that reports the global theme in use; a sample `os-release`; and a home folder with the Breeze, Breeze Dark and Kubuntu global themes.
+2. **Runs a copy of `install.sh` with `--dry-run --version` set to the released version** (from `install.sh`, which `tools/version.sh` keeps current), in an 84 x 26 `tmux` terminal, as a regular user (the theme screens only appear outside root). The copy differs only in where it reads `os-release`. Nothing is downloaded or installed.
 3. **Presses keys** through five walk-throughs: install everything, choose parts, update, remove, and Ubuntu Server.
 4. **Captures each screen** with `tmux capture-pane`, waiting until the screen's title is drawn.
 5. **Renders the capture** with `tools/term_to_html.py` in the m0n0 ink Konsole colours and IBM Plex Mono, and **screenshots it** with headless Chrome at 2x.

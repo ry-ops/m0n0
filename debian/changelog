@@ -1,3 +1,18 @@
+m0n0 (0.2.5) UNRELEASED; urgency=medium
+
+  * All packages: the descriptions name Kubuntu, the system m0n0 is built
+    for, in place of Ubuntu Desktop.
+  * New install.sh, published next to the packages: menus in m0n0's style
+    (or options, for scripts) to install everything or only some parts,
+    update, or remove. It downloads the release's packages, checks each
+    against SHA256SUMS, installs them with apt, and asks whether to apply
+    m0n0 ink or m0n0 paper. Removal switches away from a m0n0 global theme
+    first, so the user's own settings come back. Guide: docs/installer.md.
+  * Not in the packages: a website home page at ry-ops.github.io/m0n0, and
+    the style board's GNOME top bar redrawn as the Plasma panel.
+
+ -- ry-ops <ry-ops@users.noreply.github.com>  Thu, 10 Dec 2026 23:00:00 +0000
+
 m0n0 (0.2.4) resolute; urgency=medium
 
   * m0n0-wallpapers: m0n0 motion, a Plasma wallpaper type that draws slow
