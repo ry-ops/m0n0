@@ -13,7 +13,9 @@ m0n0 (0.2.5) UNRELEASED; urgency=medium
     Kubuntu's wallpaper. m0n0-plasma-sync now sets it in kscreenlockerrc with
     the desktop wallpaper and puts the user's own back with the rest.
   * Not in the packages: a website home page at ry-ops.github.io/m0n0, and
-    the style board's GNOME top bar redrawn as the Plasma panel.
+    the style board's GNOME top bar redrawn as the Plasma panel. The site
+    carries the ry-ops mark and links to ry-ops.dev in its header and
+    footer, and names ry-ops as publisher in its metadata and llms.txt.
 
  -- ry-ops <ry-ops@users.noreply.github.com>  Thu, 10 Dec 2026 23:00:00 +0000
 

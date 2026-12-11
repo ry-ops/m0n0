@@ -6,6 +6,8 @@
 <title>m0n0: a monochrome theme for Kubuntu (KDE Plasma 6) and Ubuntu Server</title>
 <meta name="description" content="m0n0 is a free, strictly monochrome, flat theme for Kubuntu and KDE Plasma 6, from the GRUB menu and boot splash to the login screen, desktop, icons and terminal prompt. Installs as .deb packages.">
 <link rel="canonical" href="https://ry-ops.github.io/m0n0/">
+<meta name="author" content="ry-ops">
+<link rel="author" href="https://ry-ops.dev">
 <meta name="theme-color" content="#231F20">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="m0n0">
@@ -36,7 +38,8 @@
       "downloadUrl": "https://github.com/ry-ops/m0n0/releases/tag/v0.2.4",
       "image": "https://ry-ops.github.io/m0n0/assets/social/m0n0-card.png",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-      "author": {"@type": "Person", "name": "ry-ops", "url": "https://github.com/ry-ops"}
+      "author": {"@id": "https://ry-ops.dev/#ry-ops"},
+      "publisher": {"@id": "https://ry-ops.dev/#ry-ops"}
     },
     {
       "@type": "SoftwareSourceCode",
@@ -44,7 +47,25 @@
       "codeRepository": "https://github.com/ry-ops/m0n0",
       "programmingLanguage": ["Shell", "Python", "QML"],
       "license": "https://opensource.org/licenses/MIT",
+      "author": {"@id": "https://ry-ops.dev/#ry-ops"},
       "targetProduct": {"@id": "https://ry-ops.github.io/m0n0/#app"}
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://ry-ops.dev/#ry-ops",
+      "name": "ry-ops",
+      "url": "https://ry-ops.dev",
+      "logo": {"@type": "ImageObject", "url": "https://ry-ops.dev/logo.png", "width": 512, "height": 512},
+      "sameAs": ["https://github.com/ry-ops"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ry-ops.github.io/m0n0/#site",
+      "name": "m0n0",
+      "url": "https://ry-ops.github.io/m0n0/",
+      "inLanguage": "en",
+      "publisher": {"@id": "https://ry-ops.dev/#ry-ops"},
+      "about": {"@id": "https://ry-ops.github.io/m0n0/#app"}
     },
     {
       "@type": "FAQPage",
@@ -116,6 +137,12 @@ dt{font-weight:600;text-transform:uppercase;font-size:16px;padding-top:16px}
 dd{margin:6px 0 0;padding-bottom:16px;border-bottom:1px solid var(--soft);max-width:75ch}
 footer{font-size:13px;text-transform:uppercase;color:var(--dim)}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px}
+.by{display:inline-flex;align-items:center;gap:10px;text-decoration:none;text-transform:none;font-size:13px;font-weight:600;letter-spacing:.02em}
+.by .mark{width:15px;height:17px;fill:currentColor;flex:none}
+.by:hover span,.by:focus-visible span{text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:14px;margin-bottom:clamp(28px,4.5vw,56px);border-bottom:1px solid #5C5859;font-size:13px;text-transform:uppercase;color:#BDBABA}
+.topbar .by{color:#fff}
+footer .by{color:var(--ink);margin-bottom:14px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}.sphere{max-width:260px}.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -123,6 +150,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px}
 <body>
 
 <header class="band cover">
+<div class="wrap topbar">
+  <a class="by" href="https://ry-ops.dev" title="ry-ops.dev: my site, with more projects and writing"><svg class="mark" viewBox="0 0 163.493 180.469" aria-hidden="true" focusable="false"><path d="M163.493,180.469 L115.321,123.885 C137.657,113.618 153.212,91.047 153.212,64.898 C153.212,29.114 124.1,0 88.315,0 L69.534,0 L43.993,0 L19.801,0 C19.757,0.156 19.707,0.308 19.664,0.463 L0,70.088 L22.217,70.088 L15.127,180.469 L71.548,66.602 L50.893,66.602 L61.189,29.787 L88.315,29.787 C107.675,29.787 123.427,45.538 123.427,64.898 C123.427,84.257 107.675,100.007 88.315,100.007 L61.993,100.007 L48.993,129.794 L76.352,129.794 L119.493,180.469Z"/></svg><span>ry-ops.dev</span></a>
+  <span>A ry-ops project</span>
+</div>
 <div class="wrap cgrid">
   <div>
     <span class="run"><b>000</b> / <span class="nm">m0n0</span> / Kubuntu / KDE Plasma 6</span>
@@ -214,8 +245,9 @@ sudo apt install ./m0n0-server_${v}_all.deb</code></pre>
 </main>
 
 <footer class="band alt"><div class="wrap">
-  <nav aria-label="Links"><a href="https://github.com/ry-ops/m0n0">GitHub</a><a href="design/style-board.html">Style board</a><a href="https://github.com/ry-ops/m0n0/releases">Releases</a><a href="https://github.com/ry-ops/m0n0/blob/main/LICENSE">MIT license</a></nav>
-  <p>000 / <span class="nm">m0n0</span> by <a href="https://github.com/ry-ops">ry-ops</a>. Design language inspired by the NODE zine; <span class="nm">m0n0</span> uses none of its names, marks or artwork.</p>
+  <a class="by" href="https://ry-ops.dev"><svg class="mark" viewBox="0 0 163.493 180.469" aria-hidden="true" focusable="false"><path d="M163.493,180.469 L115.321,123.885 C137.657,113.618 153.212,91.047 153.212,64.898 C153.212,29.114 124.1,0 88.315,0 L69.534,0 L43.993,0 L19.801,0 C19.757,0.156 19.707,0.308 19.664,0.463 L0,70.088 L22.217,70.088 L15.127,180.469 L71.548,66.602 L50.893,66.602 L61.189,29.787 L88.315,29.787 C107.675,29.787 123.427,45.538 123.427,64.898 C123.427,84.257 107.675,100.007 88.315,100.007 L61.993,100.007 L48.993,129.794 L76.352,129.794 L119.493,180.469Z"/></svg><span>ry-ops.dev</span></a>
+  <nav aria-label="Links"><a href="https://github.com/ry-ops/m0n0">GitHub</a><a href="design/style-board.html">Style board</a><a href="https://github.com/ry-ops/m0n0/releases">Releases</a><a href="https://github.com/ry-ops/m0n0/blob/main/LICENSE">MIT license</a><a href="https://ry-ops.dev">More of my work</a></nav>
+  <p>000 / <span class="nm">m0n0</span> by <a class="nm" href="https://ry-ops.dev">ry-ops</a>. Design language inspired by the NODE zine; <span class="nm">m0n0</span> uses none of its names, marks or artwork.</p>
 </div></footer>
 
 <script>
