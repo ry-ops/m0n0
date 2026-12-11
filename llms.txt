@@ -4,6 +4,8 @@
 
 Current release: 0.2.4 (pre-release), tested on Kubuntu 26.04 (Plasma 6.6) and Ubuntu Server 24.04. The desktop packages need KDE Plasma 6; on Ubuntu with GNOME only m0n0-server applies.
 
+m0n0 is made by ry-ops (https://ry-ops.dev), where I write about my other projects.
+
 ## Packages
 
 - m0n0: metapackage that installs all of the below.
@@ -28,3 +30,4 @@ Current release: 0.2.4 (pre-release), tested on Kubuntu 26.04 (Plasma 6.6) and U
 - [Style board](https://ry-ops.github.io/m0n0/design/style-board.html): palettes, type, motifs and mock-ups of every surface
 - [Source code](https://github.com/ry-ops/m0n0)
 - [Releases](https://github.com/ry-ops/m0n0/releases)
+- [ry-ops.dev](https://ry-ops.dev): my site, with my other projects and writing
