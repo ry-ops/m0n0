@@ -125,6 +125,15 @@ code,pre{font-family:'IBM Plex Mono',monospace;font-size:14px}
 .cta a.on{background:#fff;color:#231F20}
 .cta a:hover,.cta a:focus-visible{background:#fff;color:#231F20;outline:none}
 .cta a.on:hover,.cta a.on:focus-visible{background:#231F20;color:#fff}
+.cta a.star{display:inline-flex;align-items:center;gap:8px;padding-block:0;padding-right:0}
+.cta a.star>span:not(.n){padding-block:10px}
+.star .ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;flex:none}
+.star .n{align-self:stretch;display:flex;align-items:center;justify-content:center;min-width:4ch;padding:0 12px;margin-left:8px;border-left:1px solid currentColor;font-family:'IBM Plex Mono',monospace;font-weight:400;font-variant-numeric:tabular-nums}
+.share{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 0;padding:0;list-style:none}
+.share a,.share button{display:inline-block;padding:10px 16px;border:1px solid var(--ink);background:none;color:inherit;font:600 14px/1.55 'Titillium Web',system-ui,sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:0}
+.share a:hover,.share a:focus-visible,.share button:hover,.share button:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.share li[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .alt{background:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;padding:0;margin:0;list-style:none;border-top:1px solid var(--rule)}
 .grid li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--soft);font-size:16px}
@@ -162,7 +171,7 @@ footer .by{color:var(--ink);margin-bottom:14px}
     <ul class="cta">
       <li><a class="on" href="#install">Install</a></li>
       <li><a href="design/style-board.html">Style board</a></li>
-      <li><a href="https://github.com/ry-ops/m0n0">GitHub</a></li>
+      <li><a class="star" href="https://github.com/ry-ops/m0n0" aria-label="Star m0n0 on GitHub, 1 star"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8l2.84 5.76 6.36.92-4.6 4.49 1.08 6.33L12 17.31l-5.68 2.99 1.08-6.33-4.6-4.49 6.36-.92z"/></svg><span>Star on GitHub</span><span class="n" data-stars>1</span></a></li>
     </ul>
   </div>
   <svg class="sphere" viewBox="-120 -120 240 240" role="img" aria-label="m0n0's wireframe sphere"></svg>
@@ -242,9 +251,24 @@ sudo apt install ./m0n0-server_${v}_all.deb</code></pre>
     <dd>Titillium Web for the interface, login screen, boot menu and splash; IBM Plex Mono for the terminal. Both are under the SIL Open Font License.</dd>
   </dl>
 </div></section>
+<section class="band alt" id="share"><div class="wrap">
+  <span class="run"><b>004</b> / Share</span>
+  <h2>Pass it on.</h2>
+  <p>If <span class="nm">m0n0</span> suits your desk, I'd be glad if you shared it or starred it on <a href="https://github.com/ry-ops/m0n0">GitHub</a>. These are plain links: no share scripts, no tracking.</p>
+  <ul class="share" aria-label="Share m0n0">
+    <li hidden><button type="button" data-native>Share&hellip;</button></li>
+    <li><a href="https://x.com/intent/post?text=m0n0%3A%20a%20strictly%20monochrome%2C%20flat%20theme%20for%20Kubuntu%20%28KDE%20Plasma%206%29&amp;url=https%3A%2F%2Fry-ops.github.io%2Fm0n0%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li>
+    <li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fry-ops.github.io%2Fm0n0%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li>
+    <li><a href="https://bsky.app/intent/compose?text=m0n0%3A%20a%20strictly%20monochrome%2C%20flat%20theme%20for%20Kubuntu%20%28KDE%20Plasma%206%29%20https%3A%2F%2Fry-ops.github.io%2Fm0n0%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li>
+    <li><a href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fry-ops.github.io%2Fm0n0%2F&amp;t=m0n0%3A%20a%20strictly%20monochrome%2C%20flat%20theme%20for%20Kubuntu%20%28KDE%20Plasma%206%29" target="_blank" rel="noopener noreferrer" aria-label="Submit to Hacker News (opens in a new tab)">Hacker News</a></li>
+    <li><a href="https://www.reddit.com/submit?url=https%3A%2F%2Fry-ops.github.io%2Fm0n0%2F&amp;title=m0n0%3A%20a%20strictly%20monochrome%2C%20flat%20theme%20for%20Kubuntu%20%28KDE%20Plasma%206%29" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li>
+    <li hidden><button type="button" data-copy>Copy link</button></li>
+  </ul>
+  <p class="sr" aria-live="polite" data-status></p>
+</div></section>
 </main>
 
-<footer class="band alt"><div class="wrap">
+<footer class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
   <a class="by" href="https://ry-ops.dev"><svg class="mark" viewBox="0 0 163.493 180.469" aria-hidden="true" focusable="false"><path d="M163.493,180.469 L115.321,123.885 C137.657,113.618 153.212,91.047 153.212,64.898 C153.212,29.114 124.1,0 88.315,0 L69.534,0 L43.993,0 L19.801,0 C19.757,0.156 19.707,0.308 19.664,0.463 L0,70.088 L22.217,70.088 L15.127,180.469 L71.548,66.602 L50.893,66.602 L61.189,29.787 L88.315,29.787 C107.675,29.787 123.427,45.538 123.427,64.898 C123.427,84.257 107.675,100.007 88.315,100.007 L61.993,100.007 L48.993,129.794 L76.352,129.794 L119.493,180.469Z"/></svg><span>ry-ops.dev</span></a>
   <nav aria-label="Links"><a href="https://github.com/ry-ops/m0n0">GitHub</a><a href="design/style-board.html">Style board</a><a href="https://github.com/ry-ops/m0n0/releases">Releases</a><a href="https://github.com/ry-ops/m0n0/blob/main/LICENSE">MIT license</a><a href="https://ry-ops.dev">More of my work</a></nav>
   <p>000 / <span class="nm">m0n0</span> by <a class="nm" href="https://ry-ops.dev">ry-ops</a>. Design language inspired by the NODE zine; <span class="nm">m0n0</span> uses none of its names, marks or artwork.</p>
@@ -258,6 +282,21 @@ s+=`<path d="M${-rx} ${cy}A${rx} ${ry} 0 0 0 ${rx} ${cy}"/><path class="bk" d="M
 v.innerHTML=`<g class="sph" transform="rotate(-24)"><circle r="${R}"/>${s}</g>`};
 draw(.5);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let t0=null;const tick=ts=>{if(t0===null)t0=ts;draw(((ts-t0)/2600)%N);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+}
+</script>
+<script>
+{
+const KEY='m0n0:stars',TTL=36e5,el=document.querySelector('[data-stars]'),a=el&&el.closest('a');
+const fmt=n=>n>=1e4?Math.round(n/1e3)+'k':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'k':String(n);
+const show=n=>{if(!el||typeof n!=='number')return;el.textContent=fmt(n);a.setAttribute('aria-label',`Star m0n0 on GitHub, ${n} star${n===1?'':'s'}`)};
+let c=null;try{c=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(c&&typeof c.n==='number')show(c.n);
+if(!c||Date.now()-c.t>TTL)fetch('https://api.github.com/repos/ry-ops/m0n0',{headers:{Accept:'application/vnd.github+json'}})
+ .then(r=>r.ok?r.json():Promise.reject()).then(d=>{show(d.stargazers_count);try{localStorage.setItem(KEY,JSON.stringify({n:d.stargazers_count,t:Date.now()}))}catch{}}).catch(()=>{});
+const url='https://ry-ops.github.io/m0n0/',title='m0n0: a strictly monochrome, flat theme for Kubuntu (KDE Plasma 6)',st=document.querySelector('[data-status]');
+const nb=document.querySelector('[data-native]'),cb=document.querySelector('[data-copy]');
+if(navigator.share){nb.parentElement.hidden=false;nb.addEventListener('click',()=>navigator.share({title,url}).catch(()=>{}))}
+if(navigator.clipboard){cb.parentElement.hidden=false;cb.addEventListener('click',()=>navigator.clipboard.writeText(url).then(()=>{cb.textContent='Copied';st.textContent='Link copied';setTimeout(()=>{cb.textContent='Copy link';st.textContent=''},2000)}).catch(()=>{st.textContent='Could not copy the link'}))}
 }
 </script>
 </body>
