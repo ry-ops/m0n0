@@ -8,6 +8,10 @@ m0n0 (0.2.5) UNRELEASED; urgency=medium
     against SHA256SUMS, installs them with apt, and asks whether to apply
     m0n0 ink or m0n0 paper. Removal switches away from a m0n0 global theme
     first, so the user's own settings come back. Guide: docs/installer.md.
+  * m0n0-plasma: the lock screen gets the m0n0 wallpaper too. Plasma 6
+    draws it from the desktop shell rather than the global theme, so it kept
+    Kubuntu's wallpaper. m0n0-plasma-sync now sets it in kscreenlockerrc with
+    the desktop wallpaper and puts the user's own back with the rest.
   * Not in the packages: a website home page at ry-ops.github.io/m0n0, and
     the style board's GNOME top bar redrawn as the Plasma panel.
 

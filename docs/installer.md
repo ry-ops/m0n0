@@ -102,7 +102,7 @@ If m0n0 is up to date, **Update** is not offered.
 
 ### 004 / Global theme
 
-If a m0n0 global theme is in use, the installer first offers the other global themes you have. Switching to one lets m0n0 put back your own fonts, widget style, sounds, Konsole profile and wallpaper before its packages are removed.
+If a m0n0 global theme is in use, the installer first offers the other global themes you have. Switching to one lets m0n0 put back your own fonts, widget style, sounds, Konsole profile and desktop and lock screen wallpapers before its packages are removed.
 
 ![004 / Global theme: Breeze, Breeze Dark, Kubuntu](installer/12-switch-theme.png)
 

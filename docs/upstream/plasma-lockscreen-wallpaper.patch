@@ -1,0 +1,228 @@
+From 6eda2b58513d9d5d92703e2e7c3ef9cd24207ef1 Mon Sep 17 00:00:00 2001
+From: ry-ops <78445050+ry-ops@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 02:22:02 -0600
+Subject: [PATCH] libklookandfeel: let global themes set the lock screen
+ wallpaper
+
+Since the lock screen UI moved from the look-and-feel package to the shell
+package (kscreenlocker ddbe4153), a global theme has no way to change how
+the lock screen looks: it follows the colours and Plasma style, but draws
+whatever wallpaper kscreenlockerrc names, usually the distribution's. Themes
+that want a matching lock screen work around this by writing kscreenlockerrc
+themselves.
+
+A wallpaper is a setting, not code, so it fits the look-and-feel package as
+a pool of settings. A theme can now name it in its defaults file:
+
+  [kscreenlockerrc][Greeter][Wallpaper][org.kde.image][General]
+  Image=MyWallpaper
+
+The value is a wallpaper package or file name, resolved in the wallpapers
+directories like the desktop [Wallpaper] Image entry, or an absolute path or
+URL. Applying the theme writes it, and WallpaperPlugin=org.kde.image, to
+kdedefaults/kscreenlockerrc like every other theme setting. The Global Theme
+page lists it as "Lock Screen Wallpaper" under the appearance settings it can
+apply, so users can leave it out.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ kcms/lookandfeel/ui/MoreOptions.qml           |  1 +
+ .../autotests/lookandfeel/contents/defaults   |  3 ++
+ .../autotests/lookandfeelmanagertest.cpp      | 32 +++++++++++++
+ libklookandfeel/klookandfeelmanager.cpp       | 45 +++++++++++++++++++
+ libklookandfeel/klookandfeelmanager.h         |  7 +++
+ 5 files changed, 88 insertions(+)
+
+diff --git a/kcms/lookandfeel/ui/MoreOptions.qml b/kcms/lookandfeel/ui/MoreOptions.qml
+index 6fc87f9..3a20b61 100644
+--- a/kcms/lookandfeel/ui/MoreOptions.qml
++++ b/kcms/lookandfeel/ui/MoreOptions.qml
+@@ -76,6 +76,7 @@ ColumnLayout {
+                     { text: i18n("Fonts"), flag: Private.LookandFeelManager.Fonts },
+                     { text: i18n("Task Switcher"), flag: Private.LookandFeelManager.WindowSwitcher },
+                     { text: i18n("Splash Screen"), flag: Private.LookandFeelManager.SplashScreen },
++                    { text: i18n("Lock Screen Wallpaper"), flag: Private.LookandFeelManager.LockScreenWallpaper },
+                 ]
+                 delegate: QtControls.CheckBox {
+                     required property var modelData
+diff --git a/libklookandfeel/autotests/lookandfeel/contents/defaults b/libklookandfeel/autotests/lookandfeel/contents/defaults
+index c784a31..ba6c89f 100644
+--- a/libklookandfeel/autotests/lookandfeel/contents/defaults
++++ b/libklookandfeel/autotests/lookandfeel/contents/defaults
+@@ -16,3 +16,6 @@ cursorTheme=testValue
+ 
+ [kwinrc][WindowSwitcher]
+ LayoutName=testValue
++
++[kscreenlockerrc][Greeter][Wallpaper][org.kde.image][General]
++Image=testValue
+diff --git a/libklookandfeel/autotests/lookandfeelmanagertest.cpp b/libklookandfeel/autotests/lookandfeelmanagertest.cpp
+index c8d1ffd..25e3b96 100644
+--- a/libklookandfeel/autotests/lookandfeelmanagertest.cpp
++++ b/libklookandfeel/autotests/lookandfeelmanagertest.cpp
+@@ -37,6 +37,7 @@ private Q_SLOTS:
+     void testCursorTheme();
+     void testSplashScreen();
+     void testWindowSwitcher();
++    void testLockScreenWallpaper();
+     void testSave();
+     void testPackageContents();
+ 
+@@ -59,6 +60,9 @@ void LookAndFeelManagerTest::initTestCase()
+ 
+     QVERIFY(m_configDir.mkpath(u"."_s));
+ 
++    // a wallpaper package the test theme refers to by name
++    QVERIFY(m_dataDir.mkpath(QStringLiteral("wallpapers/testValue")));
++
+     // we need an existing colorscheme file, even if empty
+     QVERIFY(m_dataDir.mkpath(QStringLiteral("color-schemes")));
+     QFile f(m_dataDir.path() + QStringLiteral("/color-schemes/TestValue.colors"));
+@@ -189,6 +193,32 @@ void LookAndFeelManagerTest::testWindowSwitcher()
+     QCOMPARE(cgd.readEntry("LayoutName", QString()), QStringLiteral("customTestValue"));
+ }
+ 
++void LookAndFeelManagerTest::testLockScreenWallpaper()
++{
++    const QString wallpaperUrl = QUrl::fromLocalFile(m_dataDir.path() + u"/wallpapers/testValue"_s).toString();
++    KConfig configDefault(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + u"/kdedefaults/kscreenlockerrc", KConfig::SimpleConfig);
++    KConfig config(QStringLiteral("kscreenlockerrc"));
++
++    // A bare name resolves to a wallpaper in the wallpapers directories
++    m_lookAndFeel->setLockScreenWallpaper(QStringLiteral("testValue"));
++    configDefault.reparseConfiguration();
++    KConfigGroup cgd = configDefault.group(u"Greeter"_s);
++    QCOMPARE(cgd.readEntry("WallpaperPlugin", QString()), QStringLiteral("org.kde.image"));
++    cgd = cgd.group(u"Wallpaper"_s).group(u"org.kde.image"_s).group(u"General"_s);
++    QCOMPARE(cgd.readEntry("Image", QString()), wallpaperUrl);
++
++    KConfigGroup cg = config.group(u"Greeter"_s).group(u"Wallpaper"_s).group(u"org.kde.image"_s).group(u"General"_s);
++    QCOMPARE(cg.readEntry("Image", QString()), QString());
++
++    // URLs are kept as they are; a name with no wallpaper behind it changes nothing
++    m_lookAndFeel->setLockScreenWallpaper(QStringLiteral("file:///usr/share/wallpapers/Next"));
++    configDefault.reparseConfiguration();
++    QCOMPARE(cgd.readEntry("Image", QString()), QStringLiteral("file:///usr/share/wallpapers/Next"));
++    m_lookAndFeel->setLockScreenWallpaper(QStringLiteral("doesNotExist"));
++    configDefault.reparseConfiguration();
++    QCOMPARE(cgd.readEntry("Image", QString()), QStringLiteral("file:///usr/share/wallpapers/Next"));
++}
++
+ void LookAndFeelManagerTest::testSave()
+ {
+     KPackage::Package package = KPackage::PackageLoader::self()->loadPackage(QStringLiteral("Plasma/LookAndFeel"), QStringLiteral("org.kde.test"));
+@@ -257,6 +287,8 @@ void LookAndFeelManagerTest::testPackageContents()
+     QVERIFY(contents.testFlag(KLookAndFeelManager::Icons));
+     // Fonts are read from [kdeglobals][General]
+     QVERIFY(contents.testFlag(KLookAndFeelManager::Fonts));
++    // The lock screen wallpaper is read from [kscreenlockerrc][Greeter][Wallpaper][org.kde.image][General]
++    QVERIFY(contents.testFlag(KLookAndFeelManager::LockScreenWallpaper));
+ }
+ 
+ QTEST_MAIN(LookAndFeelManagerTest)
+diff --git a/libklookandfeel/klookandfeelmanager.cpp b/libklookandfeel/klookandfeelmanager.cpp
+index 1fac5c3..318d350 100644
+--- a/libklookandfeel/klookandfeelmanager.cpp
++++ b/libklookandfeel/klookandfeelmanager.cpp
+@@ -22,7 +22,9 @@
+ #include <QDBusPendingReply>
+ #include <QGuiApplication>
+ #include <QStyle>
++#include <QStandardPaths>
+ #include <QStyleFactory>
++#include <QUrl>
+ #include <algorithm>
+ 
+ using namespace Qt::StringLiterals;
+@@ -85,6 +87,7 @@ KLookAndFeelManager::Contents KLookAndFeelManager::packageContents(const KPackag
+ 
+         contents.setFlag(PlasmaTheme, configProvides(conf, u"plasmarc/Theme"_s, u"name"_s));
+         contents.setFlag(Wallpaper, configProvides(conf, u"Wallpaper"_s, u"Image"_s));
++        contents.setFlag(LockScreenWallpaper, configProvides(conf, u"kscreenlockerrc/Greeter/Wallpaper/org.kde.image/General"_s, u"Image"_s));
+         contents.setFlag(Cursors, configProvides(conf, u"kcminputrc/Mouse"_s, u"cursorTheme"_s));
+ 
+         contents.setFlag(WindowSwitcher, configProvides(conf, u"kwinrc/WindowSwitcher"_s, u"LayoutName"_s));
+@@ -119,6 +122,44 @@ void KLookAndFeelManager::setSplashScreen(const QString &theme)
+     writeNewDefaults(group, defaultGroup, QStringLiteral("Engine"), QStringLiteral("KSplashQML"));
+ }
+ 
++void KLookAndFeelManager::setLockScreenWallpaper(const QString &image)
++{
++    if (image.isEmpty()) {
++        return;
++    }
++
++    // A bare name refers to a wallpaper package or file in the wallpapers directories,
++    // the same way the desktop [Wallpaper] Image entry of a global theme does.
++    QString url = image;
++    if (!image.contains(QLatin1Char('/'))) {
++        const QString path = QStandardPaths::locate(QStandardPaths::GenericDataLocation,
++                                                    QStringLiteral("wallpapers/") + image,
++                                                    QStandardPaths::LocateFile | QStandardPaths::LocateDirectory);
++        if (path.isEmpty()) {
++            return;
++        }
++        url = QUrl::fromLocalFile(path).toString();
++    } else if (QDir::isAbsolutePath(image)) {
++        url = QUrl::fromLocalFile(image).toString();
++    }
++
++    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kscreenlockerrc"));
++    KConfig configDefault(configDefaults(QStringLiteral("kscreenlockerrc")));
++
++    // The image belongs to the org.kde.image wallpaper plugin, so make that the lock screen's plugin too
++    writeNewDefaults(*config, configDefault, QStringLiteral("Greeter"), QStringLiteral("WallpaperPlugin"), QStringLiteral("org.kde.image"));
++
++    KConfigGroup group = config->group(QStringLiteral("Greeter"))
++                             .group(QStringLiteral("Wallpaper"))
++                             .group(QStringLiteral("org.kde.image"))
++                             .group(QStringLiteral("General"));
++    KConfigGroup defaultGroup = configDefault.group(QStringLiteral("Greeter"))
++                                    .group(QStringLiteral("Wallpaper"))
++                                    .group(QStringLiteral("org.kde.image"))
++                                    .group(QStringLiteral("General"));
++    writeNewDefaults(group, defaultGroup, QStringLiteral("Image"), url);
++}
++
+ void KLookAndFeelManager::setWindowSwitcher(const QString &theme)
+ {
+     if (theme.isEmpty()) {
+@@ -544,6 +585,10 @@ void KLookAndFeelManager::save(const KPackage::Package &package, Contents applyM
+             }
+         }
+ 
++        if (itemsToApply.testFlag(LockScreenWallpaper)) {
++            setLockScreenWallpaper(configValue(conf, u"kscreenlockerrc/Greeter/Wallpaper/org.kde.image/General"_s, u"Image"_s));
++        }
++
+         QFile packageFile(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QLatin1String("/kdedefaults/package"));
+         packageFile.open(QIODevice::WriteOnly);
+         packageFile.write(packageId.toUtf8());
+diff --git a/libklookandfeel/klookandfeelmanager.h b/libklookandfeel/klookandfeelmanager.h
+index 80105e0..8e01ded 100644
+--- a/libklookandfeel/klookandfeelmanager.h
++++ b/libklookandfeel/klookandfeelmanager.h
+@@ -41,6 +41,7 @@ public:
+         Fonts = 1 << 6,
+         WindowSwitcher = 1 << 7,
+         SplashScreen = 1 << 8,
++        LockScreenWallpaper = 1 << 9,
+         Wallpaper = 1 << 10,
+         BorderSize = 1 << 11,
+         AppearanceSettings = (1 << 12) - 1, // All the contents within Appearance
+@@ -79,6 +80,12 @@ public:
+     void setPlasmaTheme(const QString &theme);
+     void setCursorTheme(const QString theme);
+     void setSplashScreen(const QString &theme);
++    /**
++     * Set the image the lock screen draws behind its UI, as a new default.
++     * @p image is a wallpaper package name (as in a theme's [Wallpaper] Image entry),
++     * an absolute path or a URL.
++     */
++    void setLockScreenWallpaper(const QString &image);
+     void setWindowSwitcher(const QString &theme);
+     void setWindowDecoration(const QString &library, const QString &theme, bool noPlugin);
+     void setTitlebarLayout(const QString &leftbtns, const QString &rightbtns);
+-- 
+2.54.0 (Apple Git-157)
+

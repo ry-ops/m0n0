@@ -1,0 +1,67 @@
+# Proposal: global themes set the lock screen wallpaper
+
+A change m0n0 would like in KDE Plasma, so that a global theme can name the wallpaper the lock screen draws. Status: **drafted, not submitted.** The patch is [`plasma-lockscreen-wallpaper.patch`](plasma-lockscreen-wallpaper.patch).
+
+## The problem
+
+Apply m0n0 ink or m0n0 paper and lock the screen (Meta+L): the lock screen has m0n0's colours, Plasma style and fonts, but Kubuntu's wallpaper. Every other screen, from GRUB to the desktop, is m0n0.
+
+Plasma 6 gives a global theme no way to change that:
+
+- **The lock screen UI is not the theme's.** kscreenlocker loads it from the shell package (`org.kde.plasma.desktop`), not the look-and-feel package. KDE moved it on purpose in kscreenlocker commit `ddbe4153` (April 2024, Plasma 6.1): *"The screenlocker UI is very security-sensitive and can't be trusted to come from the store … In the long term we'll remove everything that is "code" from the lnf package, which will become a pure pool of settings."* m0n0 agrees with that and does not ask to undo it.
+- **The lock screen wallpaper is a separate setting.** It lives in `kscreenlockerrc` under `[Greeter][Wallpaper][org.kde.image][General] Image`. A global theme's `defaults` file can name the desktop wallpaper (`[Wallpaper] Image=`) but nothing reads a lock screen one, so `KLookAndFeelManager` (plasma-workspace, `libklookandfeel/`) never writes it.
+
+So the lock screen keeps whatever the distribution set. Themes that care, m0n0 included, write `kscreenlockerrc` from a login script. That works, but each theme reinvents it, and it ignores the Global Theme page's "Choose what to apply" options.
+
+## What we propose
+
+A wallpaper is a setting, not code, so it belongs in the "pool of settings" KDE describes. Let a theme name it in `contents/defaults`:
+
+```ini
+[kscreenlockerrc][Greeter][Wallpaper][org.kde.image][General]
+Image=m0n0
+```
+
+- **The value** is a wallpaper package or file name, looked up in the `wallpapers` directories the same way as the desktop `[Wallpaper] Image` entry, or an absolute path or URL. A name that matches nothing is ignored.
+- **Applying the theme** writes it to `kdedefaults/kscreenlockerrc`, with `[Greeter] WallpaperPlugin=org.kde.image`, through `writeNewDefaults()`, the same path the splash screen, icons and cursors take. In Apply mode the user's own value is reverted so the theme's takes effect; choosing another theme replaces it the same way.
+- **The user decides.** A new content flag, `LockScreenWallpaper`, sits with the other appearance settings. The Global Theme page shows a "Lock Screen Wallpaper" checkbox under "Choose what to apply" for themes that provide one, ticked by default. `plasma-apply-lookandfeel` applies it too.
+- **Nothing changes for existing themes.** A theme without the entry leaves the lock screen wallpaper alone.
+
+## The patch
+
+[`plasma-lockscreen-wallpaper.patch`](plasma-lockscreen-wallpaper.patch), made against plasma-workspace master at `afebb3a` (2026-12-11). It touches:
+
+| File | Change |
+|---|---|
+| `libklookandfeel/klookandfeelmanager.h` | `LockScreenWallpaper = 1 << 9` content flag; `setLockScreenWallpaper()` |
+| `libklookandfeel/klookandfeelmanager.cpp` | Detect the entry in `packageContents()`; resolve and write it in `save()` |
+| `kcms/lookandfeel/ui/MoreOptions.qml` | "Lock Screen Wallpaper" checkbox |
+| `libklookandfeel/autotests/` | `testLockScreenWallpaper`, a `testPackageContents` check, test theme entry |
+
+Open questions before submitting:
+
+- **It has not been compiled or tested.** It was written without a KDE build environment.
+- **Bit 9** of `ContentFlags` is free today. Check whether it was used and removed before (`git log -S'1 << 9' -- libklookandfeel`), in case reviewers would rather not reuse it.
+- **Commit author.** The patch names ry-ops with a GitHub no-reply address. KDE usually expects a real name and email.
+
+## Submitting it
+
+KDE takes changes as merge requests on invent.kde.org (GitLab, not GitHub) and feature requests on bugs.kde.org. Both need a KDE Identity account.
+
+1. **Build and test.** Build plasma-workspace with kde-builder or in a KDE neon unstable VM, apply the patch, run `ctest -R lookandfeelmanagertest`, then check by hand: add the entry to a theme's `defaults`, apply it, lock the screen; apply it again with the checkbox unticked and check nothing changes.
+2. **File the bug** at bugs.kde.org: product *systemsettings*, component *kcm_lookandfeel*, severity *wishlist*, summary "Global themes cannot set the lock screen wallpaper". Use *The problem* above, with steps: apply a global theme that ships a wallpaper, press Meta+L, see the old lock screen wallpaper.
+3. **Open the merge request.** Fork plasma/plasma-workspace on invent.kde.org, then:
+
+   ```sh
+   git clone https://invent.kde.org/<you>/plasma-workspace.git && cd plasma-workspace
+   git switch -c work/lnf-lockscreen-wallpaper
+   git am /path/to/m0n0/docs/upstream/plasma-lockscreen-wallpaper.patch
+   git commit --amend   # add "BUG: <number>" and "FEATURE-VERSION: <version>"; fix the author
+   git push -u origin work/lnf-lockscreen-wallpaper
+   ```
+
+   Title: *libklookandfeel: let global themes set the lock screen wallpaper*. Description: *What we propose* above, the bug number, and the test plan from step 1.
+
+## When it lands
+
+Add the entry to both m0n0 global themes' `contents/defaults`, with `Image=m0n0`. Keep the lock screen code in `m0n0-plasma-sync` for Plasma versions without the change, and skip it where Plasma applies the entry itself.

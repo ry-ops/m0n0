@@ -34,6 +34,16 @@ The installer was tested on Ubuntu 24.04 with real installs of `m0n0-server` onl
 - [ ] Try **Choose** with only some parts, for example the boot menu alone.
 - [ ] If anything differs from [`docs/installer.md`](docs/installer.md), open an issue or ask a Claude session to fix it.
 
+## Upstream to KDE: you
+
+m0n0 sets the lock screen wallpaper itself because Plasma 6 gives global themes no way to. A patch that adds one is drafted; the proposal, the patch and the steps are in [`docs/upstream/plasma-lockscreen-wallpaper.md`](docs/upstream/plasma-lockscreen-wallpaper.md).
+
+- [x] KDE Identity account.
+- [ ] Build plasma-workspace with the patch and run `lookandfeelmanagertest`. It has not been compiled yet.
+- [ ] File the wishlist bug on bugs.kde.org.
+- [ ] Open the merge request on invent.kde.org, linked to the bug.
+- [ ] When it lands, name the lock screen wallpaper in both global themes' `defaults` and limit the `m0n0-plasma-sync` workaround to older Plasma.
+
 ## Search and answer engines: you, after the site is live
 
 - [ ] Open [ry-ops.github.io/m0n0](https://ry-ops.github.io/m0n0/) and check the home page, the style board link and the install commands.
