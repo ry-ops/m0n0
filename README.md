@@ -74,7 +74,7 @@ sudo apt install ./m0n0-server_${v}_all.deb
 | --- | --- |
 | `m0n0` | Metapackage: installs all of the below. |
 | `m0n0-server` | Login dashboard (MOTD), prompt, `m0n0-palette`. Works on servers and desktops. |
-| `m0n0-plasma` | Global themes m0n0 ink and m0n0 paper: colours, Kvantum widget style, Plasma style, window frame, line icons, cursors, system sounds, wallpaper, splash, Konsole, fonts. Also the SDDM login screen. |
+| `m0n0-plasma` | Global themes m0n0 ink and m0n0 paper: colours, Kvantum widget style, Plasma style, window frame, line icons, cursors, system sounds, desktop and lock screen wallpaper, splash, Konsole, fonts. Also the SDDM login screen. |
 | `m0n0-fonts` | Titillium Web. IBM Plex Mono comes from Ubuntu's `fonts-ibm-plex`. |
 | `m0n0-grub-theme` | Boot menu, with numbered entries (it wraps `update-grub`; a `GRUB_DEFAULT` given as a title must include the number, so prefer the default index or an entry id). |
 | `m0n0-plymouth-theme` | Boot splash and disk-passphrase prompt. |
@@ -92,7 +92,7 @@ Firefox: m0n0 is also a [Firefox Color](https://color.firefox.com/) theme. Open 
 - [m0n0 ink](https://color.firefox.com/?theme=XQAAAAJsBAAAAAAAAABBqUqGk9nLKurYoyfmYKD2rTSpFjBbzKTrH4QVcq6xdD4GyJXtcB_HwhnIEQGhR_WhtUWSToJf6vQUPrq1DJGD36m1bPONmAEYyqXFOgkP_Hz-7a_cK2u8fgFP8vxLEhXOZBs7s-BHXO1YFNCA1S3Yohbn7Oe7C74YG1lr0uH0A4ISkGjq6McxyoJSFfYUDw5i848OU-Ns7bKQzFZapdxHjIUs8kVLFKqWBlczGqv6Npg6GF303IHmMuk001sSgvPLYxFqlcsYeUU0VjnELrMQWOsuB0YSqmrrUV6ZHmMZGS64b0dzziOWuHZONncXr7FE8KaN_ntBhOcwkfpokmFHFE0iG6QwwiANqor5AAbLG3Ytby_wD7O4_9lOZyG0lFGjf7oFwLCpPvZT3Kt_xy2fC2zhLyxyyS3fVWELa3wtjVAAE1z0dV5SHOCIaZmI1b0Flgxzr_UWsDYJQSInaBkukZ4LOJEx3f9XHXSz53QveESU_VXzB9JfuAh-JRP1Fii3Q6-cXHlKSDw4k_9v1OkA) (dark)
 - [m0n0 paper](https://color.firefox.com/?theme=XQAAAAJoBAAAAAAAAABBqUqGk9nLKu4EqyfmYKFXYQQV2NY0VlM8bo3KWzUhfUgqBGMBgw41VyAvnztPQnbfZaeZIREscgcMVsdPFnnVf_xlU90pfuORhJgq4Md2XOO78ffvqDy0OV7j72EYo_VvuDBWvenYtb3ERCBdzslr0rnOhWW1aDOpJ1s4GmNWtCg4RTFLBUNzjtnv2jEHaMCfZzYwlIpVmo3e6JqqHFL2Nmpi5XMeyMCCgBGS2RQ9BFTFpZri6i9Q7Afkjf2b01Gkchg-5Hq0yVtnQEQVKCJEOS45gic1fbdpHMVv7ZVnkZx1SdGgjxJ4_jSHI9M25AW9wYmzGpFWdqCsx6eGX0VWHJo_M2Th797ujttPZV4WBCeaRTWxiTBPi317gtefOkakz14UdOMqn8gs0bmwU3ciFojSi5-7yZg36R32Nr-Mppg-XdcrBaFKEwPBe_RmD7ghwO2KbFRWSPiyza0MxinOcYy7rlgnJGjVCsf9z2bs2jrIQ5eBE2T93dVpzAc8TLi__zTQTQA) (light)
 
-Opt out of the prompt with `export M0N0_PROMPT=0` or `touch ~/.config/m0n0/no-prompt`. Recolour your terminal with `m0n0-palette ink`, `paper` or `reset`. Choosing another global theme puts your own fonts, widget style, sound theme, Konsole profile and wallpaper back. `sudo apt purge 'm0n0*'` restores the rest.
+Opt out of the prompt with `export M0N0_PROMPT=0` or `touch ~/.config/m0n0/no-prompt`. Recolour your terminal with `m0n0-palette ink`, `paper` or `reset`. Choosing another global theme puts your own fonts, widget style, sound theme, Konsole profile and desktop and lock screen wallpapers back. `sudo apt purge 'm0n0*'` restores the rest.
 
 Status: 0.2.4 is tested on Kubuntu 26.04 (Plasma 6.6) and Ubuntu Server 24.04. Known gaps: icons m0n0 does not draw (actions, most status icons, apps outside a default Kubuntu install) come from Breeze; snap apps other than Firefox bring their own icon.
 
