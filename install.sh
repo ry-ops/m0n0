@@ -27,7 +27,9 @@ declare -A WHAT=([plasma]="ink + paper, icons, cursors, sounds, SDDM login"
                  [plymouth]="Plymouth, rebuilds the initramfs"
                  [wallpapers]="five SVGs and m0n0 motion"
                  [server]="login dashboard, bash prompt, m0n0-palette")
-ALL_PKGS=(m0n0 m0n0-server m0n0-plasma m0n0-fonts m0n0-grub-theme m0n0-plymouth-theme m0n0-wallpapers)
+ALL_PKGS=(m0n0 m0n0-server m0n0-plasma m0n0-fonts m0n0-grub-theme m0n0-plymouth-theme m0n0-wallpapers m0n0-archive-keyring)
+# the apt source and key that let "apt upgrade" update m0n0; first released in
+KEYRING=m0n0-archive-keyring KEYRING_SINCE=0.2.5
 
 usage() {
   cat <<'EOF'
@@ -143,6 +145,15 @@ packages_for() {  # packages_for "plasma grub ..." -> package names
   for p in "${PARTS[@]}"; do has_part "$parts" "$p" && { out+=("${PKG[$p]}"); n=$((n + 1)); }; done
   if has_part "$parts" plasma || has_part "$parts" grub; then out+=(m0n0-fonts); fi
   [ $n -eq ${#PARTS[@]} ] && out=(m0n0 "${out[@]}")
+  with_keyring "${out[@]}"
+}
+
+with_keyring() {  # the packages given, plus the apt source when this release has it
+  local p out=("$@")
+  if dpkg --compare-versions "$VERSION" ge "$KEYRING_SINCE"; then
+    for p in "${out[@]}"; do [ "$p" = "$KEYRING" ] && { echo "${out[@]}"; return; }; done
+    out+=("$KEYRING")
+  fi
   echo "${out[@]}"
 }
 
@@ -181,6 +192,7 @@ install_pkgs() {  # install_pkgs pkg...
   step "apt-get install"
   as_root apt-get install -y "${files[@]}" || die "apt-get install failed."
   ok "installed: $*"
+  if [[ " $* " == *" $KEYRING "* ]]; then ok "apt source added: sudo apt update && sudo apt upgrade keeps m0n0 current"; fi
 }
 
 lnf_current() { kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage 2>/dev/null || true; }
@@ -294,9 +306,10 @@ if [ -n "$MODE" ]; then
     update)
       [ ${#INSTALLED[@]} -gt 0 ] || die "m0n0 is not installed."
       if dpkg --compare-versions "$CUR" ge "$VERSION"; then ok "m0n0 $CUR is up to date."; exit 0; fi
-      say "m0n0 $CUR -> $VERSION: ${INSTALLED[*]}"
+      say "m0n0 $CUR -> $VERSION: $(with_keyring "${INSTALLED[@]}")"
       confirm_plain || exit 1
-      install_pkgs "${INSTALLED[@]}"
+      read -r -a PK <<<"$(with_keyring "${INSTALLED[@]}")"
+      install_pkgs "${PK[@]}"
       ;;
     remove)
       [ ${#INSTALLED[@]} -gt 0 ] || { ok "m0n0 is not installed."; exit 0; }
@@ -398,7 +411,7 @@ case $MODE in
     ;;
 esac
 
-if [ "$MODE" = update ]; then PK=("${INSTALLED[@]}"); else read -r -a PK <<<"$(packages_for "$SEL")"; fi
+if [ "$MODE" = update ]; then read -r -a PK <<<"$(with_keyring "${INSTALLED[@]}")"; else read -r -a PK <<<"$(packages_for "$SEL")"; fi
 
 # 004 / confirm
 msg="m0n0 $VERSION will be downloaded from GitHub, checked against SHA256SUMS and installed with apt:\n"
@@ -423,6 +436,7 @@ done_msg="m0n0 $VERSION is installed."
 [ -n "$DRY" ] && done_msg="Dry run finished: nothing was downloaded or changed."
 n=$(next_boot_note "${PK[@]}"); [ -n "$n" ] && done_msg+="\n\n$n"
 [[ " ${PK[*]} " == *" m0n0-server "* ]] && done_msg+="\n\nThe prompt starts in new terminals. To turn it off:\n\n  export M0N0_PROMPT=0"
+[[ " ${PK[*]} " == *" $KEYRING "* ]] && done_msg+="\n\nLater releases come with your other updates:\n\n  sudo apt update && sudo apt upgrade"
 done_msg+="\n\nRemove it any time: bash install.sh --remove"
 wt --title "$(title "006 / DONE")" --msgbox "$done_msg" "$(fit "$done_msg" 7)" $W || true
 # no clear: the install log above stays readable

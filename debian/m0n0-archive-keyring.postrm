@@ -1,0 +1,11 @@
+#!/bin/sh
+# Remove the m0n0 apt source with the key it needs, unless the admin made it theirs.
+set -e
+dst=/etc/apt/sources.list.d/m0n0.sources
+case "$1" in
+  remove|purge)
+    if [ -e "$dst" ] && grep -q '^# Installed by m0n0-archive-keyring' "$dst"; then rm -f "$dst"; fi
+    ;;
+esac
+#DEBHELPER#
+exit 0

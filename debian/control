@@ -94,13 +94,25 @@ Description: monochrome SVG and animated wallpapers from m0n0
  live: a turning sphere, orbits, or drifting lines. It pauses while a
  maximised or full-screen window covers the screen.
 
+Package: m0n0-archive-keyring
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}, apt (>= 2.4)
+Description: apt source and signing key for m0n0 updates
+ Adds the m0n0 package repository, served from the latest GitHub release
+ of ry-ops/m0n0, to apt's sources, with the key its index is signed with.
+ With it installed, "apt update && apt upgrade" keeps every m0n0 package
+ current. Removing it removes the source and the key.
+
 Package: m0n0
 Architecture: all
 Depends: ${misc:Depends}, m0n0-server (= ${binary:Version}),
  m0n0-plasma (= ${binary:Version}), m0n0-grub-theme (= ${binary:Version}),
  m0n0-plymouth-theme (= ${binary:Version}),
- m0n0-wallpapers (= ${binary:Version})
+ m0n0-wallpapers (= ${binary:Version}),
+ m0n0-archive-keyring
 Description: monochrome skin for Kubuntu, metapackage
  This metapackage installs every part of m0n0: the server login
  dashboard and prompt, the Plasma global themes and login screen, the
- GRUB menu, the boot splash and the extra wallpapers.
+ GRUB menu, the boot splash and the extra wallpapers, and the apt source
+ that keeps them up to date.

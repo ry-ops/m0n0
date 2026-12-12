@@ -58,15 +58,25 @@ The next version is tracked as it is built: `debian/changelog` has an `UNRELEASE
 
 - [ ] `tools/version.sh release`: dates the changelog entry and moves `install.sh`, `README.md`, `index.html` and `llms.txt` to the new version in one go. Check the diff, then commit.
 - [ ] Build with `tools/build-deb.sh`. Test the server package with `tools/test-deb.sh`.
-- [ ] Publish the GitHub release as `vX.Y.Z` with **every** `.deb` and a `SHA256SUMS` that lists every file. The installer refuses any file that is not in `SHA256SUMS`. (A Claude session cannot publish releases.)
+- [ ] Sign the apt index: `M0N0_SIGNING_KEY=<fingerprint> tools/apt-index.sh`. It writes `Packages`, `Release`, `InRelease`, `Release.gpg` and `SHA256SUMS` into `dist/`.
+- [ ] Publish the GitHub release as `vX.Y.Z` with **everything in `dist/`**, as a full release (untick "Set as a pre-release"; "Set as the latest release" stays ticked). apt reads `releases/latest/download/`, which skips pre-releases. The installer refuses any file that is not in `SHA256SUMS`. (A Claude session cannot publish releases.)
+- [ ] On a machine with the previous release and `m0n0-archive-keyring`: `sudo apt update && sudo apt upgrade` lists and installs the new version.
 - [ ] Run `tools/installer-screens.sh` so the screenshots show the new version, and commit them.
 - [ ] Run `bash install.sh --update` on a machine with the previous release.
 - [ ] Open the next `UNRELEASED` entry in `debian/changelog` when work on it starts.
 
 ## Next
 
-- [ ] **An apt repository, so m0n0 updates itself.** Today m0n0 updates only when someone reruns the installer. A Launchpad PPA (needs a Launchpad account and a signing key) would let `apt upgrade` deliver new releases. The installer could then add the PPA instead of downloading `.deb` files.
-- [ ] **A first stable release.** Every release so far is a pre-release. GitHub's "latest release" link skips pre-releases, so `releases/latest` shows nothing yet. Once the Kubuntu checks above pass, mark one stable.
+- [ ] **The apt signing key: you, before 0.2.5.** `m0n0-archive-keyring` ships the public key in `debian/extra/apt/m0n0-archive-keyring.asc`, and the build stops until it exists. On your own machine (keep the private key off servers and out of the repo; back it up):
+
+  ```sh
+  gpg --quick-gen-key "m0n0 archive signing key <ry-ops@users.noreply.github.com>" ed25519 sign never
+  gpg --list-keys --with-colons "m0n0 archive" | awk -F: '/^fpr/{print $10; exit}'   # the fingerprint
+  gpg --armor --export <fingerprint> > debian/extra/apt/m0n0-archive-keyring.asc     # commit this file
+  ```
+
+  Every user's apt trusts this key for m0n0, and replacing it later means shipping a new `m0n0-archive-keyring` signed by the old one, so treat it like a password.
+- [ ] **A first stable release.** Every release so far is a pre-release. GitHub's "latest release" link skips pre-releases, and apt updates read it, so 0.2.5 has to be published as a full release.
 - [ ] **Continuous integration.** The repo has no GitHub Actions. A workflow could run `tools/version.sh check`, `shellcheck` on `install.sh`, build the packages, run `tools/test-deb.sh`, and check that `tools/installer-screens.sh` leaves the screenshots unchanged.
 - [ ] **Desktop package tests.** Nothing in the repo tests `m0n0-plasma`, `m0n0-grub-theme` or `m0n0-plymouth-theme`; "tested on Kubuntu 26.04" means tested by hand. A test like `tools/test-deb.sh` for install, remove and purge of the desktop packages in a Kubuntu container would cover them.
 - [ ] **Commit authorship (optional).** Two commits merged in PR #1 are authored "Claude", with no co-author. Rewriting `main` to change that would break everyone's clones, so the suggestion is to leave them. Later commits list ry-ops as co-author.

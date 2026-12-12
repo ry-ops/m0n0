@@ -12,6 +12,11 @@ m0n0 (0.2.5) UNRELEASED; urgency=medium
     draws it from the desktop shell rather than the global theme, so it kept
     Kubuntu's wallpaper. m0n0-plasma-sync now sets it in kscreenlockerrc with
     the desktop wallpaper and puts the user's own back with the rest.
+  * New package m0n0-archive-keyring: the m0n0 apt source and its signing
+    key, so "apt update && apt upgrade" updates m0n0 like any other package.
+    The source reads the latest GitHub release, which now also carries a
+    signed apt index (tools/apt-index.sh). The installer and the m0n0
+    metapackage install it; removing it removes the source and the key.
   * Not in the packages: a website home page at ry-ops.github.io/m0n0, and
     the style board's GNOME top bar redrawn as the Plasma panel. The site
     carries the ry-ops mark and links to ry-ops.dev in its header and

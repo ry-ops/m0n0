@@ -15,8 +15,9 @@ m0n0 is a strictly monochrome, flat theme for Kubuntu (KDE Plasma 6) and Ubuntu 
 
 1. `tools/version.sh release`: dates the top changelog entry and moves every user-facing file to it.
 2. `tools/build-deb.sh`, then `tools/test-deb.sh` (both need Docker).
-3. Publish the GitHub release `vX.Y.Z` with every `.deb` and a `SHA256SUMS` listing every file. The installer refuses files missing from it. A Claude session cannot publish releases: the owner does this.
-4. `tools/installer-screens.sh` so the screenshots in `docs/installer/` show the new version, then commit.
+3. `M0N0_SIGNING_KEY=<fingerprint> tools/apt-index.sh`: makes `dist/` an apt repository (`Packages`, `Release`, signed `InRelease`) and writes `SHA256SUMS` for every file. It needs the owner's private signing key, so the owner runs it.
+4. Publish the GitHub release `vX.Y.Z` with **everything in `dist/`**, as a full release, not a pre-release: `m0n0-archive-keyring` points apt at `releases/latest/download/`, which skips pre-releases. The installer refuses files missing from `SHA256SUMS`. A Claude session cannot publish releases: the owner does this.
+5. `tools/installer-screens.sh` so the screenshots in `docs/installer/` show the new version, then commit.
 
 ## Conventions
 

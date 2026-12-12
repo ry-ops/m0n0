@@ -25,6 +25,7 @@
 | `tools/gen-desktop.py` | Draws every desktop image (sphere wallpaper, window frame, Kvantum SVG, previews, boot art) from one palette at build time. |
 | `tools/gen_icons.py`, `gen_cursors.py`, `gen_sounds.py`, `gen_wallpapers.py` | The line icons, the cursors (written as Xcursor files), the sound theme (synthesised tones) and the five SVG wallpapers, also drawn at build time. |
 | `tools/build-deb.sh` | Builds the `.deb` packages in an Ubuntu 24.04 container (needs Docker). Output: `dist/`. |
+| `tools/apt-index.sh` | Makes `dist/` a signed apt repository and writes `SHA256SUMS`, for upload as the GitHub release (needs Docker and the signing key). |
 | `tools/test-deb.sh` | Lifecycle test for `m0n0-server`: install, reinstall, remove and purge on a fresh Ubuntu 24.04 container; proves purge restores the system exactly. Run `build-deb.sh` first. |
 | `tools/version.sh` | Keeps the version in step: `debian/changelog` holds the next version (`UNRELEASED`) as work lands; `check` verifies every user-facing file names the released one; `release` moves them all at once. |
 | `tools/installer-screens.sh` | Regenerates the screenshots in [`docs/installer.md`](docs/installer.md) by running `install.sh --dry-run` in `tmux` (needs `tmux`, `whiptail`, Chrome or Chromium). |
@@ -39,6 +40,8 @@
 Install the latest release from GitHub ([v0.2.4](https://github.com/ry-ops/m0n0/releases/tag/v0.2.4), pre-release).
 
 The installer has menus to install everything or only the parts you want, and to update or remove m0n0 later. Run it as yourself; it asks for sudo to install. It downloads the packages from the release and checks them against `SHA256SUMS` before installing.
+
+It also installs `m0n0-archive-keyring`, which adds the m0n0 apt source (the latest GitHub release, signed with the m0n0 key). After that, new releases arrive with your other updates: `sudo apt update && sudo apt upgrade`. Remove that package to stop them.
 
 ```sh
 wget https://raw.githubusercontent.com/ry-ops/m0n0/main/install.sh
@@ -73,6 +76,7 @@ sudo apt install ./m0n0-server_${v}_all.deb
 | Package | What it does |
 | --- | --- |
 | `m0n0` | Metapackage: installs all of the below. |
+| `m0n0-archive-keyring` | The apt source and signing key, so `apt upgrade` updates m0n0. Removing it removes both. |
 | `m0n0-server` | Login dashboard (MOTD), prompt, `m0n0-palette`. Works on servers and desktops. |
 | `m0n0-plasma` | Global themes m0n0 ink and m0n0 paper: colours, Kvantum widget style, Plasma style, window frame, line icons, cursors, system sounds, desktop and lock screen wallpaper, splash, Konsole, fonts. Also the SDDM login screen. |
 | `m0n0-fonts` | Titillium Web. IBM Plex Mono comes from Ubuntu's `fonts-ibm-plex`. |

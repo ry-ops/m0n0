@@ -4,6 +4,8 @@
 
 It downloads the packages from the [GitHub release](https://github.com/ry-ops/m0n0/releases), checks every file against the release's `SHA256SUMS`, and installs them with `apt`. If a checksum does not match, nothing is installed.
 
+With them it installs `m0n0-archive-keyring`: the m0n0 apt source and the key its index is signed with. From then on, later releases come with `sudo apt update && sudo apt upgrade`, like any other package. To stop that, remove `m0n0-archive-keyring`; the source and key go with it.
+
 ```sh
 wget https://raw.githubusercontent.com/ry-ops/m0n0/main/install.sh
 less install.sh    # read it first
@@ -80,7 +82,9 @@ The installer then goes on to 004 / Confirm, as above.
 
 ## Update
 
-When an older m0n0 is installed, the welcome screen says so, and **Update** comes first in 002 / Mode. It updates the m0n0 packages you have, and adds no others.
+With `m0n0-archive-keyring` installed, `sudo apt update && sudo apt upgrade` updates m0n0, and the installer is not needed for it.
+
+When an older m0n0 is installed, the welcome screen says so, and **Update** comes first in 002 / Mode. It updates the m0n0 packages you have, and adds no others except `m0n0-archive-keyring`, so that later updates come through apt.
 
 ![001 / Welcome with an older m0n0 installed](installer/08-welcome-installed.png)
 
