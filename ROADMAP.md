@@ -43,8 +43,8 @@ m0n0 sets the lock screen wallpaper itself because Plasma 6 gives global themes 
 - [x] Check by hand on 6.6.7: apply the theme, press Meta+L, the lock screen shows the m0n0 wallpaper.
 - [x] Check the "Lock Screen Wallpaper" checkbox in "Choose what to apply": shown and ticked by default; unticked leaves the lock screen wallpaper alone, ticked sets it.
 - [x] Build it on master and run `lookandfeelmanagertest`: applies cleanly and passes (KDE neon unstable, master `f968ce2a16`).
-- [ ] File the wishlist bug on bugs.kde.org.
-- [ ] Open the merge request on invent.kde.org, linked to the bug.
+- [x] File the wishlist bug on bugs.kde.org: [530231](https://bugs.kde.org/show_bug.cgi?id=530231).
+- [x] Open the merge request on invent.kde.org, linked to the bug: [plasma-workspace!7571](https://invent.kde.org/plasma/plasma-workspace/-/merge_requests/7571). Next: answer review comments.
 - [ ] When it lands, name the lock screen wallpaper in both global themes' `defaults` and limit the `m0n0-plasma-sync` workaround to older Plasma.
 
 ## Search and answer engines: you, after the site is live
