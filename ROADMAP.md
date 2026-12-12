@@ -41,7 +41,7 @@ m0n0 sets the lock screen wallpaper itself because Plasma 6 gives global themes 
 - [x] KDE Identity account.
 - [x] Build plasma-workspace with the patch and run `lookandfeelmanagertest`: passes on a 6.6.7 backport (Kubuntu 26.04 VM).
 - [x] Check by hand on 6.6.7: apply the theme, press Meta+L, the lock screen shows the m0n0 wallpaper.
-- [ ] Check the "Lock Screen Wallpaper" checkbox in "Choose what to apply": shown, and unticked leaves the lock screen alone.
+- [x] Check the "Lock Screen Wallpaper" checkbox in "Choose what to apply": shown and ticked by default; unticked leaves the lock screen wallpaper alone, ticked sets it.
 - [x] Build it on master and run `lookandfeelmanagertest`: applies cleanly and passes (KDE neon unstable, master `f968ce2a16`).
 - [ ] File the wishlist bug on bugs.kde.org.
 - [ ] Open the merge request on invent.kde.org, linked to the bug.
