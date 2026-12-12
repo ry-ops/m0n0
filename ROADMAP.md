@@ -39,7 +39,10 @@ The installer was tested on Ubuntu 24.04 with real installs of `m0n0-server` onl
 m0n0 sets the lock screen wallpaper itself because Plasma 6 gives global themes no way to. A patch that adds one is drafted; the proposal, the patch and the steps are in [`docs/upstream/plasma-lockscreen-wallpaper.md`](docs/upstream/plasma-lockscreen-wallpaper.md).
 
 - [x] KDE Identity account.
-- [ ] Build plasma-workspace with the patch and run `lookandfeelmanagertest`. It has not been compiled yet.
+- [x] Build plasma-workspace with the patch and run `lookandfeelmanagertest`: passes on a 6.6.7 backport (Kubuntu 26.04 VM).
+- [x] Check by hand on 6.6.7: apply the theme, press Meta+L, the lock screen shows the m0n0 wallpaper.
+- [x] Check the "Lock Screen Wallpaper" checkbox in "Choose what to apply": shown and ticked by default; unticked leaves the lock screen wallpaper alone, ticked sets it.
+- [x] Build it on master and run `lookandfeelmanagertest`: applies cleanly and passes (KDE neon unstable, master `f968ce2a16`).
 - [ ] File the wishlist bug on bugs.kde.org.
 - [ ] Open the merge request on invent.kde.org, linked to the bug.
 - [ ] When it lands, name the lock screen wallpaper in both global themes' `defaults` and limit the `m0n0-plasma-sync` workaround to older Plasma.
@@ -65,7 +68,9 @@ The next version is tracked as it is built: `debian/changelog` has an `UNRELEASE
 
 ## Next
 
-- [ ] **An apt repository, so m0n0 updates itself.** Today m0n0 updates only when someone reruns the installer. A Launchpad PPA (needs a Launchpad account and a signing key) would let `apt upgrade` deliver new releases. The installer could then add the PPA instead of downloading `.deb` files.
+- [ ] **An apt repository, so m0n0 updates itself: built, parked until you are back.** Today m0n0 updates only when someone reruns the installer. The branch `feat/apt-repo` (local, commit `2289abe`) serves apt from the GitHub releases themselves: a new package, `m0n0-archive-keyring`, adds the source `https://github.com/ry-ops/m0n0/releases/latest/download/` with the m0n0 public key, and `tools/apt-index.sh` adds a signed `Packages`/`InRelease` to each release. The installer and the `m0n0` metapackage install it, so `sudo apt update && sudo apt upgrade` keeps m0n0 current. Tested on the Kubuntu 26.04 VM with a throwaway key: 0.2.4 upgraded to 0.2.5 through apt, and altered or wrongly signed indexes were refused. Before it can merge, you:
+  - generate the signing key and commit its public half as `debian/extra/apt/m0n0-archive-keyring.asc` (commands in the branch's `ROADMAP.md`);
+  - publish releases as full releases, not pre-releases, because `releases/latest` skips pre-releases.
 - [ ] **A first stable release.** Every release so far is a pre-release. GitHub's "latest release" link skips pre-releases, so `releases/latest` shows nothing yet. Once the Kubuntu checks above pass, mark one stable.
 - [ ] **Continuous integration.** The repo has no GitHub Actions. A workflow could run `tools/version.sh check`, `shellcheck` on `install.sh`, build the packages, run `tools/test-deb.sh`, and check that `tools/installer-screens.sh` leaves the screenshots unchanged.
 - [ ] **Desktop package tests.** Nothing in the repo tests `m0n0-plasma`, `m0n0-grub-theme` or `m0n0-plymouth-theme`; "tested on Kubuntu 26.04" means tested by hand. A test like `tools/test-deb.sh` for install, remove and purge of the desktop packages in a Kubuntu container would cover them.
