@@ -1,0 +1,84 @@
+# Build and test m0n0's .deb packages on every pull request and push.
+# On a release/X.Y.Z branch it also attaches the packages and SHA256SUMS to
+# a draft pre-release vX.Y.Z. The draft has no tag until it is published;
+# the owner checks it and publishes it by hand.
+name: packages
+
+on:
+  pull_request:
+  push:
+    branches: [main, "release/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versions agree
+        run: tools/version.sh check
+      - name: Build
+        run: tools/build-deb.sh
+      - name: Test m0n0-server
+        run: tools/test-deb.sh
+      - name: SHA256SUMS
+        run: |
+          cd dist
+          sha256sum *.deb > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m0n0-packages
+          path: |
+            dist/*.deb
+            dist/SHA256SUMS
+          if-no-files-found: error
+
+  draft-release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: m0n0-packages
+          path: dist
+      - name: Check the version
+        run: |
+          v=$(sed -n '1s/^m0n0 (\([^)]*\)) \([^;]*\);.*/\1/p' debian/changelog)
+          dist=$(sed -n '1s/^m0n0 (\([^)]*\)) \([^;]*\);.*/\2/p' debian/changelog)
+          [ "$dist" != UNRELEASED ] || { echo "::error::top changelog entry is UNRELEASED: run tools/version.sh release"; exit 1; }
+          [ "${GITHUB_REF_NAME#release/}" = "$v" ] || { echo "::error::branch $GITHUB_REF_NAME does not match changelog version $v"; exit 1; }
+          for f in dist/*.deb; do
+            case $f in *_"$v"_all.deb) ;; *) echo "::error::$f is not version $v"; exit 1 ;; esac
+          done
+          echo "v=$v" >> "$GITHUB_ENV"
+      - name: Release notes from the changelog
+        run: |
+          awk 'NR > 2 && /^ -- / {exit} NR > 2' debian/changelog > notes.md
+          cat notes.md
+      - name: Draft release v${{ env.v }}
+        run: |
+          # Replace an earlier draft of this version; never touch a published one.
+          existing=$(gh api "repos/$GH_REPO/releases" --paginate \
+            --jq ".[] | select(.tag_name == \"v$v\") | \"\(.id) \(.draft)\"")
+          if [ -n "$existing" ]; then
+            read -r id draft <<<"$existing"
+            [ "$draft" = true ] || { echo "::error::v$v is already published"; exit 1; }
+            gh api -X DELETE "repos/$GH_REPO/releases/$id"
+          fi
+          gh release create "v$v" --draft --prerelease \
+            --target "$GITHUB_SHA" --title "m0n0 $v" --notes-file notes.md \
+            dist/*.deb dist/SHA256SUMS

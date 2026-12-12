@@ -83,8 +83,8 @@ m0n0 sets the lock screen wallpaper itself because Plasma 6 gives global themes 
 The next version is tracked as it is built: `debian/changelog` has an `UNRELEASED` entry on top (now **0.2.5**), and every change that ships adds a bullet to it. `tools/version.sh` shows where things stand. Then:
 
 - [ ] `tools/version.sh release`: dates the changelog entry and moves `install.sh`, `README.md`, `index.html` and `llms.txt` to the new version in one go. Check the diff, then commit.
-- [ ] Build with `tools/build-deb.sh`. Test the server package with `tools/test-deb.sh`.
-- [ ] Publish the GitHub release as `vX.Y.Z` with **every** `.deb` and a `SHA256SUMS` that lists every file. The installer refuses any file that is not in `SHA256SUMS`. (A Claude session cannot publish releases.)
+- [ ] Push the commit as branch `release/X.Y.Z`. GitHub Actions builds the packages, tests the server package, and attaches **every** `.deb` and a `SHA256SUMS` to a draft pre-release `vX.Y.Z`. (Without Actions: `tools/build-deb.sh` and `tools/test-deb.sh`, which need Docker.)
+- [ ] Check the draft and publish it, then merge the branch. The installer refuses any file that is not in `SHA256SUMS`. (A Claude session cannot publish releases.)
 - [ ] Run `tools/installer-screens.sh` so the screenshots show the new version, and commit them.
 - [ ] Run `bash install.sh --update` on a machine with the previous release.
 - [ ] Open the next `UNRELEASED` entry in `debian/changelog` when work on it starts.
@@ -95,7 +95,7 @@ The next version is tracked as it is built: `debian/changelog` has an `UNRELEASE
   - generate the signing key and commit its public half as `debian/extra/apt/m0n0-archive-keyring.asc` (commands in the branch's `ROADMAP.md`);
   - publish releases as full releases, not pre-releases, because `releases/latest` skips pre-releases.
 - [ ] **A first stable release.** Every release so far is a pre-release. GitHub's "latest release" link skips pre-releases, so `releases/latest` shows nothing yet. Once the Kubuntu checks above pass, mark one stable.
-- [ ] **Continuous integration.** The repo has no GitHub Actions. A workflow could run `tools/version.sh check`, `shellcheck` on `install.sh`, build the packages, run `tools/test-deb.sh`, and check that `tools/installer-screens.sh` leaves the screenshots unchanged.
+- [ ] **Continuous integration: more checks.** `.github/workflows/packages.yml` runs `tools/version.sh check`, builds the packages and runs `tools/test-deb.sh` on every pull request and push. Still to add: `shellcheck` on `install.sh`, and a check that `tools/installer-screens.sh` leaves the screenshots unchanged.
 - [ ] **Desktop package tests.** Nothing in the repo tests `m0n0-plasma`, `m0n0-grub-theme` or `m0n0-plymouth-theme`; "tested on Kubuntu 26.04" means tested by hand. A test like `tools/test-deb.sh` for install, remove and purge of the desktop packages in a Kubuntu container would cover them.
 - [ ] **Commit authorship (optional).** Two commits merged in PR #1 are authored "Claude", with no co-author. Rewriting `main` to change that would break everyone's clones, so the suggestion is to leave them. Later commits list ry-ops as co-author.
 
