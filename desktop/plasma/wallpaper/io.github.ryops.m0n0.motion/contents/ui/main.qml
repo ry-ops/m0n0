@@ -155,12 +155,13 @@ WallpaperItem {
         color: root.pal.bg
     }
     Shape {
+        id: shape
         anchors.fill: parent
         preferredRendererType: Shape.CurveRenderer
         readonly property real u: root.height / 1080
         ShapePath {
             strokeColor: root.pal.back
-            strokeWidth: 1.2 * parent.u
+            strokeWidth: 1.2 * shape.u
             fillColor: "transparent"
             strokeStyle: ShapePath.DashLine
             dashPattern: [3, 3]
@@ -168,14 +169,14 @@ WallpaperItem {
         }
         ShapePath {
             strokeColor: root.pal.line
-            strokeWidth: (root.scene === "drift" ? 0.8 : 1.4) * parent.u
+            strokeWidth: (root.scene === "drift" ? 0.8 : 1.4) * shape.u
             fillColor: "transparent"
             capStyle: ShapePath.RoundCap
             PathSvg { path: root.pLine }
         }
         ShapePath {
             strokeColor: root.pal.hi
-            strokeWidth: 1.4 * parent.u
+            strokeWidth: 1.4 * shape.u
             fillColor: "transparent"
             capStyle: ShapePath.RoundCap
             PathSvg { path: root.pHi }
