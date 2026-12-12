@@ -34,6 +34,29 @@ The installer was tested on Ubuntu 24.04 with real installs of `m0n0-server` onl
 - [ ] Try **Choose** with only some parts, for example the boot menu alone.
 - [ ] If anything differs from [`docs/installer.md`](docs/installer.md), open an issue or ask a Claude session to fix it.
 
+## Small screens: the ThinkPad X280
+
+A ThinkPad X280 becomes the main machine m0n0 is built and checked on: 12.5-inch 16:9 panel, Core i5-8350U with Intel UHD 620 graphics, 16 GB RAM, 512 GB SSD. Today every surface is laid out for a 1920 x 1080 screen at 100% scale, and nothing has been checked smaller or denser. Design for the X280 first, then confirm larger screens still look right.
+
+The X280 shipped with one of two panels, and they need different checks:
+
+| Panel | Pixels per inch | Plasma scale | What it tests |
+|---|---|---|---|
+| HD, 1366 x 768 | about 125 | 100% | Small: fewer pixels than m0n0 is laid out for |
+| FHD, 1920 x 1080 (touch on some) | about 176 | probably 125% to 150% | Dense: fractional scale and 1 px lines |
+
+- [ ] **Record the machine.** Which panel (`kscreen-doctor -o` shows the mode and scale), touch or not, and the scale Plasma picks. Add it to `docs/` as the reference device.
+- [ ] **Hairlines at fractional scale** (FHD panel). m0n0 is drawn with 1 px rules and borders. At 125% or 150% they can blur, double or vanish. Check the Plasma style, colour scheme, Konsole, SDDM and the lock screen at the laptop's scale, and decide whether rules snap to whole device pixels.
+- [ ] **Small layouts** (HD panel). At 1366 x 768, check that dialogs, System Settings pages and the installer fit without being cut off.
+- [ ] **SDDM.** `Main.qml` sizes everything from `height / 1080`, with a 0.75 floor. Check the login form at 768 lines and at the laptop's scale.
+- [ ] **Plymouth.** `m0n0.script` scales the sphere from the screen size, but places the title and password field with fixed pixel offsets (`+ 56`, `- 8`). Check that nothing overlaps at 768 lines.
+- [ ] **GRUB.** `theme.txt` uses fixed 16 and 22 px fonts at the firmware's resolution. Check legibility on the panel.
+- [ ] **Motion wallpaper.** It sizes strokes from `height / 1080`. Check how it looks on the panel and that it runs smoothly on the UHD 620.
+- [ ] **Panel and widgets.** The default panel height, icon sizes and spacing on a 12.5-inch screen, and touch targets if the panel is touch.
+- [ ] **Installer.** `install.sh` follows the terminal size. Run it in a small Konsole window and on the laptop's text console.
+- [ ] **Other aspect ratios.** The wallpapers are 16:9 like the X280, so they fit it. On 16:10 and 3:2 screens Plasma crops the sides; check later that each wallpaper's subject stays in frame.
+- [ ] **Write it down.** A short "screens" section in the docs: the reference device, the sizes and scales m0n0 is checked at, and the rule for 1 px lines.
+
 ## Upstream to KDE: you
 
 m0n0 sets the lock screen wallpaper itself because Plasma 6 gives global themes no way to. A patch that adds one is drafted; the proposal, the patch and the steps are in [`docs/upstream/plasma-lockscreen-wallpaper.md`](docs/upstream/plasma-lockscreen-wallpaper.md).
@@ -43,8 +66,8 @@ m0n0 sets the lock screen wallpaper itself because Plasma 6 gives global themes 
 - [x] Check by hand on 6.6.7: apply the theme, press Meta+L, the lock screen shows the m0n0 wallpaper.
 - [x] Check the "Lock Screen Wallpaper" checkbox in "Choose what to apply": shown and ticked by default; unticked leaves the lock screen wallpaper alone, ticked sets it.
 - [x] Build it on master and run `lookandfeelmanagertest`: applies cleanly and passes (KDE neon unstable, master `f968ce2a16`).
-- [ ] File the wishlist bug on bugs.kde.org.
-- [ ] Open the merge request on invent.kde.org, linked to the bug.
+- [x] File the wishlist bug on bugs.kde.org: [530231](https://bugs.kde.org/show_bug.cgi?id=530231).
+- [x] Open the merge request on invent.kde.org, linked to the bug: [plasma-workspace!7571](https://invent.kde.org/plasma/plasma-workspace/-/merge_requests/7571). Next: answer review comments.
 - [ ] When it lands, name the lock screen wallpaper in both global themes' `defaults` and limit the `m0n0-plasma-sync` workaround to older Plasma.
 
 ## Search and answer engines: you, after the site is live
