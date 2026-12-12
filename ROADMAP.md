@@ -39,7 +39,10 @@ The installer was tested on Ubuntu 24.04 with real installs of `m0n0-server` onl
 m0n0 sets the lock screen wallpaper itself because Plasma 6 gives global themes no way to. A patch that adds one is drafted; the proposal, the patch and the steps are in [`docs/upstream/plasma-lockscreen-wallpaper.md`](docs/upstream/plasma-lockscreen-wallpaper.md).
 
 - [x] KDE Identity account.
-- [ ] Build plasma-workspace with the patch and run `lookandfeelmanagertest`. It has not been compiled yet.
+- [x] Build plasma-workspace with the patch and run `lookandfeelmanagertest`: passes on a 6.6.7 backport (Kubuntu 26.04 VM).
+- [x] Check by hand on 6.6.7: apply the theme, press Meta+L, the lock screen shows the m0n0 wallpaper.
+- [ ] Check the "Lock Screen Wallpaper" checkbox in "Choose what to apply": shown, and unticked leaves the lock screen alone.
+- [ ] Build it on master (needs Qt 6.11 and KF 6.30: kde-builder or KDE neon unstable) and run `lookandfeelmanagertest` there.
 - [ ] File the wishlist bug on bugs.kde.org.
 - [ ] Open the merge request on invent.kde.org, linked to the bug.
 - [ ] When it lands, name the lock screen wallpaper in both global themes' `defaults` and limit the `m0n0-plasma-sync` workaround to older Plasma.

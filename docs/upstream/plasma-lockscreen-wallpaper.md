@@ -40,8 +40,8 @@ Image=m0n0
 
 Open questions before submitting:
 
-- **It has not been compiled or tested.** It was written without a KDE build environment.
-- **Bit 9** of `ContentFlags` is free today. Check whether it was used and removed before (`git log -S'1 << 9' -- libklookandfeel`), in case reviewers would rather not reuse it.
+- **Tested on 6.6.7, not yet on master.** On 2026-12-11 it was backported to `v6.6.7` and built on Kubuntu 26.04. The backport needed two small conflict fixes: 6.6.7 still has `setLatteLayout()`, and has no `testPackageContents`, so that test came along whole. `lookandfeelmanagertest` passes 12/12, including `testLockScreenWallpaper` and the new `LockScreenWallpaper` check. The test's `Fonts` assertion is a master-only check that needs master commit `0bf662dea2` (font detection fix), so it was left out on 6.6.7. Master itself needs Qt 6.11 and KF 6.30, newer than Kubuntu 26.04 ships, so it has to be built with kde-builder or on KDE neon unstable before the merge request. Hands-on, on the same VM: with the patched `libklookandfeel`, `kcm_lookandfeel` and `plasma-apply-lookandfeel` installed and `Image=m0n0` added to m0n0 ink's `defaults`, `plasma-apply-lookandfeel -a io.github.ryops.m0n0.ink` wrote `WallpaperPlugin=org.kde.image` and `Image=file:///usr/share/wallpapers/m0n0` to `kdedefaults/kscreenlockerrc`, left the user's `kscreenlockerrc` untouched, and Meta+L showed the m0n0 wallpaper instead of Kubuntu's. The "Choose what to apply" checkbox (shown, and unticked leaves the lock screen alone) has not been checked by hand yet.
+- **Bit 9** of `ContentFlags` was `LockScreen` until Marco Martin's `3f30472bc` ("Move lockscreen in Shell package", April 2024) removed it. Reusing it for `LockScreenWallpaper` fits the meaning, but say so in the merge request so reviewers can ask for a fresh bit instead.
 - **Commit author.** The patch names ry-ops with a GitHub no-reply address. KDE usually expects a real name and email.
 
 ## Submitting it
