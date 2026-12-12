@@ -1,4 +1,4 @@
-m0n0 (0.2.5) UNRELEASED; urgency=medium
+m0n0 (0.2.5) resolute; urgency=medium
 
   * All packages: the descriptions name Kubuntu, the system m0n0 is built
     for, in place of Ubuntu Desktop.
@@ -32,7 +32,7 @@ m0n0 (0.2.5) UNRELEASED; urgency=medium
     The home page also shows the live GitHub star count on a Star on
     GitHub button, and a Share section of plain share links.
 
- -- ry-ops <ry-ops@users.noreply.github.com>  Thu, 10 Dec 2026 23:00:00 +0000
+ -- ry-ops <ry-ops@users.noreply.github.com>  Sat, 12 Dec 2026 23:00:52 +0000
 
 m0n0 (0.2.4) resolute; urgency=medium
 
