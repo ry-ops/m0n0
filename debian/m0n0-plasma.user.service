@@ -1,6 +1,11 @@
 [Unit]
 Description=Finish applying the m0n0 global theme (fonts, Kvantum, Konsole)
 After=plasma-core.target
+# Each theme switch writes kdeglobals several times, and so does this script;
+# systemd's default limit (5 starts in 10 s) would fail the unit and stop the
+# .path watcher until the next login. The script exits at once when there is
+# nothing to do, so it cannot loop.
+StartLimitIntervalSec=0
 
 [Service]
 Type=oneshot

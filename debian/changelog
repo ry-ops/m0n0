@@ -21,6 +21,10 @@ m0n0 (0.2.5) UNRELEASED; urgency=medium
   * m0n0-wallpapers: m0n0 motion draws again. Its line widths were bound to
     parent.u, but a ShapePath has no parent, so the bindings failed and
     Plasma 6.6 drew only the background colour. They now name the Shape.
+  * m0n0-plasma: the sync no longer stops after quick theme changes. Each
+    switch writes kdeglobals several times, so a few switches in a row hit
+    systemd's start limit; the service and its .path watcher then failed
+    and m0n0 stopped syncing until the next login. The limit is now off.
   * Not in the packages: a website home page at ry-ops.github.io/m0n0, and
     the style board's GNOME top bar redrawn as the Plasma panel.
 
