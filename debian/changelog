@@ -1,3 +1,12 @@
+m0n0 (0.2.7) UNRELEASED; urgency=medium
+
+  * m0n0-plasma: an icon for qFlipper, the Flipper Zero desktop app (qFlipper
+    and qflipper), which showed its own orange icon in the menu. Like the
+    others it is an original m0n0 mark, not the app's dolphin: a handheld
+    device, a screen on the left and a round pad on the right.
+
+ -- ry-ops <ry-ops@users.noreply.github.com>  Sun, 13 Dec 2026 02:51:37 +0000
+
 m0n0 (0.2.6) resolute; urgency=medium
 
   * m0n0-wallpapers: m0n0 motion runs at 60 fps, locked to the display.
