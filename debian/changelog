@@ -1,4 +1,4 @@
-m0n0 (0.2.6) UNRELEASED; urgency=medium
+m0n0 (0.2.6) resolute; urgency=medium
 
   * m0n0-wallpapers: m0n0 motion runs at 60 fps, locked to the display.
     It drew on a Timer that drifted against the screen's refresh, so a
@@ -34,7 +34,7 @@ m0n0 (0.2.6) UNRELEASED; urgency=medium
     task manager keeps its icons in the text colour, so the icon vanished.
     It now gets a 1px outline in the text colour instead.
 
- -- ry-ops <ry-ops@users.noreply.github.com>  Sun, 13 Dec 2026 00:22:37 +0000
+ -- ry-ops <ry-ops@users.noreply.github.com>  Sun, 13 Dec 2026 02:16:19 +0000
 
 m0n0 (0.2.5) resolute; urgency=medium
 
