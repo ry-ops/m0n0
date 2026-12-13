@@ -8,6 +8,10 @@ m0n0 (0.2.6) UNRELEASED; urgency=medium
     multisampling, and defaults to 60 fps: on an i5-8350U that takes less
     CPU than the old 30 fps did. Time follows the real elapsed time, so the
     motion keeps its speed when a frame is late.
+  * m0n0-wallpapers: m0n0 motion's sphere shows its dashed back halves
+    again. They were drawn in the dimmest grey at under a pixel, so on the
+    ink background they all but vanished. They now match the style board:
+    the front lines' colour and width, with longer dashes.
 
  -- ry-ops <ry-ops@users.noreply.github.com>  Sun, 13 Dec 2026 00:22:37 +0000
 

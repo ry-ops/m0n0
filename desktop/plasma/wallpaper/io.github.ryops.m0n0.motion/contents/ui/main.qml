@@ -176,11 +176,14 @@ WallpaperItem {
         layer.samples: 4
         readonly property real u: root.height / 1080
         ShapePath {
-            strokeColor: root.pal.back
-            strokeWidth: 1.2 * shape.u
+            // The sphere's back halves match the style board: the front
+            // lines' colour and width, dashes 2.2 long on a 0.6 line. The
+            // orbit scene keeps its dim orbits.
+            strokeColor: root.scene === "sphere" ? root.pal.line : root.pal.back
+            strokeWidth: (root.scene === "sphere" ? 1.4 : 1.2) * shape.u
             fillColor: "transparent"
             strokeStyle: ShapePath.DashLine
-            dashPattern: [3, 3]
+            dashPattern: root.scene === "sphere" ? [3.7, 3.7] : [3, 3]
             PathSvg { path: root.pBack }
         }
         ShapePath {
