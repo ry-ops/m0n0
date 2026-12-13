@@ -31,6 +31,7 @@ WallpaperItem {
     Kirigami.Theme.inherit: false
 
     // seconds of animation time; only advances while running
+    readonly property real sphereR: height * 0.30
     property real t: 0
 
     TaskManager.VirtualDesktopInfo { id: desktopInfo }
@@ -111,6 +112,46 @@ WallpaperItem {
         }
         return [front, back];
     }
+    // The style board's sphere, exactly as assets/readme/m0n0-board-*.svg
+    // animates it (tools/build-readme-svg.py): a circle r=100 and 11 rings
+    // in a group rotated -24 degrees, in SVG units. Each ring steps through
+    // 48 keyframes of ring_path(), rounded to 0.1 as the SVG writes them and
+    // interpolated linearly as SMIL does, one ring spacing every 2.6 s.
+    readonly property real boardStep: 2.6
+    readonly property int boardRings: 11
+    readonly property int boardSamples: 48
+    function boardRing(f) {
+        const la = (f * 2 - 1) * Math.PI / 2 * 0.98, e = 0.38;
+        const rx = 100 * Math.cos(la);
+        const r1 = v => Math.round(v * 10) / 10;
+        return [r1(rx), r1(rx * Math.sin(e)), r1(-100 * Math.sin(la) * Math.cos(e))];
+    }
+    readonly property var boardKeys: {
+        const k = [];
+        for (let i = 0; i <= boardSamples; i++) k.push(boardRing(i / boardSamples));
+        return k;
+    }
+    // cx, cy, R: centre and radius on screen; t: seconds
+    function boardSphere(cx, cy, R, t) {
+        const u = R / 100, a = -24 * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+        const n = boardRings, dur = n * boardStep;
+        let front = "M" + f(cx - R) + " " + f(cy) + "A" + f(R) + " " + f(R) + " 0 1 0 " + f(cx + R) + " " + f(cy)
+                  + "A" + f(R) + " " + f(R) + " 0 1 0 " + f(cx - R) + " " + f(cy);
+        let back = "";
+        for (let i = 0; i < n; i++) {
+            // SMIL begin="-i*2.6s": ring i is i spacings ahead
+            const p = ((((t + i * boardStep) % dur) + dur) % dur) / dur * boardSamples;
+            const k = Math.min(boardSamples - 1, Math.floor(p)), w = p - k;
+            const A = boardKeys[k], B = boardKeys[k + 1];
+            const rx = (A[0] + (B[0] - A[0]) * w) * u, ry = (A[1] + (B[1] - A[1]) * w) * u;
+            const y = (A[2] + (B[2] - A[2]) * w) * u;
+            const p0 = rot(cx, cy, c, s, -rx, y), p1 = rot(cx, cy, c, s, rx, y);
+            const arc = "A" + f(rx) + " " + f(ry) + " -24 0 ";
+            front += "M" + f(p0[0]) + " " + f(p0[1]) + arc + "0 " + f(p1[0]) + " " + f(p1[1]);
+            back  += "M" + f(p0[0]) + " " + f(p0[1]) + arc + "1 " + f(p1[0]) + " " + f(p1[1]);
+        }
+        return [front, back];
+    }
     function ellipse(cx, cy, rx, ry, tilt) {
         const a = tilt * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
         const p0 = rot(cx, cy, c, s, -rx, 0), p1 = rot(cx, cy, c, s, rx, 0);
@@ -155,7 +196,7 @@ WallpaperItem {
             }
             pLine = dim; pBack = ""; pHi = hi; pDots = "";
         } else {
-            const sp = sphere(w * 0.68, h * 0.48, h * 0.30, -24 + 4 * Math.sin(t * 0.08), t / 5);
+            const sp = boardSphere(w * 0.68, h * 0.48, root.sphereR, t);
             pLine = sp[0]; pBack = sp[1]; pHi = ""; pDots = "";
         }
     }
@@ -175,22 +216,26 @@ WallpaperItem {
         layer.enabled: true
         layer.samples: 4
         readonly property real u: root.height / 1080
+        // one SVG unit of the style board's sphere (radius 100)
+        readonly property real svg: root.sphereR / 100
+        readonly property bool board: root.scene === "sphere"
         ShapePath {
-            // The sphere's back halves match the style board: the front
-            // lines' colour and width, dashes 2.2 long on a 0.6 line. The
-            // orbit scene keeps its dim orbits.
-            strokeColor: root.scene === "sphere" ? root.pal.line : root.pal.back
-            strokeWidth: (root.scene === "sphere" ? 1.4 : 1.2) * shape.u
+            // The sphere is styled as on the style board (.sph, .sph .bk):
+            // the ink colour, 0.6 units wide, back halves dashed 2.2 2.2.
+            // The orbit scene keeps its dim dashed orbits.
+            strokeColor: shape.board ? root.pal.hi : root.pal.back
+            strokeWidth: shape.board ? 0.6 * shape.svg : 1.2 * shape.u
             fillColor: "transparent"
             strokeStyle: ShapePath.DashLine
-            dashPattern: root.scene === "sphere" ? [3.7, 3.7] : [3, 3]
+            // in multiples of the line width, as Qt counts them
+            dashPattern: shape.board ? [2.2 / 0.6, 2.2 / 0.6] : [3, 3]
             PathSvg { path: root.pBack }
         }
         ShapePath {
-            strokeColor: root.pal.line
-            strokeWidth: (root.scene === "drift" ? 0.8 : 1.4) * shape.u
+            strokeColor: shape.board ? root.pal.hi : root.pal.line
+            strokeWidth: shape.board ? 0.6 * shape.svg : (root.scene === "drift" ? 0.8 : 1.4) * shape.u
             fillColor: "transparent"
-            capStyle: ShapePath.RoundCap
+            capStyle: shape.board ? ShapePath.FlatCap : ShapePath.RoundCap
             PathSvg { path: root.pLine }
         }
         ShapePath {
