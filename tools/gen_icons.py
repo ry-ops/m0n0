@@ -39,6 +39,16 @@ def star(cx=12, cy=12.5, ro=8.5, ri=3.6):
     return [poly(pts)]
 
 
+def glint(cx=12, cy=12, ro=9, ri=2.6):
+    """A straight-edged four-point star (sparkle draws the curved one)."""
+    pts = []
+    for i in range(8):
+        r = ro if i % 2 == 0 else ri
+        a = -math.pi / 2 + i * math.pi / 4
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return [poly(pts)]
+
+
 def globe():
     return [C(12, 12, 8.5), E(12, 12, 3.6, 8.5), P("M3.5 12h17"), P("M5 7.6h14"), P("M5 16.4h14")]
 
@@ -132,8 +142,10 @@ G = {
     "chart": [P("M3.5 3.5v17h17"), P("M7.5 16.5v-4M11.5 16.5v-8M15.5 16.5v-6M19.5 16.5v-10")],
     "calc": [R(5.5, 2.5, 13, 19, 1), R(8, 5, 8, 4), P("M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01")],
     "bubble": [P("M3.5 5.5h17v11h-9l-5 4v-4h-3z")],
-    # an original assistant mark (a chat frame holding the >_ prompt), not Claude's logo
-    "assistant": [P("M3.5 4.5h17v12h-9l-5 4v-4h-3z"), P("M7.5 8l3 3-3 3"), P("M12.5 14h4.5")],
+    # an original assistant mark (a plain four-point star), not Claude's logo
+    "glint": glint(),
+    # an original virtual machine mark (a window inside a screen), not QEMU's logo
+    "vm": [R(2.5, 3.5, 19, 13), R(6.5, 6.5, 11, 7), P("M8.5 20.5h7"), P("M12 16.5v4")],
     "error": [C(12, 12, 8.5), P("M8.8 8.8l6.4 6.4M15.2 8.8l-6.4 6.4")],
     "ok": [C(12, 12, 8.5), P("M7.8 12.3l2.8 2.8 5.6-5.8")],
     "question": [C(12, 12, 8.5), P("M9.3 9.5a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.5"), dot(12, 17, 1)],
@@ -299,7 +311,8 @@ APPS = {
     "scanner": "skanpage org.kde.skanpage skanlite",
     "usb": "usb-creator-kde",
     "bubble": "org.kde.neochat konversation",
-    "assistant": "claude-desktop com.anthropic.Claude",
+    "glint": "claude-desktop com.anthropic.Claude",
+    "vm": "qemu virt-manager",
     "remote": "org.remmina.Remmina krdc org.kde.krdc",
     "bug": "tools-report-bug apport drkonqi",
     "sphere": "start-here-kde-plasma start-here-kde start-here-kubuntu start-here plasma plasmashell kde kde-frameworks",
