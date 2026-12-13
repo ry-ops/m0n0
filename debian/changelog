@@ -23,6 +23,11 @@ m0n0 (0.2.6) UNRELEASED; urgency=medium
     1px rule along the bottom for the countdown. It offers what Breeze
     offers and behaves the same way: Escape or a click outside cancels, any
     key stops the countdown, and focus starts on the action asked for.
+  * m0n0-plasma: an icon for Claude Desktop (claude-desktop and its window
+    class com.anthropic.Claude), which showed its own orange icon in the
+    panel and menus. It is an original m0n0 mark like the browser's: a chat
+    frame holding the >_ prompt, in the theme's line weights. Claude's tray
+    icon is a picture the app sends itself, so no icon theme can change it.
 
  -- ry-ops <ry-ops@users.noreply.github.com>  Sun, 13 Dec 2026 00:22:37 +0000
 
