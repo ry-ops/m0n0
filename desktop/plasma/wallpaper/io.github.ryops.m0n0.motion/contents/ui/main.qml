@@ -15,7 +15,7 @@ WallpaperItem {
 
     readonly property string scene: configuration.Scene || "sphere"
     readonly property real speed: (configuration.Speed || 100) / 100
-    readonly property int fps: Math.max(5, Math.min(60, configuration.FrameRate || 20))
+    readonly property int fps: Math.max(5, Math.min(60, configuration.FrameRate || 60))
     readonly property bool pauseWhenCovered: configuration.PauseWhenCovered !== false
 
     // ink / paper, or follow the colour scheme's window background
@@ -60,12 +60,22 @@ WallpaperItem {
     }
     readonly property bool covered: root.pauseWhenCovered && covering.count > 0
 
-    Timer {
+    // Ticks once per display refresh, so frames land on whole refreshes
+    // (a Timer drifts against vsync and drops a frame every few seconds).
+    // Frames are skipped to hold the chosen rate; time advances by the real
+    // elapsed time, so the motion keeps its speed when a frame is late.
+    FrameAnimation {
         id: clock
-        interval: Math.round(1000 / root.fps)
-        repeat: true
+        property real pending: 0
         running: root.visible && !root.covered
-        onTriggered: { root.t += interval / 1000 * root.speed; root.rebuild(); }
+        onTriggered: {
+            pending += frameTime;
+            // half a 60 Hz refresh of slack, so 30 fps is every second refresh
+            if (pending < 1 / root.fps - 0.008) return;
+            root.t += Math.min(pending, 0.25) * root.speed;
+            pending = 0;
+            root.rebuild();
+        }
     }
     onSceneChanged: rebuild()
     onWidthChanged: rebuild()
@@ -157,7 +167,13 @@ WallpaperItem {
     Shape {
         id: shape
         anchors.fill: parent
-        preferredRendererType: Shape.CurveRenderer
+        // The curve renderer rebuilt its geometry on the GUI thread every
+        // frame (6 to 8 ms on an i5-8350U), too slow for 60 fps; the geometry
+        // renderer takes under 1 ms. Multisampling keeps the thin lines smooth.
+        preferredRendererType: Shape.GeometryRenderer
+        asynchronous: false
+        layer.enabled: true
+        layer.samples: 4
         readonly property real u: root.height / 1080
         ShapePath {
             strokeColor: root.pal.back

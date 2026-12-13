@@ -1,3 +1,16 @@
+m0n0 (0.2.6) UNRELEASED; urgency=medium
+
+  * m0n0-wallpapers: m0n0 motion runs at 60 fps, locked to the display.
+    It drew on a Timer that drifted against the screen's refresh, so a
+    frame was dropped every few seconds, and its curve renderer spent 6 to
+    8 ms of every frame on plasmashell's main thread. It now steps once per
+    refresh (FrameAnimation), uses the geometry renderer with 4x
+    multisampling, and defaults to 60 fps: on an i5-8350U that takes less
+    CPU than the old 30 fps did. Time follows the real elapsed time, so the
+    motion keeps its speed when a frame is late.
+
+ -- ry-ops <ry-ops@users.noreply.github.com>  Sun, 13 Dec 2026 00:22:37 +0000
+
 m0n0 (0.2.5) resolute; urgency=medium
 
   * All packages: the descriptions name Kubuntu, the system m0n0 is built
