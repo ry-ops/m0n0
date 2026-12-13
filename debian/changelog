@@ -1,3 +1,16 @@
+m0n0 (0.2.8) UNRELEASED; urgency=medium
+
+  * m0n0-plasma: an icon for Google Chrome (google-chrome, and the stable,
+    beta and unstable channels), which showed Google's colour logo. It is an
+    original m0n0 mark, not Google's logo: a browser window with a tab and a
+    ring with a dot. Firefox keeps the window with the globe, so the two
+    browsers stay apart in the menu and the task bar.
+  * m0n0-plasma: qFlipper's handheld is fuller: a taller body, a larger
+    screen and a back button under the round pad. The thin 0.2.7 version
+    was hard to read at menu sizes.
+
+ -- ry-ops <ry-ops@users.noreply.github.com>  Sun, 13 Dec 2026 08:55:00 +0000
+
 m0n0 (0.2.7) resolute; urgency=medium
 
   * m0n0-plasma: an icon for qFlipper, the Flipper Zero desktop app (qFlipper
