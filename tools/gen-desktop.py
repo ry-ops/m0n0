@@ -179,8 +179,10 @@ def plasma_style():
                                frame("focus", None, tx), frame("hover", None, tx), hints("normal", 4), hints("pressed", 4)],
         "widgets/viewitem.svg": [frame("normal", None, tx, border=False), frame("hover", tx, tx, fill_opacity=0.12, border=False),
                                  frame("selected", hl, hl, border=False), frame("selected+hover", hl, hl, border=False), hints("hover", 4)],
+        # attention is a 1px outline, not an inverted fill: the task manager keeps
+        # its icons in the text colour, so on a filled tile they disappeared
         "widgets/tasks.svg": [frame("normal", None, tx, border=False), frame("hover", tx, tx, fill_opacity=0.12, border=False),
-                              frame("focus", tx, tx, fill_opacity=0.20, border=False), frame("attention", hl, hl, border=False),
+                              frame("focus", tx, tx, fill_opacity=0.20, border=False), frame("attention", None, tx),
                               frame("minimized", None, tx, border=False), hints("normal", 4)],
         "widgets/tabbar.svg": [frame("north-active-tab", None, tx), frame("south-active-tab", None, tx),
                                frame("east-active-tab", None, tx), frame("west-active-tab", None, tx)],
