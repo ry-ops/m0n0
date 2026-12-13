@@ -29,6 +29,10 @@ m0n0 (0.2.6) UNRELEASED; urgency=medium
     they are original m0n0 marks, not the apps' logos: a straight-edged
     four-point star, and a window inside a screen. Claude's tray icon is a
     picture the app sends itself, so no icon theme can change it.
+  * m0n0-plasma: a panel task that wants attention keeps its icon. The
+    Plasma style filled it with the highlight colour, white in ink, and the
+    task manager keeps its icons in the text colour, so the icon vanished.
+    It now gets a 1px outline in the text colour instead.
 
  -- ry-ops <ry-ops@users.noreply.github.com>  Sun, 13 Dec 2026 00:22:37 +0000
 
