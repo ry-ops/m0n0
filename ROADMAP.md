@@ -4,24 +4,7 @@ What is left to do for m0n0, most urgent first. Items marked **you** need the re
 
 ## Now: needs you
 
-- [ ] **Merge the roadmap PR.** PR #2 was merged before its last two commits reached GitHub, so `main` is missing the installer polish and `docs/installer.md` with its screenshots. They are in the same PR as this roadmap.
-- [ ] **Publish 0.2.5** when the Kubuntu checks below pass: the release steps are under *Every release*. It is the first release with `install.sh` and the Kubuntu package descriptions.
-- [ ] **Repo description.** It still says "Ubuntu Desktop". Repo page > ⚙️ next to **About** > Description:
-  `Strictly monochrome, flat theme for Kubuntu and KDE Plasma 6: GRUB, Plymouth, SDDM, Plasma, Kvantum, icons, cursors, wallpapers, plus an Ubuntu Server MOTD and bash prompt. Ink and paper, 1px lines.`
-- [ ] **Repo website link.** Same panel > Website: `https://ry-ops.github.io/m0n0/`
-- [ ] **Repo topics.** Same panel > Topics:
-  `kde kde-plasma plasma6 kubuntu ubuntu linux-theme monochrome minimalist global-theme kvantum-theme sddm-theme grub-theme plymouth-theme icon-theme cursor-theme motd bash-prompt deb-package dark-theme light-theme`
-- [ ] **Social preview.** Settings > General > Social preview > upload `assets/social/m0n0-card.png` (1280 x 640).
-
-Or, with the `gh` CLI signed in on your own machine, the first three in one go:
-
-```sh
-gh repo edit ry-ops/m0n0 \
-  --description "Strictly monochrome, flat theme for Kubuntu and KDE Plasma 6: GRUB, Plymouth, SDDM, Plasma, Kvantum, icons, cursors, wallpapers, plus an Ubuntu Server MOTD and bash prompt. Ink and paper, 1px lines." \
-  --homepage "https://ry-ops.github.io/m0n0/" \
-  --add-topic kde,kde-plasma,plasma6,kubuntu,ubuntu,linux-theme,monochrome,minimalist,global-theme,kvantum-theme \
-  --add-topic sddm-theme,grub-theme,plymouth-theme,icon-theme,cursor-theme,motd,bash-prompt,deb-package,dark-theme,light-theme
-```
+- [ ] **Social preview.** Settings > General > Social preview > upload `assets/social/m0n0-card.png` (1280 x 640). GitHub has no API for it, so it has to be done on the site.
 
 ## Check on real hardware: you
 
@@ -80,22 +63,21 @@ m0n0 sets the lock screen wallpaper itself because Plasma 6 gives global themes 
 
 ## Every release: you, with or without a Claude session
 
-The next version is tracked as it is built: `debian/changelog` has an `UNRELEASED` entry on top (now **0.2.5**), and every change that ships adds a bullet to it. `tools/version.sh` shows where things stand. Then:
+The next version is tracked as it is built: `debian/changelog` has an `UNRELEASED` entry on top, and every change that ships adds a bullet to it. `tools/version.sh` shows where things stand. Then:
 
-- [ ] `tools/version.sh release`: dates the changelog entry and moves `install.sh`, `README.md`, `index.html` and `llms.txt` to the new version in one go. Check the diff, then commit.
+- [ ] `tools/version.sh release`: dates the changelog entry and moves `install.sh`, `README.md`, `index.html` and `llms.txt` to the new version in one go.
+- [ ] `tools/installer-screens.sh`, so the screenshots show the new version. CI fails if they are out of date. Check the diff, then commit everything together.
 - [ ] Push the commit as branch `release/X.Y.Z`. GitHub Actions builds the packages, tests the server package, and attaches **every** `.deb` and a `SHA256SUMS` to a draft pre-release `vX.Y.Z`. (Without Actions: `tools/build-deb.sh` and `tools/test-deb.sh`, which need Docker.)
 - [ ] Check the draft and publish it, then merge the branch. The installer refuses any file that is not in `SHA256SUMS`. (A Claude session cannot publish releases.)
-- [ ] Run `tools/installer-screens.sh` so the screenshots show the new version, and commit them.
 - [ ] Run `bash install.sh --update` on a machine with the previous release.
 - [ ] Open the next `UNRELEASED` entry in `debian/changelog` when work on it starts.
 
 ## Next
 
-- [ ] **An apt repository, so m0n0 updates itself: built, parked until you are back.** Today m0n0 updates only when someone reruns the installer. The branch `feat/apt-repo` (local, commit `2289abe`) serves apt from the GitHub releases themselves: a new package, `m0n0-archive-keyring`, adds the source `https://github.com/ry-ops/m0n0/releases/latest/download/` with the m0n0 public key, and `tools/apt-index.sh` adds a signed `Packages`/`InRelease` to each release. The installer and the `m0n0` metapackage install it, so `sudo apt update && sudo apt upgrade` keeps m0n0 current. Tested on the Kubuntu 26.04 VM with a throwaway key: 0.2.4 upgraded to 0.2.5 through apt, and altered or wrongly signed indexes were refused. Before it can merge, you:
+- [ ] **An apt repository, so m0n0 updates itself: built, parked until you are back.** Today m0n0 updates only when someone reruns the installer. The branch `feat/apt-repo` (on GitHub, commit `2289abe`, now well behind `main`) serves apt from the GitHub releases themselves: a new package, `m0n0-archive-keyring`, adds the source `https://github.com/ry-ops/m0n0/releases/latest/download/` with the m0n0 public key, and `tools/apt-index.sh` adds a signed `Packages`/`InRelease` to each release. The installer and the `m0n0` metapackage install it, so `sudo apt update && sudo apt upgrade` keeps m0n0 current. Tested on the Kubuntu 26.04 VM with a throwaway key: 0.2.4 upgraded to 0.2.5 through apt, and altered or wrongly signed indexes were refused. Before it can merge, you:
   - generate the signing key and commit its public half as `debian/extra/apt/m0n0-archive-keyring.asc` (commands in the branch's `ROADMAP.md`);
   - publish releases as full releases, not pre-releases, because `releases/latest` skips pre-releases.
 - [ ] **A first stable release.** Every release so far is a pre-release. GitHub's "latest release" link skips pre-releases, so `releases/latest` shows nothing yet. Once the Kubuntu checks above pass, mark one stable.
-- [ ] **Continuous integration: more checks.** `.github/workflows/packages.yml` runs `tools/version.sh check`, builds the packages and runs `tools/test-deb.sh` on every pull request and push. Still to add: `shellcheck` on `install.sh`, and a check that `tools/installer-screens.sh` leaves the screenshots unchanged.
 - [ ] **Desktop package tests.** Nothing in the repo tests `m0n0-plasma`, `m0n0-grub-theme` or `m0n0-plymouth-theme`; "tested on Kubuntu 26.04" means tested by hand. A test like `tools/test-deb.sh` for install, remove and purge of the desktop packages in a Kubuntu container would cover them.
 - [ ] **Commit authorship (optional).** Two commits merged in PR #1 are authored "Claude", with no co-author. Rewriting `main` to change that would break everyone's clones, so the suggestion is to leave them. Later commits list ry-ops as co-author.
 
@@ -108,3 +90,7 @@ The next version is tracked as it is built: `debian/changelog` has an `UNRELEASE
 - [x] `install.sh`, tested with real installs of `m0n0-server` on Ubuntu 24.04.
 - [x] `docs/installer.md` with generated screenshots.
 - [x] Version tracking: `UNRELEASED` changelog entry, `tools/version.sh`, and `CLAUDE.md` rules so Claude sessions keep it current.
+- [x] Repo description, website link and topics (2026-12-14).
+- [x] `main` has the installer polish and `docs/installer.md` (PR #2 follow-up).
+- [x] Releases 0.2.5 to 0.2.7 published, as pre-releases.
+- [x] Continuous integration: `.github/workflows/packages.yml` runs `tools/version.sh check`, builds the packages, runs `tools/test-deb.sh`, runs `shellcheck` on `install.sh`, and checks that `tools/installer-screens.sh` leaves the screenshots unchanged.

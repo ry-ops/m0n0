@@ -14,13 +14,13 @@ m0n0 is a strictly monochrome, flat theme for Kubuntu (KDE Plasma 6) and Ubuntu 
 ## Releasing
 
 1. `tools/version.sh release`: dates the top changelog entry and moves every user-facing file to it.
-2. Commit on a branch `release/X.Y.Z` and push it. The `packages` workflow (`.github/workflows/packages.yml`) builds and tests the packages and attaches every `.deb` and a `SHA256SUMS` to a draft pre-release `vX.Y.Z`; each push to the branch replaces the draft. Locally, `tools/build-deb.sh` and `tools/test-deb.sh` do the same (both need Docker).
-3. Publish the draft `vX.Y.Z` on GitHub, then merge the branch. The installer refuses files missing from `SHA256SUMS`. A Claude session cannot publish releases: the owner does this.
-4. `tools/installer-screens.sh` so the screenshots in `docs/installer/` show the new version, then commit.
+2. `tools/installer-screens.sh`, so the screenshots in `docs/installer/` show the new version. They go in the same commit: CI fails if they are out of date.
+3. Commit on a branch `release/X.Y.Z` and push it. The `packages` workflow (`.github/workflows/packages.yml`) builds and tests the packages and attaches every `.deb` and a `SHA256SUMS` to a draft pre-release `vX.Y.Z`; each push to the branch replaces the draft. Locally, `tools/build-deb.sh` and `tools/test-deb.sh` do the same (both need Docker).
+4. Publish the draft `vX.Y.Z` on GitHub, then merge the branch. The installer refuses files missing from `SHA256SUMS`. A Claude session cannot publish releases: the owner does this.
 
 ## Conventions
 
 - Prose is plain and specific: say what changed and why, no hype.
 - Keep the brand lowercase, `m0n0`, even in uppercase headings (`<span class="nm">` on the site).
 - Real Ubuntu artifacts keep the name Ubuntu: the `ubuntu:24.04` Docker image, the stock "Welcome to Ubuntu" MOTD, Ubuntu's own packages. Kubuntu's `/etc/os-release` says "Ubuntu" too.
-- If an installer screen changes, run `tools/installer-screens.sh` and update `docs/installer.md`.
+- If an installer screen changes, run `tools/installer-screens.sh`, commit the images and update `docs/installer.md`. CI (`installer-screens` job) fails if the images are out of date.
