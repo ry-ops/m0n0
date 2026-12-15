@@ -146,6 +146,8 @@ G = {
     "glint": glint(),
     # an original virtual machine mark (a window inside a screen), not QEMU's logo
     "vm": [R(2.5, 3.5, 19, 13), R(6.5, 6.5, 11, 7), P("M8.5 20.5h7"), P("M12 16.5v4")],
+    # a handheld: screen on the left, round pad on the right (qFlipper; not the dolphin)
+    "handheld": [R(2.5, 6.5, 19, 11, 3), R(5.5, 9.5, 7, 5), C(17, 12, 2.5), F(C(17, 12, 0.75))],
     "error": [C(12, 12, 8.5), P("M8.8 8.8l6.4 6.4M15.2 8.8l-6.4 6.4")],
     "ok": [C(12, 12, 8.5), P("M7.8 12.3l2.8 2.8 5.6-5.8")],
     "question": [C(12, 12, 8.5), P("M9.3 9.5a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.5"), dot(12, 17, 1)],
@@ -313,6 +315,7 @@ APPS = {
     "bubble": "org.kde.neochat konversation",
     "glint": "claude-desktop com.anthropic.Claude",
     "vm": "qemu virt-manager",
+    "handheld": "qFlipper qflipper",
     "remote": "org.remmina.Remmina krdc org.kde.krdc",
     "bug": "tools-report-bug apport drkonqi",
     "sphere": "start-here-kde-plasma start-here-kde start-here-kubuntu start-here plasma plasmashell kde kde-frameworks",
