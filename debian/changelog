@@ -8,6 +8,11 @@ m0n0 (0.2.8) UNRELEASED; urgency=medium
   * m0n0-plasma: qFlipper's handheld is fuller: a taller body, a larger
     screen and a back button under the round pad. The thin 0.2.7 version
     was hard to read at menu sizes.
+  * install.sh: removing m0n0 while a m0n0 global theme is in use lists
+    the other global themes by their names. It took the first "Name" in
+    each theme's metadata.json, which on Kubuntu is an author's, so the
+    menu read "KDE Visual Design Group" three times instead of Breeze,
+    Breeze Dark and Breeze Twilight. The theme it switched to was right.
 
  -- ry-ops <ry-ops@users.noreply.github.com>  Sun, 13 Dec 2026 08:55:00 +0000
 

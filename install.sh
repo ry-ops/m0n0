@@ -53,7 +53,7 @@ EOF
 }
 
 # ------------------------------------------------------------ output
-if [ -t 1 ]; then B=$'\e[1m' INV=$'\e[7m' R=$'\e[0m'; else B= INV= R=; fi
+if [ -t 1 ]; then B=$'\e[1m' INV=$'\e[7m' R=$'\e[0m'; else B='' INV='' R=''; fi
 head_line() { printf '\n%s>m0n0_%s%*s\n\n' "$B" "$R" $((54 - 6)) "$1"; }
 say()  { printf '%s\n' "$*"; }
 ok()   { printf '[OK] %s\n' "$*"; }
@@ -108,6 +108,7 @@ installed_version() { { dpkg-query -W -f='${db:Status-Abbrev}${Version}' "$1" 2>
 
 detect() {
   # in a subshell: os-release sets NAME and VERSION, which this script uses
+  # shellcheck source=/dev/null
   OS=$( [ -r /etc/os-release ] && . /etc/os-release && echo "${PRETTY_NAME:-${NAME:-}}" ) || true
   OS=${OS:-unknown system}
   PLASMA=$(installed_version plasma-workspace)
@@ -190,7 +191,7 @@ apply_theme() {  # apply_theme ink|paper
   if [ -n "$DRY" ]; then say "[DRY] plasma-apply-lookandfeel -a $id"; return 0; fi
   step "global theme: m0n0 $1"
   plasma-apply-lookandfeel -a "$id" >/dev/null || { say "[!!] Could not apply it: choose m0n0 $1 in System Settings > Colors & Themes > Global Theme."; return 0; }
-  [ -x "$SYNC" ] && "$SYNC" || true
+  if [ -x "$SYNC" ]; then "$SYNC" || true; fi
   ok "m0n0 $1 applied"
 }
 
@@ -199,7 +200,7 @@ leave_m0n0_theme() {  # switch to another global theme so m0n0 puts the user's s
   if [ -n "$DRY" ]; then say "[DRY] plasma-apply-lookandfeel -a $id"; return 0; fi
   step "global theme: $id"
   plasma-apply-lookandfeel -a "$id" >/dev/null || true
-  [ -x "$SYNC" ] && "$SYNC" || true
+  if [ -x "$SYNC" ]; then "$SYNC" || true; fi
   ok "your fonts, widget style, sounds, Konsole profile and wallpaper are back"
 }
 
@@ -208,7 +209,12 @@ other_themes() {  # id<TAB>name for each global theme that is not m0n0
   for d in /usr/share/plasma/look-and-feel/* "$HOME"/.local/share/plasma/look-and-feel/*; do
     [ -f "$d/metadata.json" ] || continue
     id=${d##*/}; case $id in io.github.ryops.m0n0.*) continue ;; esac
-    name=$(sed -n 's/^ *"Name": *"\([^"]*\)".*/\1/p' "$d/metadata.json" | head -1)
+    # The theme's own KPlugin "Name": skip the Authors list, whose "Name"s come first.
+    name=$(awk '
+      /"Authors"[[:space:]]*:[[:space:]]*\[/ { if ($0 !~ /\][[:space:]]*,?[[:space:]]*$/) a = 1; next }
+      a { if ($0 ~ /^[[:space:]]*\][[:space:]]*,?[[:space:]]*$/) a = 0; next }
+      /^[[:space:]]*"Name"[[:space:]]*:/ { sub(/^[^:]*:[[:space:]]*"/, ""); sub(/".*/, ""); print; exit }
+    ' "$d/metadata.json")
     printf '%s\t%s\n' "$id" "${name:-$id}"
   done | sort -u -t$'\t' -k1,1
 }
@@ -241,7 +247,7 @@ next_boot_note() {  # which boot-time surfaces change, if any
 }
 
 # ------------------------------------------------------------ options
-MODE= SEL= APPLY= YES= DRY= VERSION= TMPD= NOTE=
+MODE='' SEL='' APPLY='' YES='' DRY='' VERSION='' TMPD='' NOTE=''
 while [ $# -gt 0 ]; do
   case $1 in
     --all) MODE=install SEL="${PARTS[*]}" ;;
@@ -264,7 +270,7 @@ done
 case ${APPLY:-x} in ink|paper|x) ;; *) die "--apply takes ink or paper" ;; esac
 for p in $SEL; do [ -n "${PKG[$p]:-}" ] || die "Unknown part: $p (parts: ${PARTS[*]})"; done
 
-command -v dpkg >/dev/null && command -v apt-get >/dev/null || die "m0n0 installs .deb packages: this needs Kubuntu, Ubuntu or another Debian-based system."
+{ command -v dpkg && command -v apt-get; } >/dev/null || die "m0n0 installs .deb packages: this needs Kubuntu, Ubuntu or another Debian-based system."
 [ $EUID -eq 0 ] || command -v sudo >/dev/null || die "sudo is not installed: run this as root instead."
 detect
 
@@ -315,7 +321,7 @@ fi
 
 # ============================================================ menus
 command -v whiptail >/dev/null || die "The menus need whiptail (sudo apt install whiptail), or use options: bash install.sh --help"
-[ -t 0 ] && [ -t 1 ] || die "The menus need a terminal. Use options instead: bash install.sh --help"
+{ [ -t 0 ] && [ -t 1 ]; } || die "The menus need a terminal. Use options instead: bash install.sh --help"
 size
 
 # 001 / welcome
@@ -357,8 +363,8 @@ case $MODE in
       n=$((n + 1))
       on=ON
       if [ ${#INSTALLED[@]} -gt 0 ]; then on=OFF; [ -n "$(installed_version "${PKG[$p]}")" ] && on=ON; fi
-      list+=("$(printf '%03d' $n)" "$(printf '%-13s %s' "${NAME[$p]}" "${WHAT[$p]}")" $on)
-      map[$n]=$p
+      list+=("$(printf '%03d' $n)" "$(printf '%-13s %s' "${NAME[$p]}" "${WHAT[$p]}")" "$on")
+      map[n]=$p
     done
     sel=$(wt --title "$(title "003 / CHOOSE PARTS")" --ok-button "Next" --cancel-button "Quit" --separate-output \
       --checklist "Space toggles a part. Fonts come with the Plasma theme and the boot menu." $(( n + 10 )) $W $n "${list[@]}") || exit 0
@@ -378,7 +384,7 @@ case $MODE in
     case ${#back[@]} in
       0) ;;
       1) msg+="\n\nThe stock ${back[0]} come back." ;;
-      *) last=${back[-1]}; unset 'back[-1]'; msg+="\n\nThe stock $(IFS=,; echo "${back[*]}" | sed 's/,/, /g') and $last come back." ;;
+      *) last=${back[-1]}; unset 'back[-1]'; printf -v stock '%s, ' "${back[@]}"; msg+="\n\nThe stock ${stock%, } and $last come back." ;;
     esac
     wt --title "$(title "003 / REMOVE")" --yes-button "Remove" --no-button "Quit" --defaultno --yesno "$msg" "$(fit "$msg" 7)" $W || exit 0
     if [ -n "$IN_SESSION" ]; then
