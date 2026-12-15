@@ -36,7 +36,7 @@
 >m0n0_                                         001 / INSTALL
 ```
 
-Install the latest release from GitHub ([v0.2.7](https://github.com/ry-ops/m0n0/releases/tag/v0.2.7), pre-release).
+Install the latest release from GitHub ([v0.2.8](https://github.com/ry-ops/m0n0/releases/tag/v0.2.8), pre-release).
 
 The installer has menus to install everything or only the parts you want, and to update or remove m0n0 later. Run it as yourself; it asks for sudo to install. It downloads the packages from the release and checks them against `SHA256SUMS` before installing.
 
@@ -53,7 +53,7 @@ Options skip the menus: `--all`, `--parts plasma,grub,plymouth,wallpapers,server
 Or by hand. Kubuntu 26.04 desktop (Plasma 6): everything, from boot menu to terminal prompt.
 
 ```sh
-v=0.2.7; base=https://github.com/ry-ops/m0n0/releases/download/v$v
+v=0.2.8; base=https://github.com/ry-ops/m0n0/releases/download/v$v
 wget -q $base/SHA256SUMS $(for p in m0n0 m0n0-server m0n0-plasma m0n0-fonts m0n0-grub-theme m0n0-plymouth-theme m0n0-wallpapers; do echo $base/${p}_${v}_all.deb; done)
 sha256sum -c SHA256SUMS
 sudo apt install ./m0n0*_${v}_all.deb
@@ -64,7 +64,7 @@ Then choose **m0n0 ink** or **m0n0 paper** in System Settings > Colors & Themes 
 Ubuntu Server: the login dashboard and prompt only.
 
 ```sh
-v=0.2.7; base=https://github.com/ry-ops/m0n0/releases/download/v$v
+v=0.2.8; base=https://github.com/ry-ops/m0n0/releases/download/v$v
 wget -q $base/SHA256SUMS $base/m0n0-server_${v}_all.deb
 sha256sum -c --ignore-missing SHA256SUMS
 sudo apt install ./m0n0-server_${v}_all.deb
@@ -84,7 +84,7 @@ Or build it yourself (needs Docker):
 
 ```sh
 ./tools/build-deb.sh
-sudo apt install ./dist/m0n0*_0.2.7_all.deb
+sudo apt install ./dist/m0n0*_0.2.8_all.deb
 ```
 
 Firefox: m0n0 is also a [Firefox Color](https://color.firefox.com/) theme. Open a link in Firefox, add the Firefox Color add-on when the site offers it, choose **Yep** to apply, then **Save**:
@@ -94,7 +94,7 @@ Firefox: m0n0 is also a [Firefox Color](https://color.firefox.com/) theme. Open 
 
 Opt out of the prompt with `export M0N0_PROMPT=0` or `touch ~/.config/m0n0/no-prompt`. Recolour your terminal with `m0n0-palette ink`, `paper` or `reset`. Choosing another global theme puts your own fonts, widget style, sound theme, Konsole profile and desktop and lock screen wallpapers back. `sudo apt purge 'm0n0*'` restores the rest.
 
-Status: 0.2.7 is tested on Kubuntu 26.04 (Plasma 6.6) and Ubuntu Server 24.04. Known gaps: icons m0n0 does not draw (actions, most status icons, apps outside a default Kubuntu install) come from Breeze; snap apps other than Firefox bring their own icon.
+Status: 0.2.8 is tested on Kubuntu 26.04 (Plasma 6.6) and Ubuntu Server 24.04. Known gaps: icons m0n0 does not draw (actions, most status icons, apps outside a default Kubuntu install) come from Breeze; snap apps other than Firefox bring their own icon.
 
 ```
 >m0n0_                                       002 / QUESTIONS

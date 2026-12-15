@@ -1,4 +1,5 @@
-# Build and test m0n0's .deb packages on every pull request and push.
+# Build and test m0n0's .deb packages on every pull request and push,
+# shellcheck install.sh, and check the installer screenshots are current.
 # On a release/X.Y.Z branch it also attaches the packages and SHA256SUMS to
 # a draft pre-release vX.Y.Z. The draft has no tag until it is published;
 # the owner checks it and publishes it by hand.
@@ -40,9 +41,43 @@ jobs:
             dist/SHA256SUMS
           if-no-files-found: error
 
+  shellcheck:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck install.sh
+        run: |
+          shellcheck --version
+          shellcheck install.sh
+
+  # The screenshots in docs/installer/ must match what install.sh draws now.
+  # After changing an installer screen or the released version, run
+  # tools/installer-screens.sh and commit the images.
+  installer-screens:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: sudo apt-get install -y --no-install-recommends tmux whiptail
+      - name: Regenerate the screenshots
+        run: CHROME=$(command -v google-chrome) tools/installer-screens.sh
+      - name: Unchanged
+        run: |
+          git add -N docs/installer
+          if ! git diff --quiet -- docs/installer; then
+            git diff --stat -- docs/installer
+            echo "::error::docs/installer/ is out of date: run tools/installer-screens.sh and commit the images (the new ones are in the installer-screens artifact)"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: installer-screens
+          path: docs/installer/*.png
+
   draft-release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/')
-    needs: build
+    needs: [build, shellcheck, installer-screens]
     runs-on: ubuntu-24.04
     permissions:
       contents: write

@@ -8,9 +8,10 @@
 #   - dpkg-query answers from $FAKE_PKGS (plasma-workspace, m0n0 packages),
 #   - kreadconfig6 answers with $FAKE_LNF (the global theme in use),
 #   - os-release is a sample 26.04 or 24.04 file (Kubuntu's says "Ubuntu"),
-#   - $HOME holds the Breeze, Breeze Dark and Kubuntu global themes.
+#   - $HOME holds the Breeze, Breeze Dark and Kubuntu global themes, and
+#     the system theme folder is empty, so the menus are the same anywhere.
 # install.sh itself is not changed, except that a copy reads the sample
-# os-release. --dry-run means nothing is downloaded or installed.
+# os-release and the empty system theme folder. --dry-run means nothing is downloaded or installed.
 #
 # Needs: tmux, whiptail, python3, Google Chrome or Chromium ($CHROME).
 # Usage: tools/installer-screens.sh
@@ -58,9 +59,11 @@ VERSION_ID="24.04"
 EOF
 for t in "org.kde.breeze.desktop:Breeze" "org.kde.breezedark.desktop:Breeze Dark" "org.kubuntu.desktop:Kubuntu"; do
   d="$SB/home/.local/share/plasma/look-and-feel/${t%%:*}"; mkdir -p "$d"
-  printf '{\n    "KPlugin": {\n        "Name": "%s"\n    }\n}\n' "${t#*:}" > "$d/metadata.json"
+  # Shaped like the real files: the Authors list, with its own "Name", comes first.
+  printf '{\n    "KPlugin": {\n        "Authors": [\n            {\n                "Name": "KDE Visual Design Group"\n            }\n        ],\n        "Id": "%s",\n        "Name": "%s"\n    }\n}\n' "${t%%:*}" "${t#*:}" > "$d/metadata.json"
 done
-sed "s#/etc/os-release#$SB/os-release#g" install.sh > "$SB/install.sh"
+mkdir -p "$SB/system-lnf"   # stands in for /usr/share/plasma/look-and-feel, so this machine's own themes stay out
+sed -e "s#/etc/os-release#$SB/os-release#g" -e "s#/usr/share/plasma/look-and-feel#$SB/system-lnf#g" install.sh > "$SB/install.sh"
 chmod -R a+rX "$SB"
 
 PLASMA="plasma-workspace=4:6.6.0-0ubuntu1"
