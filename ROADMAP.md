@@ -68,16 +68,18 @@ The next version is tracked as it is built: `debian/changelog` has an `UNRELEASE
 - [ ] `tools/version.sh release`: dates the changelog entry and moves `install.sh`, `README.md`, `index.html` and `llms.txt` to the new version in one go.
 - [ ] `tools/installer-screens.sh`, so the screenshots show the new version. CI fails if they are out of date. Check the diff, then commit everything together.
 - [ ] Push the commit as branch `release/X.Y.Z`. GitHub Actions builds the packages, tests the server package, and attaches **every** `.deb` and a `SHA256SUMS` to a draft pre-release `vX.Y.Z`. (Without Actions: `tools/build-deb.sh` and `tools/test-deb.sh`, which need Docker.)
-- [ ] Check the draft and publish it, then merge the branch. The installer refuses any file that is not in `SHA256SUMS`. (A Claude session cannot publish releases.)
+- [ ] Sign the apt index for the draft: `M0N0_SIGNING_KEY=<fingerprint> tools/apt-index.sh vX.Y.Z`. It downloads the draft's `.deb` files, writes `Packages`, `Release`, `InRelease`, `Release.gpg` and a new `SHA256SUMS`, and uploads them to the draft. Pushing to the branch again replaces the draft: sign it again.
+- [ ] Publish the draft as a full release (untick "Set as a pre-release"; "Set as the latest release" stays ticked), then merge the branch. apt reads `releases/latest/download/`, which skips pre-releases. The installer refuses any file that is not in `SHA256SUMS`. (A Claude session cannot publish releases.)
+- [ ] On a machine with the previous release and `m0n0-archive-keyring`: `sudo apt update && sudo apt upgrade` lists and installs the new version.
 - [ ] Run `bash install.sh --update` on a machine with the previous release.
 - [ ] Open the next `UNRELEASED` entry in `debian/changelog` when work on it starts.
 
 ## Next
 
-- [ ] **An apt repository, so m0n0 updates itself: built, parked until you are back.** Today m0n0 updates only when someone reruns the installer. The branch `feat/apt-repo` (on GitHub, commit `2289abe`, now well behind `main`) serves apt from the GitHub releases themselves: a new package, `m0n0-archive-keyring`, adds the source `https://github.com/ry-ops/m0n0/releases/latest/download/` with the m0n0 public key, and `tools/apt-index.sh` adds a signed `Packages`/`InRelease` to each release. The installer and the `m0n0` metapackage install it, so `sudo apt update && sudo apt upgrade` keeps m0n0 current. Tested on the Kubuntu 26.04 VM with a throwaway key: 0.2.4 upgraded to 0.2.5 through apt, and altered or wrongly signed indexes were refused. Before it can merge, you:
-  - generate the signing key and commit its public half as `debian/extra/apt/m0n0-archive-keyring.asc` (commands in the branch's `ROADMAP.md`);
-  - publish releases as full releases, not pre-releases, because `releases/latest` skips pre-releases.
-- [ ] **A first stable release.** Every release so far is a pre-release. GitHub's "latest release" link skips pre-releases, so `releases/latest` shows nothing yet. Once the Kubuntu checks above pass, mark one stable.
+- [x] **The apt signing key** (2026-12-15): ed25519, fingerprint `BFBD 093A 988D B5FC F587  C4B5 A63D 247B 9539 C8AF`, passphrase-protected, on the owner's machine. Its public half is `debian/extra/apt/m0n0-archive-keyring.asc`. Every user's apt trusts this key for m0n0, and replacing it later means shipping a new `m0n0-archive-keyring` signed by the old one, so treat it like a password.
+- [ ] **Back up the signing key: you.** Keep a copy of the private key and its revocation certificate (`~/.gnupg/openpgp-revocs.d/BFBD093A988DB5FCF587C4B5A63D247B9539C8AF.rev`) off this machine, for example on an encrypted USB stick: `gpg --export-secret-keys --armor BFBD093A988DB5FCF587C4B5A63D247B9539C8AF > m0n0-signing-key.asc`. Without it, a lost disk means a new key and a new keyring package for every user.
+
+- [ ] **A first stable release.** Every release so far is a pre-release. GitHub's "latest release" link skips pre-releases, and apt updates read it, so 0.3.0, the first release with `m0n0-archive-keyring`, has to be published as a full release. Ideally the Kubuntu checks above pass first.
 - [ ] **Desktop package tests.** Nothing in the repo tests `m0n0-plasma`, `m0n0-grub-theme` or `m0n0-plymouth-theme`; "tested on Kubuntu 26.04" means tested by hand. A test like `tools/test-deb.sh` for install, remove and purge of the desktop packages in a Kubuntu container would cover them.
 - [ ] **Commit authorship (optional).** Two commits merged in PR #1 are authored "Claude", with no co-author. Rewriting `main` to change that would break everyone's clones, so the suggestion is to leave them. Later commits list ry-ops as co-author.
 

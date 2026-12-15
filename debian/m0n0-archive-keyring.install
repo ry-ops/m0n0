@@ -1,0 +1,2 @@
+debian/extra/apt/m0n0.sources              usr/share/m0n0/apt/
+debian/extra/apt/m0n0-archive-keyring.asc  usr/share/keyrings/

@@ -1,0 +1,7 @@
+# m0n0: packages from the latest GitHub release of ry-ops/m0n0, so that
+# "apt update && apt upgrade" keeps m0n0 current. Removing the package
+# m0n0-archive-keyring removes this file.
+Types: deb
+URIs: https://github.com/ry-ops/m0n0/releases/latest/download/
+Suites: ./
+Signed-By: /usr/share/keyrings/m0n0-archive-keyring.asc

@@ -1,3 +1,13 @@
+m0n0 (0.3.0) UNRELEASED; urgency=medium
+
+  * New package m0n0-archive-keyring: the m0n0 apt source and its signing
+    key, so "apt update && apt upgrade" updates m0n0 like any other package.
+    The source reads the latest GitHub release, which now also carries a
+    signed apt index (tools/apt-index.sh). The installer and the m0n0
+    metapackage install it; removing it removes the source and the key.
+
+ -- ry-ops <ry-ops@users.noreply.github.com>  Tue, 15 Dec 2026 08:01:23 +0000
+
 m0n0 (0.2.8) resolute; urgency=medium
 
   * m0n0-plasma: an icon for Google Chrome (google-chrome, and the stable,

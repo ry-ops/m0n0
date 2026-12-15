@@ -1,0 +1,16 @@
+#!/bin/sh
+# Add the m0n0 apt source. It is not shipped in /etc/apt/sources.list.d,
+# which belongs to the admin; it is copied there, and kept up to date while
+# it is m0n0's own copy (an admin's edit is left alone).
+set -e
+src=/usr/share/m0n0/apt/m0n0.sources
+dst=/etc/apt/sources.list.d/m0n0.sources
+if [ "$1" = configure ]; then
+  if [ ! -e "$dst" ] || grep -q '^# Installed by m0n0-archive-keyring' "$dst"; then
+    { echo "# Installed by m0n0-archive-keyring; edit this line out to keep your own changes."; cat "$src"; } > "$dst.m0n0-new"
+    chmod 644 "$dst.m0n0-new"
+    mv "$dst.m0n0-new" "$dst"
+  fi
+fi
+#DEBHELPER#
+exit 0
