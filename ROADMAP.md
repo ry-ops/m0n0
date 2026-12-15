@@ -2,10 +2,6 @@
 
 What is left to do for m0n0, most urgent first. Items marked **you** need the repo owner: they are GitHub settings, accounts or hardware that a Claude session cannot reach. Tick them off as they are done.
 
-## Now: needs you
-
-- [ ] **Social preview.** Settings > General > Social preview > upload `assets/social/m0n0-card.png` (1280 x 640). GitHub has no API for it, so it has to be done on the site.
-
 ## Check on real hardware: you
 
 The installer was tested on Ubuntu 24.04 with real installs of `m0n0-server` only. The screens below appear only on Kubuntu and have been seen only in dry runs.
@@ -94,3 +90,4 @@ The next version is tracked as it is built: `debian/changelog` has an `UNRELEASE
 - [x] `main` has the installer polish and `docs/installer.md` (PR #2 follow-up).
 - [x] Releases 0.2.5 to 0.2.7 published, as pre-releases.
 - [x] Continuous integration: `.github/workflows/packages.yml` runs `tools/version.sh check`, builds the packages, runs `tools/test-deb.sh`, runs `shellcheck` on `install.sh`, and checks that `tools/installer-screens.sh` leaves the screenshots unchanged.
+- [x] Social preview: `assets/social/m0n0-card.png` (2026-12-15).
