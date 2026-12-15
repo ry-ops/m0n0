@@ -58,9 +58,11 @@ deps=$(for d in "${debs[@]}"; do dpkg-deb -f "$d" Depends Recommends; done \
   | grep -v -e '^m0n0' -e '^$' | sort -u | paste -sd, -)
 echo "    $deps"
 apt-get satisfy -y -qq "$deps" >/dev/null
+# Kubuntu's own boot splash, so removing m0n0 has a stock one to go back to
+apt-get install -y -qq --no-install-recommends plymouth-theme-breeze >/dev/null
 mkdir -p /boot/grub   # as on a machine with GRUB; no grub.cfg, so update-grub is not run
 snapshot > /tmp/before
-old_splash=$(update-alternatives --query default.plymouth | awk '/^Value:/{print $2}')
+old_splash=$(update-alternatives --query default.plymouth 2>/dev/null | awk '/^Value:/{print $2}' || true)
 echo "    stock splash: ${old_splash:-none}"
 
 echo "--- install"
