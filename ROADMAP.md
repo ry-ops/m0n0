@@ -76,15 +76,9 @@ The next version is tracked as it is built: `debian/changelog` has an `UNRELEASE
 
 ## Next
 
-- [ ] **The apt signing key: you, before 0.3.0.** `m0n0-archive-keyring` ships the public key in `debian/extra/apt/m0n0-archive-keyring.asc`, and the build stops until it exists. On your own machine (keep the private key off servers and out of the repo; back it up):
+- [x] **The apt signing key** (2026-12-15): ed25519, fingerprint `B8AB 6B0A C0E2 4366 685A  76FB D0F7 DAFD C69A 2A49`, passphrase-protected, on the owner's machine. Its public half is `debian/extra/apt/m0n0-archive-keyring.asc`. Every user's apt trusts this key for m0n0, and replacing it later means shipping a new `m0n0-archive-keyring` signed by the old one, so treat it like a password.
+- [ ] **Back up the signing key: you.** Keep a copy of the private key and its revocation certificate (`~/.gnupg/openpgp-revocs.d/B8AB6B0AC0E24366685A76FBD0F7DAFDC69A2A49.rev`) off this machine, for example on an encrypted USB stick: `gpg --export-secret-keys --armor B8AB6B0AC0E24366685A76FBD0F7DAFDC69A2A49 > m0n0-signing-key.asc`. Without it, a lost disk means a new key and a new keyring package for every user.
 
-  ```sh
-  gpg --quick-gen-key "m0n0 archive signing key <ry-ops@users.noreply.github.com>" ed25519 sign never
-  gpg --list-keys --with-colons "m0n0 archive" | awk -F: '/^fpr/{print $10; exit}'   # the fingerprint
-  gpg --armor --export <fingerprint> > debian/extra/apt/m0n0-archive-keyring.asc     # commit this file
-  ```
-
-  Every user's apt trusts this key for m0n0, and replacing it later means shipping a new `m0n0-archive-keyring` signed by the old one, so treat it like a password. `tools/apt-index.sh` also needs `apt-ftparchive` (`sudo apt install apt-utils`) or Docker.
 - [ ] **A first stable release.** Every release so far is a pre-release. GitHub's "latest release" link skips pre-releases, and apt updates read it, so 0.3.0, the first release with `m0n0-archive-keyring`, has to be published as a full release. Ideally the Kubuntu checks above pass first.
 - [ ] **Desktop package tests.** Nothing in the repo tests `m0n0-plasma`, `m0n0-grub-theme` or `m0n0-plymouth-theme`; "tested on Kubuntu 26.04" means tested by hand. A test like `tools/test-deb.sh` for install, remove and purge of the desktop packages in a Kubuntu container would cover them.
 - [ ] **Commit authorship (optional).** Two commits merged in PR #1 are authored "Claude", with no co-author. Rewriting `main` to change that would break everyone's clones, so the suggestion is to leave them. Later commits list ry-ops as co-author.
