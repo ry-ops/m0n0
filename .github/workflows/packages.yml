@@ -1,5 +1,6 @@
-# Build and test m0n0's .deb packages on every pull request and push,
-# shellcheck install.sh, and check the installer screenshots are current.
+# Build and test m0n0's .deb packages (server and desktop) on every pull
+# request and push, shellcheck install.sh, and check the installer
+# screenshots are current.
 # On a release/X.Y.Z branch it also attaches the packages and SHA256SUMS to
 # a draft pre-release vX.Y.Z. The draft has no tag until it is published;
 # the owner checks it and publishes it by hand.
@@ -41,6 +42,18 @@ jobs:
             dist/SHA256SUMS
           if-no-files-found: error
 
+  desktop-packages:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: m0n0-packages
+          path: dist
+      - name: Test the desktop packages on Ubuntu 26.04
+        run: tools/test-deb-desktop.sh
+
   shellcheck:
     runs-on: ubuntu-24.04
     steps:
@@ -77,7 +90,7 @@ jobs:
 
   draft-release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/')
-    needs: [build, shellcheck, installer-screens]
+    needs: [build, desktop-packages, shellcheck, installer-screens]
     runs-on: ubuntu-24.04
     permissions:
       contents: write

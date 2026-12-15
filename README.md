@@ -26,6 +26,7 @@
 | `tools/gen_icons.py`, `gen_cursors.py`, `gen_sounds.py`, `gen_wallpapers.py` | The line icons, the cursors (written as Xcursor files), the sound theme (synthesised tones) and the five SVG wallpapers, also drawn at build time. |
 | `tools/build-deb.sh` | Builds the `.deb` packages in an Ubuntu 24.04 container (needs Docker). Output: `dist/`. |
 | `tools/test-deb.sh` | Lifecycle test for `m0n0-server`: install, reinstall, remove and purge on a fresh Ubuntu 24.04 container; proves purge restores the system exactly. Run `build-deb.sh` first. |
+| `tools/test-deb-desktop.sh` | Lifecycle test for the desktop packages on a fresh Ubuntu 26.04 container: install, check that the global themes, login screen, GRUB theme and boot splash point at files that exist, reinstall, remove, purge; proves purge restores the system exactly. Run `build-deb.sh` first. |
 | `tools/version.sh` | Keeps the version in step: `debian/changelog` holds the next version (`UNRELEASED`) as work lands; `check` verifies every user-facing file names the released one; `release` moves them all at once. |
 | `tools/installer-screens.sh` | Regenerates the screenshots in [`docs/installer.md`](docs/installer.md) by running `install.sh --dry-run` in `tmux` (needs `tmux`, `whiptail`, Chrome or Chromium). |
 | `tools/build-readme-svg.py` | Regenerates the README image from the board (needs Google Chrome or Chromium; set `CHROME` if it is not found). |
