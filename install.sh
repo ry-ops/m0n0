@@ -12,7 +12,7 @@
 set -euo pipefail
 
 REPO=ry-ops/m0n0
-FALLBACK_VERSION=0.2.7
+FALLBACK_VERSION=0.2.8
 LNF_INK=io.github.ryops.m0n0.ink
 LNF_PAPER=io.github.ryops.m0n0.paper
 SYNC=/usr/lib/m0n0/m0n0-plasma-sync

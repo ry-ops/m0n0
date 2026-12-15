@@ -1,4 +1,4 @@
-m0n0 (0.2.8) UNRELEASED; urgency=medium
+m0n0 (0.2.8) resolute; urgency=medium
 
   * m0n0-plasma: an icon for Google Chrome (google-chrome, and the stable,
     beta and unstable channels), which showed Google's colour logo. It is an
@@ -14,7 +14,7 @@ m0n0 (0.2.8) UNRELEASED; urgency=medium
     menu read "KDE Visual Design Group" three times instead of Breeze,
     Breeze Dark and Breeze Twilight. The theme it switched to was right.
 
- -- ry-ops <ry-ops@users.noreply.github.com>  Sun, 13 Dec 2026 08:55:00 +0000
+ -- ry-ops <ry-ops@users.noreply.github.com>  Tue, 15 Dec 2026 02:17:26 +0000
 
 m0n0 (0.2.7) resolute; urgency=medium
 

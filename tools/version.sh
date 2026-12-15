@@ -63,7 +63,7 @@ case ${1:-show} in
     re=${old//./\\.}
     for f in "${FILES[@]}"; do sed -i -E "s/(^|[^0-9.])$re([^0-9]|$)/\1$new\2/g" "$f"; done
     check "$new"
-    echo "released $new (was $old). Next: tools/build-deb.sh, publish GitHub release v$new with every .deb and SHA256SUMS, tools/installer-screens.sh"
+    echo "released $new (was $old). Next: tools/installer-screens.sh, commit everything on branch release/$new and push it; CI drafts release v$new for the owner to publish"
     ;;
   *) sed -n '2,20p' "$0"; exit 2 ;;
 esac
