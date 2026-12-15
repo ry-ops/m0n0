@@ -41,7 +41,7 @@ Install the latest release from GitHub ([v0.2.8](https://github.com/ry-ops/m0n0/
 
 The installer has menus to install everything or only the parts you want, and to update or remove m0n0 later. Run it as yourself; it asks for sudo to install. It downloads the packages from the release and checks them against `SHA256SUMS` before installing.
 
-It also installs `m0n0-archive-keyring`, which adds the m0n0 apt source (the latest GitHub release, signed with the m0n0 key). After that, new releases arrive with your other updates: `sudo apt update && sudo apt upgrade`. Remove that package to stop them. The key's fingerprint is `B8AB 6B0A C0E2 4366 685A  76FB D0F7 DAFD C69A 2A49`.
+It also installs `m0n0-archive-keyring`, which adds the m0n0 apt source (the latest GitHub release, signed with the m0n0 key). After that, new releases arrive with your other updates: `sudo apt update && sudo apt upgrade`. Remove that package to stop them. The key's fingerprint is `BFBD 093A 988D B5FC F587  C4B5 A63D 247B 9539 C8AF`.
 
 ```sh
 wget https://raw.githubusercontent.com/ry-ops/m0n0/main/install.sh
