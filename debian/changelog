@@ -1,4 +1,79 @@
-m0n0 (0.2.5) UNRELEASED; urgency=medium
+m0n0 (0.3.0) UNRELEASED; urgency=medium
+
+  * New package m0n0-archive-keyring: the m0n0 apt source and its signing
+    key, so "apt update && apt upgrade" updates m0n0 like any other package.
+    The source reads the latest GitHub release, which now also carries a
+    signed apt index (tools/apt-index.sh). The installer and the m0n0
+    metapackage install it; removing it removes the source and the key.
+
+ -- ry-ops <ry-ops@users.noreply.github.com>  Tue, 15 Dec 2026 08:01:23 +0000
+
+m0n0 (0.2.8) resolute; urgency=medium
+
+  * m0n0-plasma: an icon for Google Chrome (google-chrome, and the stable,
+    beta and unstable channels), which showed Google's colour logo. It is an
+    original m0n0 mark, not Google's logo: a browser window with a tab and a
+    ring with a dot. Firefox keeps the window with the globe, so the two
+    browsers stay apart in the menu and the task bar.
+  * m0n0-plasma: qFlipper's handheld is fuller: a taller body, a larger
+    screen and a back button under the round pad. The thin 0.2.7 version
+    was hard to read at menu sizes.
+  * install.sh: removing m0n0 while a m0n0 global theme is in use lists
+    the other global themes by their names. It took the first "Name" in
+    each theme's metadata.json, which on Kubuntu is an author's, so the
+    menu read "KDE Visual Design Group" three times instead of Breeze,
+    Breeze Dark and Breeze Twilight. The theme it switched to was right.
+
+ -- ry-ops <ry-ops@users.noreply.github.com>  Tue, 15 Dec 2026 02:17:26 +0000
+
+m0n0 (0.2.7) resolute; urgency=medium
+
+  * m0n0-plasma: an icon for qFlipper, the Flipper Zero desktop app (qFlipper
+    and qflipper), which showed its own orange icon in the menu. Like the
+    others it is an original m0n0 mark, not the app's dolphin: a handheld
+    device, a screen on the left and a round pad on the right.
+
+ -- ry-ops <ry-ops@users.noreply.github.com>  Sun, 13 Dec 2026 02:52:09 +0000
+
+m0n0 (0.2.6) resolute; urgency=medium
+
+  * m0n0-wallpapers: m0n0 motion runs at 60 fps, locked to the display.
+    It drew on a Timer that drifted against the screen's refresh, so a
+    frame was dropped every few seconds, and its curve renderer spent 6 to
+    8 ms of every frame on plasmashell's main thread. It now steps once per
+    refresh (FrameAnimation), uses the geometry renderer with 4x
+    multisampling, and defaults to 60 fps: on an i5-8350U that takes less
+    CPU than the old 30 fps did. Time follows the real elapsed time, so the
+    motion keeps its speed when a frame is late.
+  * m0n0-wallpapers: m0n0 motion's sphere is now the style board's sphere,
+    as assets/readme/m0n0-board-*.svg animates it: the same 48 keyframes per
+    ring, one ring spacing every 2.6 s, the -24 degree tilt without the old
+    wobble, and the board's lines (ink colour, 0.6 of a 100 radius, back
+    halves dashed 2.2 2.2). Before, it ran at half the speed, and its dashed
+    back halves were drawn in the dimmest grey at under a pixel, so on the
+    ink background only the solid lines showed.
+  * m0n0-plasma: a m0n0 logout screen. The m0n0 global themes had none, so
+    Plasma fell back to the stock Breeze screen. It now matches the login
+    screen: a running head (002 / LEAVE, LOG OUT, RESTART or SHUT DOWN),
+    the user name as a prompt, numbered choices in 1px frames that invert
+    on focus, the style board's sphere where the wallpaper draws it, and a
+    1px rule along the bottom for the countdown. It offers what Breeze
+    offers and behaves the same way: Escape or a click outside cancels, any
+    key stops the countdown, and focus starts on the action asked for.
+  * m0n0-plasma: icons for Claude Desktop (claude-desktop and its window
+    class com.anthropic.Claude) and QEMU (qemu, and virt-manager), which
+    showed their own colour icons in the panel and menus. Like the browser's,
+    they are original m0n0 marks, not the apps' logos: a straight-edged
+    four-point star, and a window inside a screen. Claude's tray icon is a
+    picture the app sends itself, so no icon theme can change it.
+  * m0n0-plasma: a panel task that wants attention keeps its icon. The
+    Plasma style filled it with the highlight colour, white in ink, and the
+    task manager keeps its icons in the text colour, so the icon vanished.
+    It now gets a 1px outline in the text colour instead.
+
+ -- ry-ops <ry-ops@users.noreply.github.com>  Sun, 13 Dec 2026 02:16:19 +0000
+
+m0n0 (0.2.5) resolute; urgency=medium
 
   * All packages: the descriptions name Kubuntu, the system m0n0 is built
     for, in place of Ubuntu Desktop.
@@ -12,11 +87,19 @@ m0n0 (0.2.5) UNRELEASED; urgency=medium
     draws it from the desktop shell rather than the global theme, so it kept
     Kubuntu's wallpaper. m0n0-plasma-sync now sets it in kscreenlockerrc with
     the desktop wallpaper and puts the user's own back with the rest.
-  * New package m0n0-archive-keyring: the m0n0 apt source and its signing
-    key, so "apt update && apt upgrade" updates m0n0 like any other package.
-    The source reads the latest GitHub release, which now also carries a
-    signed apt index (tools/apt-index.sh). The installer and the m0n0
-    metapackage install it; removing it removes the source and the key.
+  * m0n0-plasma: m0n0-plasma-sync no longer swaps m0n0 motion for the still
+    m0n0 wallpaper. It set the desktop wallpaper on every full run, including
+    each switch between ink and paper, and so replaced any wallpaper the user
+    had chosen since. It now sets it only when a m0n0 global theme is first
+    applied, never over m0n0 motion, and puts the user's own back only while
+    the desktop still shows the m0n0 wallpaper.
+  * m0n0-wallpapers: m0n0 motion draws again. Its line widths were bound to
+    parent.u, but a ShapePath has no parent, so the bindings failed and
+    Plasma 6.6 drew only the background colour. They now name the Shape.
+  * m0n0-plasma: the sync no longer stops after quick theme changes. Each
+    switch writes kdeglobals several times, so a few switches in a row hit
+    systemd's start limit; the service and its .path watcher then failed
+    and m0n0 stopped syncing until the next login. The limit is now off.
   * Not in the packages: a website home page at ry-ops.github.io/m0n0, and
     the style board's GNOME top bar redrawn as the Plasma panel. The site
     carries the ry-ops mark and links to ry-ops.dev in its header and
@@ -24,7 +107,7 @@ m0n0 (0.2.5) UNRELEASED; urgency=medium
     The home page also shows the live GitHub star count on a Star on
     GitHub button, and a Share section of plain share links.
 
- -- ry-ops <ry-ops@users.noreply.github.com>  Thu, 10 Dec 2026 23:00:00 +0000
+ -- ry-ops <ry-ops@users.noreply.github.com>  Sat, 12 Dec 2026 23:00:52 +0000
 
 m0n0 (0.2.4) resolute; urgency=medium
 

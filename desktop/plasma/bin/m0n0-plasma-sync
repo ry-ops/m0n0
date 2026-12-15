@@ -37,6 +37,9 @@ plasma_js() {
   done
   return 1
 }
+wallpaper_plugin() {
+  plasma_js 'print(desktops()[0].wallpaperPlugin)'
+}
 wallpaper_get() {
   plasma_js 'var d = desktops()[0]; d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"]; print(d.wallpaperPlugin == "org.kde.image" ? d.readConfig("Image") : "")'
 }
@@ -109,7 +112,12 @@ if [ -n "$mode" ]; then
   mkdir -p "$cfg/Kvantum"
   if [ "$mode" = ink ]; then kvt=M0n0Ink; else kvt=M0n0Paper; fi
   kwriteconfig6 --file "$cfg/Kvantum/kvantum.kvconfig" --group General --key theme "$kvt"
-  wallpaper_set "file:///usr/share/wallpapers/m0n0"
+  # Only on the first apply, and never over m0n0 motion: later runs (ink and
+  # paper swaps, upgrades) would otherwise replace a wallpaper the user chose.
+  # The m0n0 package follows the colour scheme, so ink and paper need no change.
+  if [ -z "$applied" ] && [ "$(wallpaper_plugin)" != io.github.ryops.m0n0.motion ]; then
+    wallpaper_set "file:///usr/share/wallpapers/m0n0"
+  fi
   lock_w plugin org.kde.image
   lock_w image "file:///usr/share/wallpapers/m0n0"
   touch "$state/lock"
@@ -120,7 +128,8 @@ elif [ -n "$applied" ]; then
   if [ -f "$state/saved" ]; then
     while IFS=$'\t' read -r k v; do
       if [ "$k" = wallpaper ]; then
-        [ -n "$v" ] && wallpaper_set "$v"
+        # only while the desktop still shows the m0n0 wallpaper m0n0 set
+        [ -n "$v" ] && [ "$(wallpaper_get)" = "file:///usr/share/wallpapers/m0n0" ] && wallpaper_set "$v"
         continue
       fi
       case $k in lockplugin) lock_w plugin "$v"; continue ;; lockimage) lock_w image "$v"; continue ;; esac

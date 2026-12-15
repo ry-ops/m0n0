@@ -21,7 +21,7 @@
     </entry>
     <entry name="FrameRate" type="Int">
       <label>Frames per second</label>
-      <default>20</default>
+      <default>60</default>
       <min>5</min>
       <max>60</max>
     </entry>

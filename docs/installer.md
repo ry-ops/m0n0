@@ -177,7 +177,7 @@ It needs `tmux`, `whiptail`, `python3` and Google Chrome or Chromium (set `CHROM
 
 What it does, step by step:
 
-1. **Builds a sandbox** in a temporary folder that tells the installer what system it is on, so the Kubuntu screens can be drawn on any machine: a `dpkg-query` that reports Plasma 6.6 and, for the update and remove screens, an older m0n0 (0.2.3); a `kreadconfig6` that reports the global theme in use; a sample `os-release`; and a home folder with the Breeze, Breeze Dark and Kubuntu global themes.
+1. **Builds a sandbox** in a temporary folder that tells the installer what system it is on, so the Kubuntu screens can be drawn on any machine: a `dpkg-query` that reports Plasma 6.6 and, for the update and remove screens, an older m0n0 (0.2.3); a `kreadconfig6` that reports the global theme in use; a sample `os-release`; a home folder with the Breeze, Breeze Dark and Kubuntu global themes; and an empty stand-in for the system theme folder, so the machine's own themes stay out of the screenshots.
 2. **Runs a copy of `install.sh` with `--dry-run --version` set to the released version** (from `install.sh`, which `tools/version.sh` keeps current), in an 84 x 26 `tmux` terminal, as a regular user (the theme screens only appear outside root). The copy differs only in where it reads `os-release`. Nothing is downloaded or installed.
 3. **Presses keys** through five walk-throughs: install everything, choose parts, update, remove, and Ubuntu Server.
 4. **Captures each screen** with `tmux capture-pane`, waiting until the screen's title is drawn.
