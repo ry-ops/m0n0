@@ -27,6 +27,7 @@
 | `tools/build-deb.sh` | Builds the `.deb` packages in an Ubuntu 24.04 container (needs Docker). Output: `dist/`. |
 | `tools/apt-index.sh` | Signs the apt index for a release: `tools/apt-index.sh vX.Y.Z` downloads the draft's `.deb` files, writes `Packages`, a signed `InRelease` and a new `SHA256SUMS`, and uploads them to the draft (without a tag it signs `dist/`). Needs the signing key, and `apt-ftparchive` or Docker. |
 | `tools/test-deb.sh` | Lifecycle test for `m0n0-server`: install, reinstall, remove and purge on a fresh Ubuntu 24.04 container; proves purge restores the system exactly. Run `build-deb.sh` first. |
+| `tools/test-deb-desktop.sh` | Lifecycle test for the desktop packages on a fresh Ubuntu 26.04 container: install, check that the global themes, login screen, GRUB theme and boot splash point at files that exist, reinstall, remove, purge; proves purge restores the system exactly. Run `build-deb.sh` first. |
 | `tools/version.sh` | Keeps the version in step: `debian/changelog` holds the next version (`UNRELEASED`) as work lands; `check` verifies every user-facing file names the released one; `release` moves them all at once. |
 | `tools/installer-screens.sh` | Regenerates the screenshots in [`docs/installer.md`](docs/installer.md) by running `install.sh --dry-run` in `tmux` (needs `tmux`, `whiptail`, Chrome or Chromium). |
 | `tools/build-readme-svg.py` | Regenerates the README image from the board (needs Google Chrome or Chromium; set `CHROME` if it is not found). |
