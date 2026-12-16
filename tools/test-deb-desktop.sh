@@ -58,8 +58,9 @@ deps=$(for d in "${debs[@]}"; do dpkg-deb -f "$d" Depends Recommends; done \
   | grep -v -e '^m0n0' -e '^$' | sort -u | paste -sd, -)
 echo "    $deps"
 apt-get satisfy -y -qq "$deps" >/dev/null
-# Kubuntu's own boot splash, so removing m0n0 has a stock one to go back to
-apt-get install -y -qq --no-install-recommends plymouth-theme-breeze >/dev/null
+# Kubuntu's own boot splash (it registers default.plymouth at priority 150),
+# so removing m0n0 has a stock one to go back to
+apt-get install -y -qq --no-install-recommends plymouth-theme-kubuntu-logo >/dev/null
 mkdir -p /boot/grub   # as on a machine with GRUB; no grub.cfg, so update-grub is not run
 snapshot > /tmp/before
 old_splash=$(update-alternatives --query default.plymouth 2>/dev/null | awk '/^Value:/{print $2}' || true)
@@ -189,9 +190,7 @@ check "GRUB theme gone from /boot" test ! -e /boot/grub/themes/m0n0
 check "GRUB_THEME setting gone" test ! -e /etc/default/grub.d/m0n0.cfg
 check "SDDM config gone" test ! -e /etc/sddm.conf.d/90-m0n0.conf
 check "boot splash is no longer m0n0" bash -c '! readlink -f /usr/share/plymouth/themes/default.plymouth | grep -q m0n0'
-if [ -n "$old_splash" ]; then
-  check "boot splash back to $old_splash" test "$(readlink -f /usr/share/plymouth/themes/default.plymouth)" = "$(readlink -f "$old_splash")"
-fi
+check "boot splash back to ${old_splash:-(none found before install)}" test -n "$old_splash" -a "$(readlink -f /usr/share/plymouth/themes/default.plymouth)" = "$(readlink -f "${old_splash:-/nonexistent}")"
 check "global themes gone" test ! -e $lnf/io.github.ryops.m0n0.ink
 
 echo "--- reinstall, then purge"
