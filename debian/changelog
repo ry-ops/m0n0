@@ -5,6 +5,9 @@ m0n0 (0.3.0) UNRELEASED; urgency=medium
     The source reads the latest GitHub release, which now also carries a
     signed apt index (tools/apt-index.sh). The installer and the m0n0
     metapackage install it; removing it removes the source and the key.
+  * m0n0-grub-theme: removing it also removes /boot/grub/themes when m0n0's
+    was the only theme there. The install created that folder, and an empty
+    one stayed behind. Found by the new desktop package test.
 
  -- ry-ops <ry-ops@users.noreply.github.com>  Tue, 15 Dec 2026 08:01:23 +0000
 
