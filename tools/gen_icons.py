@@ -181,6 +181,48 @@ G = {
     "move": [P("M12 3v18M3 12h18"), P("M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3")],
 }
 
+# battery levels for the tray (status/battery-NNN[-charging]): the same case as
+# "battery", with a bar as long as the charge. Charging adds a bolt drawn
+# even-odd with the bar, so it reads as a cut-out where the bar covers it
+# and as ink where it does not.
+BOLT = "M12.6 8.6L8.6 12.6h2.6l-0.8 2.8 4-4h-2.6z"
+LEVELS = range(0, 101, 10)
+
+
+def battery_level(level, charging=False):
+    out = [R(2.5, 7.5, 17, 9), P("M21.5 10.5v3")]
+    w = 13.0 * level / 100
+    d = "M4.5 9.5h%gv5h-%gz" % (w, w) if w else ""
+    if charging:
+        d += BOLT
+    if d:
+        out.append('<path d="%s" fill="currentColor" fill-rule="evenodd" stroke="none"/>' % d)
+    return out
+
+
+for _lv in LEVELS:
+    G["battery-%03d" % _lv] = battery_level(_lv)
+    G["battery-%03d-charging" % _lv] = battery_level(_lv, True)
+
+# Breeze's named levels, and its suffixes: each one gets the same drawing
+BATTERY_NAMED = {"full": 100, "good": 70, "low": 20, "caution": 10, "empty": 0, "missing": 0}
+BATTERY_SUFFIXES = ("", "-symbolic", "-profile-balanced", "-profile-performance", "-profile-powersave")
+
+
+def battery_names():
+    """status icon name -> glyph, for every battery name Breeze has"""
+    out = {}
+    for lv in LEVELS:
+        for ch in ("", "-charging"):
+            for suf in BATTERY_SUFFIXES:
+                out["battery-%03d%s%s" % (lv, ch, suf)] = "battery-%03d%s" % (lv, ch)
+    for name, lv in BATTERY_NAMED.items():
+        for ch in ("",) if name == "missing" else ("", "-charging"):
+            for suf in ("", "-symbolic"):
+                out["battery-%s%s%s" % (name, ch, suf)] = "battery-%03d%s" % (lv, ch)
+    return out
+
+
 # emblems sit inside a folder (lower body) or a page (middle)
 FOLDER_EMB = (12, 13.6, 0.36)
 PAGE_EMB = (12, 14.2, 0.40)
@@ -391,6 +433,8 @@ def mapping(names):
                 m[n] = ("devices", g, None)
                 break
     for n, g in STATUS.items():
+        m[n] = ("status", g, None)
+    for n, g in battery_names().items():
         m[n] = ("status", g, None)
     for n in names["categories"]:
         if n in CATEGORIES:

@@ -8,6 +8,11 @@ m0n0 (0.3.0) UNRELEASED; urgency=medium
   * m0n0-grub-theme: removing it also removes /boot/grub/themes when m0n0's
     was the only theme there. The install created that folder, and an empty
     one stayed behind. Found by the new desktop package test.
+  * m0n0-plasma: battery icons for each charge level, 0 to 100% in steps of
+    10, with a bolt while charging. The tray drew every level with the one
+    "battery" icon, whose bar is half full, so a full battery looked half
+    empty. Breeze's named levels (full, good, low, caution, empty) and its
+    -symbolic and power-profile variants get the same drawings.
 
  -- ry-ops <ry-ops@users.noreply.github.com>  Tue, 15 Dec 2026 08:01:23 +0000
 
